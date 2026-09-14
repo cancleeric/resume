@@ -377,7 +377,7 @@ window.DICT_EN = {
   'tech.item.brain':      'Brain LLM Gateway (in-house)',
   'tech.item.anemone':    'Anemone (in-house LLM ingress)',
   'tech.item.modelhub':   'Modelhub (self-trained models)',
-  'tech.item.newebpay':   'NewebPay',
+  'tech.item.ecpay':      'ECPay',
   'tech.item.hpay':       'Hurricane Pay (in-house unified payments)',
   'studio.soft.tc':       '',
   'studio.edge.tc':       '',

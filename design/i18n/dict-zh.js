@@ -369,7 +369,7 @@ window.DICT_ZH = {
   'tech.item.brain':      'Brain LLM Gateway (自建)',
   'tech.item.anemone':    'Anemone (自建 LLM ingress)',
   'tech.item.modelhub':   'Modelhub (自訓模型)',
-  'tech.item.newebpay':   '藍新金流 NewebPay',
+  'tech.item.ecpay':      '綠界科技 ECPay',
   'tech.item.hpay':       'Hurricane Pay（颶風軟體自建統一金流）',
   'studio.soft.tc':       '颶風軟體',
   'studio.edge.tc':       '颶鋒科技',
