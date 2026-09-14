@@ -1,3 +1,20 @@
+## v9.06 · 2026-08-21
+- publish: 將案例牆 `design/index-cases.html` 與預約諮詢頁 `design/index-book.html` 納入正式公開站
+- navigation(A/B/C版): 標準、設計深色與設計亮色版導覽接上案例牆與預約頁，並同步桌面、行動版與底部 CTA
+- copy: 修正預約頁公司名稱錯字，移除兩頁過期的 2026/07 檔期與「100% 無人手動改 code」宣稱
+- seo: sitemap 新增案例牆與預約頁，五個公開頁面的 lastmod 更新為 2026-08-21
+- internal: 事後檢討文件移出公開倉庫，保留於內部 evidence archive
+
+## v9.05 · 2026-08-21
+- positioning(A/B/C版): 標準、設計深色與設計亮色統一為 HurricaneSoft 公司／技術品牌定位，標準版職稱更新為「創辦人暨首席工程師」
+- copy(A/B/C版): 「四年 AI」改為「自 2022 年起投入生成式 AI／LLM 實務」，避免年資文案每年手動更新
+- availability(A/B/C版): 移除已過期的 2026/07 檔期，改為「目前可承接，啟動時間依 scope 確認」；ZH/EN 與 FAQ schema 同步
+- trust(A/B/C版): 將「100% 由 LLM、每小時、無人手動改 code」改為可驗證的 AI 原生工程流程與 commit／CHANGELOG 紀錄
+
+## v9.03 · 2026-08-15
+- content(B/C版): 依 HurricaneSoft 官網同步產品與案例——新增 LobsterFarm、OpenClaw、Aegis、Nautilus、LocalIDS；公開 STA 舊系統現代化與美甲工作室工作單案例；ZH/EN 雙語同步
+- copy(B/C版): 系統區主張由未具來源的總量數字改為「共用平台到垂直 SaaS」架構敘事，對齊官網公開內容
+
 ## v9.02 · 2026-05-26
 - css(C版): pricing highlight 數字漸層終點 #FF6B35→#B14A0E——亮底對比從 2.8:1 升至 6.0:1，月費數字清晰可讀
 
@@ -317,6 +334,12 @@
 - fix(og:title): 三版補「接案」關鍵詞，對齊 <title>，社群分享不再掉定位
 
 # Changelog
+
+## v9.04 — 2026-08-15
+
+- Clarified technical breadth: approximately 60 programming languages, with hands-on experience in at least 13 of 2026's top 25 mainstream languages.
+- Marked the displayed language list as representative rather than exhaustive, and clarified that Java has production experience but is not a recent primary language.
+- Added Bachelor's degree and 25 years of hands-on engineering to the technical profile summary.
 
 接案工作室落地頁版本紀錄。
 

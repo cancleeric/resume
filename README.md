@@ -2,7 +2,7 @@
 
 把整套開發流程自動化（規格→設計→實作→審查→部署→維運），一個人扛起以往需要整支團隊的產出。
 
-這個 repo 是**公司對外接案的主要入口頁**，同時也是「開發流程自動化」最直接的實體證明——頁面本身每小時由 AI 自動迭代、commit、push、部署，無人手動改 code。
+這個 repo 是**公司對外接案的主要入口頁**，同時也是「開發流程自動化」的實體證明——規格、實作、審查、測試與部署皆納入 AI 原生工程流程，實際優化紀錄可由 commit 與 CHANGELOG 查證。
 
 ---
 
@@ -13,7 +13,9 @@
 | 主入口（redirect） | https://cancleeric.github.io/resume/ |
 | 設計版 · 亮（主力） | https://cancleeric.github.io/resume/design/index-light.html |
 | 設計版 · 深 | https://cancleeric.github.io/resume/design/index.html |
-| 標準版（舊） | https://cancleeric.github.io/resume/resume.html |
+| 標準版 | https://cancleeric.github.io/resume/resume.html |
+| 案例牆 | https://cancleeric.github.io/resume/design/index-cases.html |
+| 預約諮詢 | https://cancleeric.github.io/resume/design/index-book.html |
 
 ---
 
@@ -27,13 +29,15 @@ resume/
 ├── resume-style.css            # 標準版樣式（螢幕 + 列印 A4）
 ├── template.html5              # pandoc HTML5 模板
 ├── build.sh                    # 一鍵 build 腳本（需 pandoc）
-├── CHANGELOG.md                # 版本紀錄（v<major>.<minor>，目前 v8.x）
-├── sitemap.xml                 # SEO sitemap（三版 URL）
+├── CHANGELOG.md                # 版本紀錄（v<major>.<minor>，目前 v9.x）
+├── sitemap.xml                 # SEO sitemap（五個公開頁面）
 ├── robots.txt                  # 爬蟲指引
 │
 ├── design/                     # 主力設計版（接案 landing page）
 │   ├── index-light.html        # 亮色版（主力，SEO canonical）
 │   ├── index.html              # 深色版
+│   ├── index-cases.html        # 對外交付案例牆
+│   ├── index-book.html         # 預約諮詢與合作方案
 │   ├── i18n/
 │   │   ├── core.js             # i18n runtime（語系切換邏輯）
 │   │   ├── dict-zh.js          # 繁體中文字典（fallback / default）
@@ -122,7 +126,7 @@ push main 後 GitHub Pages 約 1–2 分鐘自動部署，無需手動操作。
 | major | 定位轉移（如求職版→接案版）、大型改版 |
 | minor | 每次 loop 迭代 polish batch |
 
-目前版號：**v8.x**（2026-05）
+目前版號：**v9.x**
 
 完整版本紀錄：[CHANGELOG.md](./CHANGELOG.md)
 
