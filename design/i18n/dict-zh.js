@@ -246,7 +246,7 @@ window.DICT_ZH = {
   'sys.abacus.metric':        '對標天心 CPA',
   'sys.tianji.metric':        'HurricaneEdge 旗下',
   'sys.dagongzai.metric':     '28 天 · 51 commits 到生產',
-  'sys.gyre.metric':          '36 天 · 111 commits · R5 freeze',
+  'sys.gyre.metric':          '生產運行 · 持續維護中',
   'sys.lids.metric':          '9+ 系統接入',
   'sys.tentacle.metric':      '跨集團共用',
   'sys.headscale.metric':     '動態 IP 管理',
@@ -328,7 +328,7 @@ window.DICT_ZH = {
   'faq.03.q': '為何 US$ 10K/月不是按 hourly？',
   'faq.03.a': '月費模式讓負責人 + AI 副手團隊全力投入，不必為了計時打折注意力。\n\n重點不在「時數」，在**產出密度**——自家工具鏈讓單月產出等價傳統做法 2–3 個月進度（實證：SaaS 0→生產最快 23 天）。\n\n同等 hourly 預算（約 US$ 80/h × 125h）只買到一個工程師的單層交付；月費買的是整條 pipeline 全覆蓋：spec→設計→開發→審查→部署→維運。',
   'faq.04.q': '跟你合作會用到哪些 AI 工具？',
-  'faq.04.a': '**工具鏈**：Claude Code（主力）+ 自建 LLM Gateway（Brain）+ AI 副手角色庫（claude-agents）。\n\n所有 LLM 調用走自家 Anemone gateway —— client code 與資料全程不出您的環境（除非您授權）。',
+  'faq.04.a': '**工具鏈**：Claude Code（主力）+ 自建 LLM Gateway（Brain）+ AI 副手角色庫（claude-agents）。\n\nLLM 請求可經自家 Anemone gateway 統一控管；資料是否傳送至外部服務，取決於部署方式、所選模型供應商及專案約定。',
   'faq.05.q': '能不能只請你做某個 module，不要整套？',
   'faq.05.a': '可以，這就是「顧問諮詢」或「專案制」模式。常見 scope：1 週 OAuth/SSO 整合（PKCE + JWT + 多租戶 Tenant provision）、2 週 AI Agent 導入 PoC（LLM Gateway 選型 + Prompt 工程 + 工具鏈整合）、3 週 Cloud Run 現代化（容器化 + CD pipeline + 監控告警）。',
   'faq.06.q': '合作結束後 code 歸屬？',
@@ -350,7 +350,7 @@ window.DICT_ZH = {
   'cta.secondary':        '寄信先聊聊',
 
   // ── footer ────────────────────────────────────────────────────────────────
-  'footer.copy':          '© 2026 颶風軟體有限公司 HurricaneSoft Ltd. · 統編 80289779 · 負責人 王英豪 · 台北市忠孝東路六段 79 號 2 樓 · v9.02 · 最後更新 2026/05/26 22:43',
+  'footer.copy':          '© 2026 颶風軟體有限公司 HurricaneSoft Ltd. · 統編 80289779 · 負責人 王英豪 · 台北市忠孝東路六段 79 號 2 樓 · 最後更新 2026/09/14',
   'footer.interview':     '面試簡報',
 
   // ── tokens section（非用戶可見，但補完整）────────────────────────────────
@@ -366,7 +366,7 @@ window.DICT_ZH = {
   'tech.item.brain':      'Brain LLM Gateway (自建)',
   'tech.item.anemone':    'Anemone (自建 LLM ingress)',
   'tech.item.modelhub':   'Modelhub (自訓模型)',
-  'tech.item.newebpay':   '藍新科技 NewebPay',
+  'tech.item.newebpay':   '藍新金流 NewebPay',
   'tech.item.hpay':       'Hurricane Pay (自建集團統一金流)',
   'studio.soft.tc':       '颶風軟體',
   'studio.edge.tc':       '颶鋒科技',

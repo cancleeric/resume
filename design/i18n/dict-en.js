@@ -251,7 +251,7 @@ window.DICT_EN = {
   'sys.abacus.metric':        'Benchmarked against Tianxin CPA',
   'sys.tianji.metric':        'Under HurricaneEdge',
   'sys.dagongzai.metric':     '28 days · 51 commits to prod',
-  'sys.gyre.metric':          '36 days · 111 commits · R5 freeze',
+  'sys.gyre.metric':          'In production · actively maintained',
   'sys.lids.metric':          '9+ systems integrated',
   'sys.tentacle.metric':      'Cross-group shared',
   'sys.headscale.metric':     'Dynamic IP management',
@@ -335,7 +335,7 @@ window.DICT_EN = {
   'faq.03.q': 'Why US$10K/month instead of hourly billing?',
   'faq.03.a': 'The Monthly Retainer keeps the Principal and AI copilot team fully focused — no billing clock, no incentive to split attention.\n\nThe edge isn\'t more hours — it\'s **output density**: proprietary tooling compresses what a traditional team delivers in 2–3 months into a single month (proof: SaaS from zero to production in 23 days).\n\nThe same budget at hourly (~US$80/h × 125h) buys a single engineer at one layer; retainer buys full-pipeline coverage — spec → design → build → review → deploy → ops.',
   'faq.04.q': 'What AI tools will be used in an engagement?',
-  'faq.04.a': '**Stack**: Claude Code (primary) + self-built LLM Gateway (Brain) + AI copilot role library (claude-agents).\n\nAll LLM calls route through our self-hosted Anemone gateway — your client code and data stay in your environment unless you explicitly authorize otherwise.',
+  'faq.04.a': '**Stack**: Claude Code (primary) + self-built LLM Gateway (Brain) + AI copilot role library (claude-agents).\n\nLLM requests can be centrally governed through our self-hosted Anemone gateway. Whether data is sent to external services depends on the deployment model, selected model provider, and project agreement.',
   'faq.05.q': 'Can I hire you for just one module instead of the whole stack?',
   'faq.05.a': 'Absolutely — that\'s exactly what the Advisory or Project-based tiers are for. Common scopes: OAuth/SSO integration (PKCE + JWT + multi-tenant provisioning) in 1 week; AI Agent PoC (LLM gateway selection + prompt engineering + toolchain integration) in 2 weeks; Cloud Run modernization (containerization + CD pipeline + alerting) in 3 weeks.',
   'faq.06.q': 'Who owns the code after the engagement ends?',
@@ -359,7 +359,7 @@ window.DICT_EN = {
 
   // ── footer ────────────────────────────────────────────────────────────────
   // Brand / legal info kept bilingual (same as zh for non-translatable parts)
-  'footer.copy':          '© 2026 HurricaneSoft Ltd. · Tax ID 80289779 · Principal: Wang Ying-Hao · 2F, No.79, Sec.6, Zhongxiao E. Rd., Taipei · v9.02 · Last updated 2026/05/26 22:43',
+  'footer.copy':          '© 2026 HurricaneSoft Ltd. · Tax ID 80289779 · Principal: Wang Ying-Hao · 2F, No.79, Sec.6, Zhongxiao E. Rd., Taipei · Last updated 2026/09/14',
   'footer.interview':     'Interview Deck',
 
   // ── tokens section ────────────────────────────────────────────────────────
