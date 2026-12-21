@@ -1618,3 +1618,5 @@ html[lang="en"] .group-tree__name em { display: none; }
 .legacy-note { padding: 1rem; border-left: 3px solid #0ea5e9; }
 .legacy-downloads { display: grid; gap: .65rem; }
 @media (max-width: 640px) { .legacy-gallery { grid-template-columns: 1fr; } .legacy-gallery img { height: auto; max-height: 420px; } }
+
+@media print { .legacy-gallery figure { break-inside: avoid; } }
