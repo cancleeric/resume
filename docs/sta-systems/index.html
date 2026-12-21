@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STA｜三套 Web 系統｜王英豪作品案例</title><style>body{font:17px/1.8 system-ui,sans-serif;background:#f5f7fb;color:#17243b;margin:0}main{max-width:960px;margin:auto;padding:32px 22px}a{color:#1559a5}img{display:block;max-width:100%;height:auto;margin:24px auto;border-radius:8px}h1,h2,h3{line-height:1.35}h2{margin-top:48px}table{display:block;overflow:auto;border-collapse:collapse}th,td{padding:10px;border:1px solid #bcc9d8}p,li{overflow-wrap:anywhere}</style><main><nav><a href="../../resume.html#embedded-cases">← 返回履歷與作品集</a></nav><h1>STA｜協會三套 Web 系統開發</h1>
+<p>整理日期：2026-12-21。客戶：中華民國游泳救生協會（<a href="https://www.sta.org.tw/">sta.org.tw</a>）。王英豪確認三套系統均為本人開發案例。</p>
+<h2>系統與業務範圍</h2>
+<table>
+<thead>
+<tr>
+<th>系統</th>
+<th>入口</th>
+<th>業務功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>會員與課程報名前台</td>
+<td><code>/new_sta/</code></td>
+<td>會員資料、課程資訊與線上報名</td>
+</tr>
+<tr>
+<td>HRM 課程管理後台</td>
+<td><code>/hrm/</code></td>
+<td>課程建立、報名審核、付款確認與報表</td>
+</tr>
+<tr>
+<td>Webservice CMS 管理後台</td>
+<td><code>/webservice/</code></td>
+<td>網站內容、會員、文章、電子報、相簿、網頁、廣告與檔案管理</td>
+</tr>
+</tbody>
+</table>
+<p>HRM 在此指該專案的課程管理系統，不泛稱為完整人力資源／薪資系統；Webservice 是後台名稱，不僅指一組 API。</p>
+<h2>技術整理</h2>
+<ul>
+<li><strong>語言與架構：</strong>PHP、CodeIgniter、MVC／HMVC；依前台、課務管理與 CMS 分工建置應用。</li>
+<li><strong>資料層：</strong>MySQL；本輪僅核對既有文件及程式設定中的驅動類型，未直接連線資料庫。</li>
+<li><strong>前端：</strong>HTML、CSS、JavaScript；以傳統伺服器渲染頁面與瀏覽器互動完成業務流程，不套用未查證的 React／Vue 技術標籤。</li>
+<li><strong>後續維護版本：</strong>既有早期文件記錄 CodeIgniter 2／PHP 5.6；V2 前台 README 記錄 CodeIgniter 3／PHP 8.3.36，V2 CMS 原始碼版本常數為 CodeIgniter 3.1.13。各版本與日期分開，不宣稱三套系統現正跑同一版本，也不把後續升級全部歸為最初交付。</li>
+<li><strong>登入整合紀錄：</strong>維護文件記載 Google OAuth 與 Firebase Auth 的整合工作；僅作後續技術沿革，不宣稱三套正式端目前均已驗收，亦不將其倒填為原始開發年代的功能。</li>
+</ul>
+<h2>履歷摘要</h2>
+<blockquote>
+<p>為中華民國游泳救生協會開發會員／課程報名前台、HRM 課程管理後台與 Webservice CMS 三套系統，以 PHP、CodeIgniter、MySQL 及 HTML／CSS／JavaScript 串接會員、課程、報名、審核、付款確認、報表與網站內容管理流程，具前後台系統整合及長期既有系統維護經驗。</p>
+</blockquote>
+<h2>證據範圍</h2>
+<p>開發責任由本人確認；技術與模組由既有專案文件、README 與本機原始碼核對。去敏核對依據：2026-03-07 三件套專案總覽、V2 前台 README、V2 CMS <code>system/core/CodeIgniter.php</code>（3.1.13）及資料庫驅動設定。較新的文件與舊總覽存在版本差異，因此不以舊文件的部署狀態冒稱目前狀態。</p>
+<p>本輪公開網站首頁未提供可讀正文；未登入會員或管理後台，不宣稱已做正式端功能驗收。開發年份、用戶量、效能改善比例與商業成效未核對，不補造數字。不公開私人儲存庫路徑、登入資料、會員資料或內部維運文件。</p>
+<p>教育雲 V3 為另案，未混入此三套既有系統案例。</p></main></html>

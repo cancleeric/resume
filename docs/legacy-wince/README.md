@@ -46,10 +46,38 @@
 
 ## 環天科技車用系統
 
-本人確認參與環天第一款車用系統，上層 App 由本人開發，包含影音播放器等功能經驗。正確主選單、設定與播放器畫面尚待取得及認圖，這裡不放先前誤配的圖片。
+Eric 於 2026-12-21 確認將 GV-201、GTV-380 的上層 APP 開發經歷納入履歷。工作範圍為車機上層應用，包含影音播放器等；不將導航引擎、影音解碼核心、藍牙協議或整機全部歸為本人開發。
 
-- [環天官方年報](https://www.globalsat.com.tw/files/環天112年股東會年報.pdf)：記載 GLOBALVIEW GV-101 於 2005 年 7 月開發完成並上市，GV-201 於 2006 年 2 月開發完成並上市。
-- [GV-101 使用手冊文字與目錄](https://www.manualslib.com/manual/622721/Globalview-Gv-101.html)：主選單、照片、音樂與設定等章節的查找入口。尚未取得可核對的介面圖，不宣稱已完成認圖。
+### 產品時間軸
+
+- **GV-101：2005 年 7 月開發完成並上市**（背景機型；個別機型參與仍待確認）。
+- **GV-201：2006 年 2 月開發完成並上市**。
+- **GTV-380：2007 年開發完成**，第一代導航＋數位電視；FCC 認證日期為 **2007-12-04**。
+
+以上是產品時間，不是本人任職起迄；個人參與的確切起迄月份尚待補充。GTV-380 手冊版本日期 2009-10-23 不是產品開發年。查證與本人確認日期：2026-12-21。
+
+來源：[環天官方年報](https://www.globalsat.com.tw/files/環天112年股東會年報.pdf)、[GTV-380 FCC 記錄](https://fccid.io/RIDGTV-380)。
+
+### GV-201｜上層 APP（2006）
+
+![GV-201 主選單](images/gv201-menu.jpg)
+![GV-201 音樂播放器](images/gv201-mp3.jpg)
+![GV-201 系統設定](images/gv201-settings.jpg)
+
+實機照片來源：[2006 年評測原文](https://cjay.cc/2006/09/gsat-gv-201/)。照片權利屬原作者；非本人拍攝。
+
+### GTV-380｜上層 APP（2007）
+
+![GTV-380 正面外觀示意圖，非實機照片](images/gtv380-front.png)
+![GTV-380 主選單](images/gtv380-menu.jpg)
+![GTV-380 音樂播放器](images/gtv380-music.jpg)
+![GTV-380 系統設定](images/gtv380-settings.jpg)
+![GTV-380 藍牙免持應用介面](images/gtv380-bluetooth.jpg)
+![GTV-380 數位電視應用介面](images/gtv380-tv.jpg)
+
+圖片為官方手冊原圖（第 9、17、19、23、28、43 頁），非重繪。展示產品應用介面，不代表每個底層模組皆由本人實作。
+
+[下載原始中文手冊](documents/GTV-380-TC.pdf) · [官方來源](https://www.globalsat.com.tw/files/GTV-380-V1.0-2009-10-23-TC.pdf)。手冊與介面權利屬環天等原權利人。
 
 ## 其他本人補充的經驗
 
@@ -62,7 +90,7 @@
 1. 米迪亞與環天的任職起迄，對照產品開發完成／上市時間。
 2. EM-500、E-2000 之間的專案版本與本人實際參與期間。
 3. 設定、Toolbar 與 Menu Bar 的功能分工及原畫面；不把第三方 bTASK 當作本人作品。
-4. 環天正確 App 介面、具體機型與個別模組；廣達樣品機的年度與型號。
+4. 環天個人參與起迄月份及個別模組分工；廣達樣品機的年度與型號。
 
 「當年台灣只有兩款」、競品是否 Panasonic、全球機場銷售數等回憶，未經公開來源核對前不列為對外已驗證事實。
 
@@ -85,4 +113,4 @@
 | EM-500 照片／影片 App | [PDF](documents/photo-video.pdf) |
 | BSQUARE bTASK（第三方工具參考，非本人作品） | [PDF](documents/toolbar.pdf) |
 
-文件為公開歷史產品手冊，權利屬Casio／BSQUARE等原權利人，不代表王英豪撰寫手冊；完整性雜湊見[manifest.json](documents/manifest.json)。
+文件為公開歷史產品手冊，權利屬Casio／BSQUARE／環天等原權利人，不代表王英豪撰寫手冊；完整性雜湊見[manifest.json](documents/manifest.json)。
