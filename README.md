@@ -151,3 +151,7 @@ GitHub Pages 設定：Source = `main` branch，根目錄 `/`
 - 電話：0921-107-206
 - 統一編號：80289779（可開發票）
 - 官網：https://www.hurricanesoft.com.tw
+
+## 歷史嵌入式開發案例與文件
+
+標準版 `resume.html#embedded-cases` 收錄 Casio CASSIOPEIA、環天車用系統、廣達樣品機及 DCOM／ActiveX 等經驗。介面來源、版本核對與原始 PDF 下載見 [歷史案例資料](docs/legacy-wince/README.md)。現有 AI 求職主履歷不因此改寫。
