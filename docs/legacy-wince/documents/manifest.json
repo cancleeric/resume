@@ -28,5 +28,10 @@
     "file": "toolbar.pdf",
     "bytes": 45444,
     "sha256": "0a3a6eab638b5f70f3851c87100066579dba4e8ab2dbdadc25bb3f68b1d896a8"
+  },
+  {
+    "file": "GTV-380-TC.pdf",
+    "bytes": 3543826,
+    "sha256": "5d5d84e063e58bdedc7e971fd027ffc732fa3e2a2e6c5e585bdcde48ec0848dd"
   }
 ]
