@@ -154,4 +154,8 @@ GitHub Pages 設定：Source = `main` branch，根目錄 `/`
 
 ## 歷史嵌入式開發案例與文件
 
-標準版 `resume.html#embedded-cases` 收錄 Casio CASSIOPEIA、環天車用系統、廣達樣品機及 DCOM／ActiveX 等經驗。介面來源、版本核對與原始 PDF 下載見 [歷史案例資料](docs/legacy-wince/README.md)。現有 AI 求職主履歷不因此改寫。
+標準版 `resume.html#embedded-cases` 收錄 Casio CASSIOPEIA、環天車用系統及廣達樣品機等經驗。介面來源、版本核對與原始 PDF 下載見 [歷史案例資料](docs/legacy-wince/README.md)。現有 AI 求職主履歷不因此改寫。
+
+## 東岸互動與 STA 開發案例
+
+標準版歷史案例區納入[東岸 PHP POP 線上編輯器](docs/east-coast-pop/README.md)及[STA 三套 Web 系統](docs/sta-systems/README.md)。東岸附原專利公報下載，網站附圖不冒編輯器操作畫面；STA 以版本分層整理技術。不改獨立 AI 求職主履歷。
