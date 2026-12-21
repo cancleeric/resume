@@ -1,0 +1,32 @@
+[
+  {
+    "file": "menu.pdf",
+    "bytes": 90174,
+    "sha256": "eb40e10dea8cce22729479d5a251a37b8b6909f3848ad4675d7acbbc5010fa32"
+  },
+  {
+    "file": "address.pdf",
+    "bytes": 129472,
+    "sha256": "c993ab2d4b90df006c13ca2f5e24b107cbb2860bf5d2e46a9355d3c7a1ea0076"
+  },
+  {
+    "file": "calendar.pdf",
+    "bytes": 256677,
+    "sha256": "04b3d0c0715da6fbbe3ea6dbca9a14935e1576f4945488505f2d3bcc11282d33"
+  },
+  {
+    "file": "photo-video.pdf",
+    "bytes": 845208,
+    "sha256": "74b78683c2759965b66fc3f1805819ae0fa6b069251022d017c69233b20bf3cd"
+  },
+  {
+    "file": "E2000UG.pdf",
+    "bytes": 3102331,
+    "sha256": "46a696e5f308d70760e7da3749ea800f290150871cd8982b429018af9b1b533f"
+  },
+  {
+    "file": "toolbar.pdf",
+    "bytes": 45444,
+    "sha256": "0a3a6eab638b5f70f3851c87100066579dba4e8ab2dbdadc25bb3f68b1d896a8"
+  }
+]

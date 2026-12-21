@@ -219,7 +219,8 @@
           <li><a href="#服務項目-services" id="toc-服務項目-services" data-i18n="toc-services">服務項目</a></li>
           <li><a href="#接案模式-how-we-work" id="toc-接案模式-how-we-work" data-i18n="toc-pricing">接案模式 / 報價</a></li>
           <li><a href="#可交付的系統類型-deliverable-systems" id="toc-可交付的系統類型-deliverable-systems" data-i18n="toc-deliverables">可交付的系統類型</a></li>
-          <li><a href="#近期交付案例-recent-deliveries" id="toc-近期交付案例-recent-deliveries" data-i18n="toc-cases">近期交付案例</a></li>
+          <li><a href="#近期交付案例-recent-deliveries" id="toc-近期交付案例-recent-deliveries" data-i18n="toc-cases">開發與交付案例</a></li>
+          <li><a href="#embedded-cases" id="toc-embedded-cases" data-i18n="toc-embedded">嵌入式與早期開發案例</a></li>
           <li><a href="#技術棧-tech-stack" id="toc-技術棧-tech-stack" data-i18n="toc-stack">技術棧</a></li>
           <li><a href="#開源研究-open-source" id="toc-開源研究-open-source" data-i18n="toc-oss">開源研究</a></li>
           <li><a href="#工作室背景-about-the-studio" id="toc-工作室背景-about-the-studio" data-i18n="toc-about">工作室背景</a></li>
@@ -464,7 +465,7 @@
       <li data-i18n="item-headscale"><strong>Headscale — 颶風軟體內部 VPN</strong>　自架 tailnet；ACL 鎖定 + 跨辦公室節點互通；動態 IP 管理</li>
     </ul>
 
-    <h2 id="近期交付案例-recent-deliveries" data-i18n="h2-cases">近期交付案例 — Recent Deliveries</h2>
+    <h2 id="近期交付案例-recent-deliveries" data-i18n="h2-cases">開發與交付案例 — Development &amp; Deliveries</h2>
 
     <h3 data-i18n="cases-h3-saas">2026 Q1-Q2 對外 SaaS 產品上線</h3>
     <ul>
@@ -489,6 +490,37 @@
       <li data-i18n="case-game"><strong>iOS 多功能社交遊戲平台</strong>（2023/06 - 2024/04）— 多米諾骨牌對戰手遊，SwiftUI + SpriteKit + Firebase + CloudKit，即時多人對戰、AI 聊天、AdMob 廣告，已上 App Store</li>
       <li data-i18n="case-firebase"><strong>社交遊戲 Firebase 營運後台</strong>（2024/03 - 2024/12）— Blazor Server (.NET 9) + Firebase Admin SDK，656+ 工時獨立完成，8 大模組分階段交付，涵蓋<strong>玩家管理、行為分析、客服工單、廣告收益監控</strong></li>
     </ul>
+
+    <section id="embedded-cases" class="legacy-cases" aria-labelledby="embedded-cases-title">
+      <h2 id="embedded-cases-title" data-i18n="legacy-title">嵌入式與早期開發案例</h2>
+      <p data-i18n="legacy-intro">從掌上型電腦、車用系統到企業平台，以下是王英豪本人歷年參與的開發案例，包含任職期間的產品開發，不限於颶風軟體成立後的接案。</p>
+      <h3 data-i18n="legacy-casio-title">Casio CASSIOPEIA｜Windows CE 應用開發</h3>
+      <p data-i18n="legacy-casio-desc">於米迪亞從事 C++／Windows CE 應用開發，包含行事曆、果凍立體按鈕的 Menu 主選單與子選單，以及提供應用切換和系統狀態資訊的 Menu Bar。其他應用經驗涵蓋聯絡人、設定、工具列與照片功能。</p>
+      <div class="legacy-gallery">
+        <figure><img src="docs/legacy-wince/images/casio-jelly-menu.png" alt="Casio 淡紫色立體按鈕 Menu 主選單與子選單" loading="lazy" width="450" height="272"><figcaption data-i18n="legacy-menu-caption">Menu 主選單與子選單｜本人已認圖確認；畫面出自 E-2000 官方手冊第54頁。</figcaption></figure>
+        <figure><img src="docs/legacy-wince/images/casio-mobile-calendar.png" alt="Casio Mobile Calendar 日週月與三個月檢視" loading="lazy" width="680" height="890"><figcaption data-i18n="legacy-calendar-caption">行事曆｜本人已認圖確認；EM-500 應用手冊第4頁。</figcaption></figure>
+        <figure><img src="docs/legacy-wince/images/casio-mobile-address-book.png" alt="Casio Mobile Address Book 聯絡人輸入與名片瀏覽介面" loading="lazy" width="730" height="1050"><figcaption data-i18n="legacy-address-caption">聯絡人｜公開手冊介面參考，個別版本仍在核對。</figcaption></figure>
+        <figure><img src="docs/legacy-wince/images/casio-picture-video.png" alt="Casio Picture and Video Player 照片影片縮圖索引" loading="lazy" width="380" height="460"><figcaption data-i18n="legacy-photo-caption">照片／影片 App｜公開手冊介面參考，不將整套播放器全部歸為本人實作。</figcaption></figure>
+      </div>
+      <p class="legacy-note" data-i18n="legacy-version-note">機型與版本：本人確認曾參與 EM-500；果凍按鈕 Menu 與 Menu Bar 的認圖來源是 E-2000 官方手冊。兩者分開標示，確切專案年度與版本沿用關係仍待核對。</p>
+      <h3 data-i18n="legacy-other-title">車用系統、樣品機與元件整合</h3>
+      <ul>
+        <li data-i18n="legacy-globalsat"><strong>環天科技｜第一款車用系統上層 App</strong>：參與車機應用開發，包含影音播放器等功能；產品型號與介面原圖持續補齊。</li>
+        <li data-i18n="legacy-quanta"><strong>廣達｜樣品機開發</strong>：參與嵌入式裝置樣品機開發，具裝置應用與系統整合經驗。</li>
+        <li data-i18n="legacy-east"><strong>東岸互動｜DCOM／ActiveX 元件</strong>：前期以 C++ 開發 DCOM／ActiveX 元件；不將整套線上海報系統列為 C++ 專案。</li>
+      </ul>
+      <h3 data-i18n="legacy-download-title">原始文件下載</h3>
+      <p data-i18n="legacy-download-note">提供歷史產品手冊供查閱介面與功能；手冊及商標權利屬原權利人，並非本人撰寫的文件。</p>
+      <ul class="legacy-downloads">
+        <li><a href="docs/legacy-wince/documents/E2000UG.pdf" download data-i18n="legacy-dl-e2000">E-2000 官方手冊（含果凍 Menu／Menu Bar，第53–54頁）· PDF · 3.0 MB</a></li>
+        <li><a href="docs/legacy-wince/documents/calendar.pdf" download data-i18n="legacy-dl-calendar">EM-500 行事曆 · PDF · 31頁</a></li>
+        <li><a href="docs/legacy-wince/documents/address.pdf" download data-i18n="legacy-dl-address">EM-500 聯絡人 · PDF · 20頁</a></li>
+        <li><a href="docs/legacy-wince/documents/menu.pdf" download data-i18n="legacy-dl-menu">EM-500 Menu 3.1（綠色方格版本對照）· PDF · 18頁</a></li>
+        <li><a href="docs/legacy-wince/documents/photo-video.pdf" download data-i18n="legacy-dl-photo">EM-500 照片／影片 App · PDF · 61頁</a></li>
+        <li><a href="docs/legacy-wince/documents/toolbar.pdf" download data-i18n="legacy-dl-btask">bTASK 第三方工具參考（BSQUARE，非本人作品）· PDF · 4頁</a></li>
+      </ul>
+      <p><a href="https://github.com/cancleeric/resume/tree/main/docs/legacy-wince" data-i18n="legacy-sources">查看案例來源、版本說明與認圖紀錄 →</a></p>
+    </section>
 
     <h2 id="技術棧-tech-stack" data-i18n="h2-stack">技術棧 — Tech Stack</h2>
     <div class="stack-row">
@@ -668,6 +700,29 @@
 //  Key = data-i18n value   Value = English innerHTML
 // ============================================================
 const I18N = {
+  'toc-embedded': 'Embedded & Early Development',
+  'legacy-title': 'Embedded & Early Development Cases',
+  'legacy-intro': 'Selected projects Eric Wang personally contributed to across handheld computers, in-vehicle systems and enterprise platforms, including work completed during earlier employment.',
+  'legacy-casio-title': 'Casio CASSIOPEIA — Windows CE Applications',
+  'legacy-casio-desc': 'C++ / Windows CE application development during earlier employment, including the calendar, rounded jelly-style Menu and submenus, and Menu Bar for application switching and system status. Additional experience includes contacts, settings, toolbars and photo applications.',
+  'legacy-menu-caption': 'Menu and submenus — identified by Eric as his work; pictured in the official E-2000 manual, p.54.',
+  'legacy-calendar-caption': 'Calendar — identified by Eric as his work; EM-500 application manual, p.4.',
+  'legacy-address-caption': 'Address Book — published manual reference; the specific version is still being matched.',
+  'legacy-photo-caption': 'Picture / Video App — published manual reference, not a claim of sole authorship of the entire player.',
+  'legacy-version-note': 'Version note: Eric confirmed work on the EM-500. The identified jelly-style Menu and Menu Bar are documented in the E-2000 manual. Exact project dates and cross-model version history remain under verification.',
+  'legacy-other-title': 'Vehicle Systems, Prototypes & Components',
+  'legacy-globalsat': '<strong>GlobalSat — first in-vehicle system application layer</strong>: application development including multimedia playback; model and original interface images are being documented.',
+  'legacy-quanta': '<strong>Quanta — prototype development</strong>: embedded device prototype development and application / system integration.',
+  'legacy-east': '<strong>East Coast Interactive — DCOM / ActiveX components</strong>: early C++ component development, not a claim that the entire online poster system was written in C++.',
+  'legacy-download-title': 'Download Original Documents',
+  'legacy-download-note': 'Historical product manuals for interface and feature reference. Documents and trademarks belong to their respective rights holders; these manuals were not authored by Eric.',
+  'legacy-dl-e2000': 'Official E-2000 manual (jelly-style Menu / Menu Bar, pp.53–54) · PDF · 3.0 MB',
+  'legacy-dl-calendar': 'EM-500 Calendar · PDF · 31 pages',
+  'legacy-dl-address': 'EM-500 Address Book · PDF · 20 pages',
+  'legacy-dl-menu': 'EM-500 Menu 3.1 (green-grid version reference) · PDF · 18 pages',
+  'legacy-dl-photo': 'EM-500 Picture / Video App · PDF · 61 pages',
+  'legacy-dl-btask': 'bTASK third-party reference (BSQUARE, not an Eric project) · PDF · 4 pages',
+  'legacy-sources': 'Case sources, version notes and identification records →',
   // version switcher (in topbar)
   'vs-standard':     'Standard',
   'vs-design-dark':  'Design · Dark',
@@ -721,7 +776,7 @@ const I18N = {
   'toc-services':     'Services',
   'toc-pricing':      'Pricing / How We Work',
   'toc-deliverables': 'Deliverable Systems',
-  'toc-cases':        'Case Studies',
+  'toc-cases':        'Development & Deliveries',
   'toc-stack':        'Tech Stack',
   'toc-about':        'About the Studio',
   'toc-faq':          'FAQ',
@@ -858,7 +913,7 @@ const I18N = {
   'item-headscale':   '<strong>Headscale — HurricaneSoft Internal VPN</strong>&nbsp; Self-hosted tailnet; ACL-locked + cross-office connectivity; dynamic IP management',
 
   // recent deliveries section
-  'h2-cases':         'Recent Deliveries',
+  'h2-cases':         'Development & Deliveries',
   'cases-h3-saas':    '2026 Q1–Q2 External SaaS Products Launched',
   'case-manta':       '<strong>Manta v2.55.0</strong> (2026/05) — AI Workflow Canvas (Coze alternative), multi-tenant in production; same month completed JWT httpOnly cookie migration + LIDS end_session + CSRF PoC BLOCKED (CISO/compliance dual review PASS)',
   'case-conch':       '<strong>Conch (RS) v4.0.0</strong> (2026/04 GA) — Reservation SaaS launched, 1,265+ tests all passing, 28 DB migrations, 29 PRs merged, CI 4 jobs all green; includes CRM / tablet mode / no-show management / public directory',
