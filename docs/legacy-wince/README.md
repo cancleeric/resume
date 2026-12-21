@@ -1,12 +1,12 @@
 # 早期 C++／Windows CE 應用開發案例
 
-整理日期：2026-12-21。這是歷史案例與公開來源索引，供個別應徵補充使用；不更動現有 AI 取向主履歷或網站。
+整理日期：2026-12-21。這是歷史案例與公開來源索引，供個別應徵補充使用；已整合至標準版接案介紹頁的歷史案例區，不改獨立 AI 求職主履歷。
 
 ## Casio CASSIOPEIA：米迪亞時期
 
 王英豪於米迪亞時期從事 Casio CASSIOPEIA 系列 Windows CE 應用開發，包含行事曆、Menu 主選單／子選單及 Menu Bar。另有聯絡人、設定、Toolbar、照片等應用經驗；各版本與機型的對應持續核對。
 
-以下區分「本人認圖確認」與「公開手冊提供的畫面」，不以產品原有功能直接推定全部由本人開發。圖片取自原手冊的介面部分，未重繪；手冊及介面之權利屬原權利人。完整手冊保留來源連結，不在此倉庫重新散布。
+以下區分「本人認圖確認」與「公開手冊提供的畫面」，不以產品原有功能直接推定全部由本人開發。圖片取自原手冊的介面部分，未重繪；手冊及介面之權利屬原權利人。完整手冊依本人要求保存於 documents/，提供下載，並保留原始來源連結與權利標示。
 
 ### 已認圖：行事曆 Mobile Calendar
 
@@ -73,3 +73,16 @@
 - [Casio 官方 E-2000 使用手冊](https://support.casio.jp/storage/pdf/016/E2000UG.pdf)
 
 產品資料可核對產品功能與版本；本人開發責任由本人確認，兩者不混為第三方任職證明。
+
+## 本倉庫文件下載
+
+| 文件 | 下載 |
+|---|---|
+| E-2000 官方手冊（含果凍 Menu／Menu Bar） | [PDF](documents/E2000UG.pdf) |
+| EM-500 行事曆 | [PDF](documents/calendar.pdf) |
+| EM-500 聯絡人 | [PDF](documents/address.pdf) |
+| EM-500 Menu 3.1（綠色方格版本對照） | [PDF](documents/menu.pdf) |
+| EM-500 照片／影片 App | [PDF](documents/photo-video.pdf) |
+| BSQUARE bTASK（第三方工具參考，非本人作品） | [PDF](documents/toolbar.pdf) |
+
+文件為公開歷史產品手冊，權利屬Casio／BSQUARE等原權利人，不代表王英豪撰寫手冊；完整性雜湊見[manifest.json](documents/manifest.json)。
