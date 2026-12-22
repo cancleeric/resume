@@ -247,10 +247,6 @@ function Pricing() {
               <div className="price-label">{tier.label}</div>
               <h3 className="price-tc">{t(tier.tcKey)}</h3>
               <p className="price-tagline">{t(tier.taglineKey)}</p>
-              <div className="price-amount">
-                <span className="num">{t('pricing.quote')}</span>
-                <span className="unit">{t(tier.unitKey)}</span>
-              </div>
               <p className="price-desc">{t(tier.descKey)}</p>
               <div className="price-divider"></div>
               <ul className="price-includes">
