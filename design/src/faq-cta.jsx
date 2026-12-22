@@ -74,12 +74,12 @@ function FAQ() {
           <div className="faq-list">
             {items.map((it, i) => (
               <div key={i} className={`faq-item ${open === i ? 'open' : ''}`}>
-                <button className="faq-q" onClick={() => setOpen(open === i ? -1 : i)}>
+                <button type="button" className="faq-q" aria-expanded={open === i} aria-controls={`faq-answer-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
                   <span className="faq-num">Q.{String(i + 1).padStart(2, '0')}</span>
                   <span className="faq-q-text">{it.q}</span>
                   <span className="chev"><ChevronDown size={16}/></span>
                 </button>
-                <div className="faq-a">
+                <div id={`faq-answer-${i}`} className="faq-a" hidden={open !== i}>
                   {it.a.split('\n\n').map((para, pi) => (
                     <p key={pi} className="faq-a-para">
                       {para.split(/(\*\*[^*]+\*\*)/g).map((seg, si) =>
