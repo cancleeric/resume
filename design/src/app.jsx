@@ -18,6 +18,7 @@ function Nav({ onMenuOpen }) {
           </span>
         </a>
         <nav className="nav-links">
+          <a href="../services/" className="nav-link-text">{window.LANG === 'en' ? 'Business services' : '企業營運服務'}</a>
           <a href="#services" className="nav-link-text">{t('nav.services')}</a>
           <a href="#pricing" className="nav-link-text">{t('nav.pricing')}</a>
           <a href="#systems" className="nav-link-text">{t('nav.systems')}</a>
@@ -49,6 +50,7 @@ function Nav({ onMenuOpen }) {
 
 function MobileMenu({ open, onClose }) {
   const links = [
+    { href: '../services/', labelKey: null, en: 'BUSINESS SERVICES' },
     { href: '#services', labelKey: 'mobile.link.services', en: 'SERVICES' },
     { href: '#pricing', labelKey: 'mobile.link.pricing', en: 'PRICING' },
     { href: '#systems', labelKey: 'mobile.link.systems', en: 'SYSTEMS' },
@@ -73,7 +75,7 @@ function MobileMenu({ open, onClose }) {
           {links.map((l, i) => (
             <a key={l.href} href={l.href} onClick={onClose} style={{ animationDelay: `${i * 0.04 + 0.1}s` }}>
               <span className="mm-num">{String(i + 1).padStart(2, '0')}</span>
-              <span className="mm-tc">{t(l.labelKey)}</span>
+              <span className="mm-tc">{l.labelKey ? t(l.labelKey) : (window.LANG === 'en' ? 'Business services' : '企業營運服務')}</span>
               <span className="mm-en">{l.en}</span>
               <ArrowUpRight size={14}/>
             </a>
