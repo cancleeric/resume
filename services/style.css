@@ -2,7 +2,3 @@
 /* CSS switching also works without JavaScript. */
 .hero .overview-desktop{display:block}.hero .overview-mobile{display:none}
 @media(max-width:899px){.hero .overview-desktop{display:none}.hero .overview-mobile{display:block}}
-html[data-view="desktop"] .hero .overview-desktop{display:block}
-html[data-view="desktop"] .hero .overview-mobile{display:none}
-html[data-view="mobile"] .hero .overview-desktop{display:none}
-html[data-view="mobile"] .hero .overview-mobile{display:block}
