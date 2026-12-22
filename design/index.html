@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="dark">
+<html lang="zh-Hant" data-theme="light">
 <head>
+<script>try { document.documentElement.dataset.theme = (new URL(location.href).searchParams.get("theme") || localStorage.getItem("design-theme")) === "dark" ? "dark" : "light"; } catch (_) { document.documentElement.dataset.theme = new URL(location.href).searchParams.get("theme") === "dark" ? "dark" : "light"; }</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0E1015" />
-<title>颶風軟體有限公司 · HurricaneSoft Ltd. — 開發流程自動化接案 · 一年交付 14+ 產品</title>
-<meta name="description" content="颶風軟體有限公司（HurricaneSoft Ltd.）— 把整套開發流程自動化（規格→設計→實作→審查→部署→維運），一個人扛起以往需要整支團隊的產出。SaaS 最快 23 天上線（214 commits 可查）。月費 US$ 10,000，可開發票（統編 80289779）。" />
+<meta name="theme-color" content="#FFFFFF" />
+<title>颶風軟體｜AI 應用整合、企業系統開發與部署</title>
+<meta name="description" content="由王英豪負責技術規劃與軟體實作，提供 AI 應用整合、企業系統開發、既有系統現代化及部署維運服務。先釐清需求、可交付範圍與驗收方式，再議定合作安排。" />
 <meta name="keywords" content="開發流程自動化, AI Agent, 接案, 台灣, 自動化軟體開發, AI 接案, 程式外包, 工作室, LLM Gateway, 多租戶 SaaS, Cloud Run, 王英豪, HurricaneSoft, Taiwan software outsourcing, Studio for Hire" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="zh_TW" />
 <meta property="og:locale:alternate" content="en_US" />
-<meta property="og:title" content="颶風軟體有限公司 · HurricaneSoft Ltd. — 開發流程自動化接案 · 一年交付 14+ 產品" />
-<meta property="og:description" content="颶風軟體把規格→設計→實作→審查→部署→維運整條流程自動化，SaaS 最快 23 天上線。自有產品與客戶案例已投入正式運行。" />
-<meta property="og:url" content="https://cancleeric.github.io/resume/design/index.html" />
-<link rel="canonical" href="https://cancleeric.github.io/resume/design/index.html" />
-<link rel="alternate" hreflang="zh-Hant" href="https://cancleeric.github.io/resume/design/index.html" />
-<link rel="alternate" hreflang="en" href="https://cancleeric.github.io/resume/design/index.html" />
-<link rel="alternate" hreflang="x-default" href="https://cancleeric.github.io/resume/design/index.html" />
+<meta property="og:title" content="颶風軟體｜AI 應用整合、企業系統開發與部署" />
+<meta property="og:description" content="由王英豪負責技術規劃與軟體實作，提供 AI 應用整合、企業系統開發、既有系統現代化及部署維運服務。先釐清需求、可交付範圍與驗收方式，再議定合作安排。" />
+<meta property="og:url" content="https://cancleeric.github.io/resume/design/" />
+<link rel="canonical" href="https://cancleeric.github.io/resume/design/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://cancleeric.github.io/resume/design/" />
+<link rel="alternate" hreflang="en" href="https://cancleeric.github.io/resume/design/" />
+<link rel="alternate" hreflang="x-default" href="https://cancleeric.github.io/resume/design/" />
 <meta property="og:site_name" content="颶風軟體有限公司 HurricaneSoft Ltd." />
 <meta property="og:image" content="https://cancleeric.github.io/resume/assets/avatar.jpg" />
 <meta property="og:image:width" content="512" />
@@ -25,8 +26,8 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@cancleeric" />
 <meta name="twitter:creator" content="@cancleeric" />
-<meta name="twitter:title" content="颶風軟體有限公司 · HurricaneSoft Ltd. — 開發流程自動化接案 · 一年交付 14+ 產品" />
-<meta name="twitter:description" content="一個人扛起整支團隊的產出 · SaaS 最快 23 天上線 · 30+ 生產系統 · 月費 US$ 10K · 專案制起" />
+<meta name="twitter:title" content="颶風軟體｜AI 應用整合、企業系統開發與部署" />
+<meta name="twitter:description" content="由王英豪負責技術規劃與軟體實作，提供 AI 應用整合、企業系統開發、既有系統現代化及部署維運服務。先釐清需求、可交付範圍與驗收方式，再議定合作安排。" />
 <meta name="twitter:image" content="https://cancleeric.github.io/resume/assets/avatar.jpg" />
 <meta name="twitter:image:alt" content="王英豪 — 颶風軟體有限公司 負責人" />
 
@@ -39,37 +40,31 @@
   "alternateName": "HurricaneSoft Ltd.",
   "url": "https://cancleeric.github.io/resume/",
   "image": "https://cancleeric.github.io/resume/assets/avatar.jpg",
-  "description": "把整套開發流程自動化（規格→設計→實作→審查→部署→維運），一個人扛起以往需要整支團隊的產出。SaaS 最快 23 天上線（214 commits 可查）。",
+  "description": "由王英豪負責技術規劃與軟體實作，提供 AI 應用整合、企業系統開發、既有系統現代化及部署維運服務。先釐清需求、可交付範圍與驗收方式，再議定合作安排。",
   "foundingDate": "2002",
   "taxID": "80289779",
-  "founder": { "@type": "Person", "name": "王英豪" },
+  "founder": {
+    "@type": "Person",
+    "name": "王英豪"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "忠孝東路六段79號2樓",
     "addressLocality": "台北市",
     "addressCountry": "TW"
   },
-  "areaServed": ["TW", "Worldwide"],
-  "priceRange": "US$10,000/月起",
+  "areaServed": [
+    "TW",
+    "Worldwide"
+  ],
   "currenciesAccepted": "USD",
   "paymentAccepted": "Wire Transfer, Wise, Cryptocurrency (USDC)",
   "telephone": "+886-921-107-206",
   "email": "cancleeric@gmail.com",
-  "sameAs": ["https://www.hurricanesoft.com.tw", "https://github.com/cancleeric"],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "接案服務項目",
-    "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "開發流程自動化", "description": "規格→設計→實作→審查→部署→維運整條流程自動化，AI 副手分工 + Agent 框架 + 自建 CI/CD。" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI / LLM 平台整合", "description": "自建 LLM Gateway、計費中心、Provider routing、RAG、多 Agent 協作框架。" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "多租戶 SaaS 從 0 到上線", "description": "多租戶資料隔離、計費、Admin 後台、SDK／API 共用層。" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "身份 / 安全基礎建設", "description": "OAuth2 / OIDC Identity Provider 自建、SSO 跨系統串接、MFA、密鑰管理。" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "金流 / 訂閱整合", "description": "PayPal / 跨境金流串接、Webhook 設計、訂閱與發票、多租戶帳務隔離。" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "GCP Cloud Run 部署架構", "description": "容器化、Cloud Build pipeline、Artifact Registry、Secret Manager 整合。" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "既有系統現代化", "description": ".NET Framework → .NET 8 + Blazor、單體 → 微服務、PHP / Legacy → FastAPI / Next.js。" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI 補助計畫輔導", "description": "SBIR / AI 躍昇 / 數位轉型 / SIIR 方案資格評估，計畫書撰寫至 AI 系統開發落地全程協助。" } }
-    ]
-  }
+  "sameAs": [
+    "https://www.hurricanesoft.com.tw",
+    "https://github.com/cancleeric"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -77,14 +72,70 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "檔期多久能排到？", "acceptedAnswer": { "@type": "Answer", "text": "顧問諮詢目前可安排（最少 4 小時）。月費 Retainer 同時段最多 2 案；專案制與月費合作的啟動時間會在確認 scope 後明確排定。" } },
-    { "@type": "Question", "name": "會簽 NDA / 開發票嗎？", "acceptedAnswer": { "@type": "Answer", "text": "會。可開立公司行號統編發票（80289779）。標準 NDA 模板可立即簽署，客製 NDA 24 小時內回覆。付款支援電匯／Wise／加密貨幣（USDC）。" } },
-    { "@type": "Question", "name": "為何 US$ 10K/月不是按 hourly？", "acceptedAnswer": { "@type": "Answer", "text": "月費模式讓負責人 + AI 副手團隊全力投入，不必為了計時打折注意力。重點不在「時數」，在產出密度——自家工具鏈讓單月產出等價傳統做法 2–3 個月進度（實證：SaaS 0→生產最快 23 天）。同等 hourly 預算（約 US$ 80/h × 125h）只買到一個工程師的單層交付；月費買的是整條 pipeline 全覆蓋：規格→設計→開發→審查→部署→維運。" } },
-    { "@type": "Question", "name": "跟你合作會用到哪些 AI 工具？", "acceptedAnswer": { "@type": "Answer", "text": "工具鏈：Claude Code（主力）+ 自建 LLM Gateway（Brain）+ AI 副手角色庫（claude-agents）。LLM 請求可經自家 Anemone gateway 統一控管；資料是否傳送至外部服務，取決於部署方式、所選模型供應商及專案約定。" } },
-    { "@type": "Question", "name": "能不能只請你做某個 module，不要整套？", "acceptedAnswer": { "@type": "Answer", "text": "可以，這就是「顧問諮詢」或「專案制」模式。常見 scope：1 週 OAuth/SSO 整合（PKCE + JWT + 多租戶 Tenant provision）、2 週 AI Agent 導入 PoC（LLM Gateway 選型 + Prompt 工程 + 工具鏈整合）、3 週 Cloud Run 現代化（容器化 + CD pipeline + 監控告警）。" } },
-    { "@type": "Question", "name": "合作結束後 code 歸屬？", "acceptedAnswer": { "@type": "Answer", "text": "專案制 / 月費結束後，code、文件、CI/CD 設定、密鑰管理規範全交付給您；不需等到結案——每個里程碑驗收完即可拿走當下完整版本，隨時可帶走給任何團隊接手。自家通用工具（Brain LLM Gateway 等）可授權使用，不另收授權費。" } },
-    { "@type": "Question", "name": "工作室規模這麼小，萬一你檔期滿了或臨時有狀況？", "acceptedAnswer": { "@type": "Answer", "text": "正因為是工作室規模，我們嚴格控管同時段案量（月費 Retainer 最多 2 案），不超賣、不讓您的案子被排擠。每個專案的 code、文件、CI/CD、密鑰規範即時交付且文件化 —— 您手上隨時是一份完整、可被任何團隊接手的交付，重大決策有書面紀錄，進度每週同步。您不是在賭一個人，而是在買一套有紀律的交付系統。" } },
-    { "@type": "Question", "name": "英語客戶也接嗎？溝通語言是？", "acceptedAnswer": { "@type": "Answer", "text": "接。報價、合約、技術文件、線上會議均可全英語進行。台灣客戶以繁體中文溝通，海外客戶（美、英、加、澳）以英語全程對接。技術交付物支援繁中／英雙語文件。" } }
+    {
+      "@type": "Question",
+      "name": "如何安排時程？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先確認需求、環境及驗收條件，再評估時程與合作安排。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "合約與付款如何約定？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "費用、付款、保密、保固與授權依書面約定。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "有哪些合作模式？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可討論專案開發、持續技術合作或顧問諮詢。費用、時程、付款、保固與交付權利依確認後的需求及書面約定為準。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何使用 AI 與處理資料？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "導入前確認資料分類、可使用服務與資料流向；外部服務依約定授權及限制使用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能否只做單一模組？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以討論登入整合、AI 試作或部署流程改善；先確認環境、需求及驗收條件。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "交付與後續接手？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "交付項目、程式碼、文件、授權與維護依合約約定，可於規劃時討論接手需求。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何管理合作風險？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "事前約定責任邊界、進度回報與交接方式。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可使用哪些語言溝通？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可討論繁體中文或英文溝通及文件需求。"
+      }
+    }
   ]
 }
 </script>
@@ -94,36 +145,41 @@
 
 <style>
 :root {
+  /* ───── LIGHT THEME ───── */
   /* surfaces */
-  --bg: #08090C;
-  --bg-2: #0B0D13;
-  --surface-1: #0E1015;
-  --surface-2: #14171E;
-  --surface-3: #1A1E27;
-  --border: #1F2330;
-  --border-strong: #2A2F3D;
-  --border-subtle: #15181F;
-  /* trust 區段頂部 recess 漸層：深版維持原 rgba(0,0,0,.2) 加深效果 */
-  --trust-fade: rgba(0,0,0,0.2);
+  --bg: #FFFFFF;
+  --nav-surface: rgba(255,255,255,0.82);
+  --toc-surface: rgba(255,255,255,0.85);
+  --dock-surface: rgba(255,255,255,0.92);
+  --accent-text: #B14A0E;
+  --bg-2: #F8F9FB;
+  --surface-1: #FFFFFF;
+  --surface-2: #F1F3F6;
+  --surface-3: #E8EBF0;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --border-subtle: #EFF1F4;
+  /* trust 區段頂部 recess 漸層：亮版用極淡灰，避免硬寫 rgba(0,0,0,.2) 在白底糊成髒影 */
+  --trust-fade: rgba(15,18,30,0.035);
 
   /* text */
-  --text-hi: #F5F6F8;
-  --text-mid: #A1A4AE;
-  --text-low: #686B75;
-  --text-dim: #4A4D55;
+  --text-hi: #0A0B0F;
+  --text-mid: #52555F;
+  --text-low: #8A8D96;
+  --text-dim: #777A83;
 
   /* brand */
   --orange: #FF6B35;
-  --orange-soft: rgba(255, 107, 53, 0.12);
-  --orange-line: rgba(255, 107, 53, 0.35);
-  --cyan: #00D9FF;
-  --cyan-soft: rgba(0, 217, 255, 0.10);
-  --cyan-line: rgba(0, 217, 255, 0.30);
+  --orange-soft: rgba(255, 107, 53, 0.10);
+  --orange-line: rgba(255, 107, 53, 0.30);
+  --cyan: #0EA5E9;
+  --cyan-soft: rgba(14, 165, 233, 0.08);
+  --cyan-line: rgba(14, 165, 233, 0.25);
 
   /* semantic */
-  --live: #2EE0A0;
-  --ga: #00D9FF;
-  --beta: #FFB547;
+  --live: #16A34A;
+  --ga: #0EA5E9;
+  --beta: #D97706;
 
   /* radii */
   --r-xs: 3px;
@@ -137,9 +193,9 @@
   --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
 
   /* shadow */
-  --shadow-sm: 0 1px 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.4);
-  --shadow-md: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.4);
-  --shadow-glow-orange: 0 0 0 1px rgba(255,107,53,0.4), 0 20px 60px -20px rgba(255,107,53,0.35);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-glow-orange: 0 0 0 1px rgba(255, 107, 53, 0.4), 0 20px 60px -20px rgba(255, 107, 53, 0.25);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -157,27 +213,28 @@ html, body {
 
 body {
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(255,107,53,0.06), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgba(0,217,255,0.04), transparent 60%),
+    radial-gradient(1200px 600px at 80% -10%, rgba(255,107,53,0.05), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(14,165,233,0.04), transparent 60%),
     var(--bg);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* grid bg */
+/* grid bg — light hairlines */
 .grid-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px);
+    linear-gradient(to right, #F1F3F6 1px, transparent 1px),
+    linear-gradient(to bottom, #F1F3F6 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 80%);
+  opacity: 0.7;
 }
 
-::selection { background: rgba(255,107,53,0.3); color: #fff; }
+::selection { background: rgba(255,107,53,0.22); color: var(--text-hi); }
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; }
@@ -212,23 +269,24 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 }
 .btn-primary {
   background: var(--orange);
-  /* !important 蓋過 nav 把 CTA 文字覆寫成 --text-mid（橘底灰字僅 1.14:1）*/
+  /* 橘底用深字 ~6.4:1（白字僅 3:1、nav 覆寫成灰字僅 2.6:1，皆未達 AA）*/
   color: #110800 !important;
   font-weight: 600;
+  box-shadow: 0 1px 2px rgba(255,107,53,0.25), inset 0 1px 0 rgba(255,255,255,0.18);
 }
 .btn-primary:hover {
   background: #FF7E4F;
-  box-shadow: 0 0 0 4px rgba(255,107,53,0.12);
+  box-shadow: 0 0 0 4px rgba(255,107,53,0.12), 0 1px 2px rgba(255,107,53,0.25);
   transform: translateY(-1px);
 }
 .btn-ghost {
-  background: transparent;
+  background: var(--bg);
   color: var(--text-hi);
   border-color: var(--border-strong);
 }
 .btn-ghost:hover {
   background: var(--surface-2);
-  border-color: #353B4C;
+  border-color: #B5B8C0;
 }
 .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
 
@@ -240,17 +298,16 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   font-size: 11px; font-weight: 500;
   letter-spacing: 0.04em;
   border-radius: var(--r-xs);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   color: var(--text-mid);
   background: var(--surface-2);
 }
-.badge-live { color: var(--live); border-color: rgba(46,224,160,0.3); background: rgba(46,224,160,0.06); }
-.badge-ga { color: var(--ga); border-color: rgba(0,217,255,0.3); background: rgba(0,217,255,0.06); }
-.badge-beta { color: var(--beta); border-color: rgba(255,181,71,0.3); background: rgba(255,181,71,0.06); }
+.badge-live { color: var(--live); border-color: rgba(22,163,74,0.30); background: rgba(22,163,74,0.06); }
+.badge-ga { color: var(--ga); border-color: rgba(14,165,233,0.30); background: rgba(14,165,233,0.06); }
+.badge-beta { color: var(--beta); border-color: rgba(217,119,6,0.30); background: rgba(217,119,6,0.06); }
 .badge-orange { color: var(--orange); border-color: var(--orange-line); background: var(--orange-soft); }
 .badge-dot::before {
   content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
-  box-shadow: 0 0 8px currentColor;
 }
 
 /* card */
@@ -258,9 +315,10 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, transform 0.2s, background 0.2s, box-shadow 0.2s;
 }
-.card:hover { border-color: var(--border-strong); }
+.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
 
 /* fade in animation */
 @keyframes fadeUp {
@@ -268,16 +326,6 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   to { opacity: 1; transform: translateY(0); }
 }
 .reveal { animation: fadeUp 0.7s ease both; }
-
-/* pipeline flow dot */
-@keyframes flowDot {
-  0% { offset-distance: 0%; opacity: 0; }
-  6% { opacity: 1; }
-  94% { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
-}
-
-/* shimmer for live elements */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
@@ -287,16 +335,11 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 /* scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #1F2330; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #2A2F3D; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #B5B8C0; }
 
 /* heading sizes */
-.h-display {
-  font-size: clamp(56px, 7.5vw, 112px);
-  line-height: 0.96;
-  letter-spacing: -0.045em;
-  font-weight: 700;
-}
+.h-display { font-size: clamp(56px, 7.5vw, 112px); line-height: 0.96; letter-spacing: -0.045em; font-weight: 700; }
 .h-1 { font-size: 56px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; }
 .h-2 { font-size: 40px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600; }
 .h-3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
@@ -308,11 +351,12 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--orange);
+  /* #B14A0E 而非 var(--orange)：12px 區塊小標，--orange #FF6B35 亮版白底僅 ~2.8:1 未達 AA */
+  color: var(--accent-text);
   margin-bottom: 24px;
 }
 .section-label::before {
-  content: ""; width: 24px; height: 1px; background: var(--orange);
+  content: ""; width: 24px; height: 1px; background: var(--accent-text);
 }
 
 .section-title {
@@ -322,6 +366,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   font-weight: 600;
   max-width: 18ch;
   margin-bottom: 20px;
+  color: var(--text-hi);
 }
 .section-sub {
   color: var(--text-mid);
@@ -330,7 +375,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   line-height: 1.55;
 }
 
-/* sticky elements */
+/* sticky TOC */
 .sticky-toc {
   position: fixed;
   right: 32px;
@@ -339,14 +384,15 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   z-index: 40;
   display: flex; flex-direction: column; gap: 4px;
   padding: 14px 12px;
-  background: rgba(14,16,21,0.7);
+  background: var(--toc-surface);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
   font-family: var(--font-mono);
   font-size: 11px;
-  /* --text-mid 而非 --text-low：11px TOC 導覽文字，--text-low 深版暗底僅 ~3.6:1 未達 AA */
+  /* --text-mid 而非 --text-low：11px TOC 導覽文字，--text-low 亮版白底僅 ~3.3:1 未達 AA */
   color: var(--text-mid);
 }
 .sticky-toc a {
@@ -357,10 +403,9 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   transition: all 0.15s;
 }
 .sticky-toc a:hover { color: var(--text-hi); background: var(--surface-2); }
-.sticky-toc a.active { color: var(--orange); }
+.sticky-toc a.active { color: var(--accent-text); } /* --orange #FF6B35 亮版 ~2.8:1 未達 AA，與 section-label 一致 */
 .sticky-toc a .dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.5; }
 .sticky-toc a.active .dot { opacity: 1; box-shadow: 0 0 6px currentColor; }
-
 @media (max-width: 1180px) { .sticky-toc { display: none; } }
 
 /* bottom dock */
@@ -369,13 +414,13 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   bottom: 24px; left: 50%; transform: translateX(-50%);
   z-index: 50;
   display: flex; align-items: center; gap: 0;
-  background: rgba(14,16,21,0.85);
+  background: var(--dock-surface);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
   padding: 6px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.02) inset;
+  box-shadow: 0 20px 60px rgba(15,23,42,0.14), 0 1px 2px rgba(15,23,42,0.06), 0 0 0 1px rgba(15,23,42,0.07);
 }
 .bottom-dock .item {
   display: inline-flex; align-items: center; gap: 8px;
@@ -390,6 +435,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 .bottom-dock .divider { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
 .bottom-dock .cta {
   background: var(--orange);
+  /* 橘底白字僅 ~2.75:1 未達 AA；改深色與 .btn-primary 一致（~6.4:1） */
   color: #110800;
   font-family: var(--font-sans);
   font-weight: 600;
@@ -402,7 +448,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(8,9,12,0.7);
+  background: var(--nav-surface);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
@@ -475,6 +521,134 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   .nav-links > a:not(.lf):not(.cta) { display: none; }
 }
 
+/* Light-only component overrides; dark uses original component styles. */
+html[data-theme="light"] .hero-status {
+  background: var(--surface-1) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-sm);
+}
+html[data-theme="light"] .hero-title .gradient {
+  background-image: linear-gradient(180deg, #0A0B0F 0%, #4A4D55 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .hero-title span:not(.gradient) { color: #B14A0E !important; }
+html[data-theme="light"] .kpi .value .plus { color: #B14A0E !important; }
+html[data-theme="light"] .secure-note__eyebrow { color: #B14A0E !important; }
+html[data-theme="light"] .hero-claim { color: var(--text-hi) !important; }
+html[data-theme="light"] .hero-claim b { color: #B14A0E !important; }
+html[data-theme="light"] .pipeline-visual {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,107,53,0.04), transparent 60%),
+    linear-gradient(180deg, #FFFFFF, #F8F9FB) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-md);
+}
+html[data-theme="light"] .pipeline-visual::before {
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px) !important;
+}
+html[data-theme="light"] .pipeline-stage .stage-row {
+  background: var(--surface-1) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-sm);
+  position: relative !important;
+  z-index: 2 !important;
+}
+html[data-theme="light"] .pipeline-stage .stage-row.active {
+  background: #fff0eb !important;
+  border-color: var(--orange-line) !important;
+}
+html[data-theme="light"] .availability-bar {
+  background: linear-gradient(90deg, rgba(22,163,74,0.06), rgba(22,163,74,0.0)) !important;
+  border-color: rgba(22,163,74,0.25) !important;
+}
+html[data-theme="light"] .availability-bar .msg { color: var(--text-hi) !important; }
+html[data-theme="light"] .trust-section {
+  background: linear-gradient(180deg, var(--bg-2), transparent) !important;
+}
+html[data-theme="light"] .trust-cell .count {
+  color: #0369A1 !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .service-card.featured {
+  background: linear-gradient(180deg, var(--bg-2), #FFFFFF) !important;
+}
+html[data-theme="light"] .service-card.featured::after {
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px) !important;
+}
+html[data-theme="light"] .service-card { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .tone-icon.bad { color: #C2410C !important; }
+html[data-theme="light"] .price-card { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .price-card.highlight {
+  background:
+    linear-gradient(180deg, #FFF7F2 0%, #FFFFFF 100%) !important;
+  border-color: var(--orange-line) !important;
+  box-shadow: 0 30px 60px -30px rgba(255,107,53,0.30), var(--shadow-md);
+}
+html[data-theme="light"] .price-card.highlight .price-amount .num {
+  background-image: linear-gradient(180deg, #0A0B0F 0%, #B14A0E 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .price-card.highlight::before {
+  color: #FFFFFF !important;
+}
+html[data-theme="light"] .tl-card { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .tl-kind { color: #0369A1 !important; }
+html[data-theme="light"] .org-wrap { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .org-wrap::before {
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.03) 1px, transparent 1px) !important;
+}
+html[data-theme="light"] .tech-grid { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .cta-wrap {
+  background:
+    radial-gradient(800px 400px at 80% 100%, rgba(14,165,233,0.08), transparent 60%),
+    radial-gradient(900px 500px at 20% 0%, rgba(255,107,53,0.10), transparent 60%),
+    linear-gradient(180deg, #FFFFFF, var(--bg-2)) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 30px 80px -40px rgba(15,23,42,0.15);
+}
+html[data-theme="light"] .cta-wrap::before {
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.035) 1px, transparent 1px) !important;
+}
+html[data-theme="light"] .cta-meta-row {
+  background: var(--surface-1) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-sm);
+}
+html[data-theme="light"] .sys-card { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .sys-card .metric { color: #0369A1 !important; }
+html[data-theme="light"] .oss-card .metric { color: #0369A1 !important; }
+html[data-theme="light"] .oss-card__link { color: #0369A1 !important; }
+html[data-theme="light"] .tokens-section { background: var(--bg-2) !important; }
+html[data-theme="light"] .ai-tag { background: var(--cyan-soft) !important; color: #0369A1 !important; border-color: var(--cyan-line) !important; }
+html[data-theme="light"] .badge-live { color: #166534 !important; }
+html[data-theme="light"] .badge-ga { color: #0369A1 !important; }
+html[data-theme="light"] .badge-beta { color: #92400E !important; }
+html[data-theme="light"] .hero-sub .stage { color: #B14A0E !important; }
+html[data-theme="light"] .faq-a-para strong { color: var(--text-hi) !important; }
+html[data-theme="light"] .cta-eyebrow { color: #B14A0E !important; }
+html[data-theme="light"] .cta-eyebrow::before { background: #B14A0E !important; }
+html[data-theme="light"] .cta-title .accent { color: #B14A0E !important; }
+html[data-theme="light"] .flow-particle { box-shadow: 0 0 10px var(--orange); }
+html[data-theme="light"] .flow-particle.p3 { box-shadow: 0 0 10px var(--cyan); }
+html[data-theme="light"] .hero-status .dot, html[data-theme="light"] .availability-bar .live-pill .dot, html[data-theme="light"] .pipeline-header .live-dot {
+  background: var(--live) !important;
+  box-shadow: 0 0 8px rgba(22,163,74,0.5) !important;
+}
+html[data-theme="light"] .tk-color .sw { box-shadow: 0 0 0 1px rgba(15,23,42,0.06) inset; }
+
+
 
 .bottom-dock{transition:transform .32s cubic-bezier(.4,0,.2,1),opacity .32s}
 .bottom-dock.dock-hidden{transform:translateX(-50%) translateY(160%);opacity:0;pointer-events:none}
@@ -498,31 +672,118 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 
 /* meta-live sticky 常駐 + nav 推到其下方 */
 .meta-live{position:sticky;top:0;z-index:40}
-.nav{top:var(--meta-h,72px)!important}
+.nav{top:0!important}
+html[data-theme="dark"] {
+  /* surfaces */
+  --bg: #08090C;
+  --nav-surface: rgba(8,9,12,0.82);
+  --toc-surface: rgba(14,16,21,0.85);
+  --dock-surface: rgba(14,16,21,0.92);
+  --accent-text: #FF6B35;
+  --bg-2: #0B0D13;
+  --surface-1: #0E1015;
+  --surface-2: #14171E;
+  --surface-3: #1A1E27;
+  --border: #1F2330;
+  --border-strong: #2A2F3D;
+  --border-subtle: #15181F;
+  /* trust 區段頂部 recess 漸層：深版維持原 rgba(0,0,0,.2) 加深效果 */
+  --trust-fade: rgba(0,0,0,0.2);
+
+  /* text */
+  --text-hi: #F5F6F8;
+  --text-mid: #A1A4AE;
+  --text-low: #686B75;
+  --text-dim: #4A4D55;
+
+  /* brand */
+  --orange: #FF6B35;
+  --orange-soft: rgba(255, 107, 53, 0.12);
+  --orange-line: rgba(255, 107, 53, 0.35);
+  --cyan: #00D9FF;
+  --cyan-soft: rgba(0, 217, 255, 0.10);
+  --cyan-line: rgba(0, 217, 255, 0.30);
+
+  /* semantic */
+  --live: #2EE0A0;
+  --ga: #00D9FF;
+  --beta: #FFB547;
+
+  /* radii */
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  /* type */
+  --font-sans: 'Inter', 'IBM Plex Sans TC', system-ui, sans-serif;
+  --font-tc: 'IBM Plex Sans TC', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* shadow */
+  --shadow-sm: 0 1px 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-glow-orange: 0 0 0 1px rgba(255,107,53,0.4), 0 20px 60px -20px rgba(255,107,53,0.35);
+}
+html[data-theme="dark"] .grid-bg { opacity: .2; }
+.design-controls { display: inline-flex; gap: 6px; flex-shrink: 0; }
+.design-controls button { display: inline-flex !important; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--border-strong); border-radius: 6px; }
+.design-controls button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+@media print { .design-controls { display: none; } }
+
+.legacy-cases{padding:64px 24px;line-height:1.8;color:var(--text-mid)}
+.legacy-cases h2,.legacy-cases h3{color:var(--text-hi);margin:28px 0 12px}
+.legacy-cases p,.legacy-cases ul{margin-bottom:16px}.legacy-cases ul{padding-left:22px}
+.legacy-cases a{color:var(--cyan);text-decoration:underline;overflow-wrap:anywhere}
+.legacy-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.legacy-gallery img{max-width:100%;height:auto;max-height:360px;object-fit:contain;background:#fff}
+.legacy-gallery figcaption{font-size:13px}
 </style>
 
 <link rel="stylesheet" href="src/responsive.css" />
 </head>
 <body>
-<div class="meta-live">
-  <div class="meta-live__head">
-    <span class="meta-live__dot"></span>
-    <span data-i18n="metalive.head">這個頁面以 <strong>AI 原生工程流程持續維護</strong>　·　規格、實作、審查、測試與部署皆有 AI 協作　·　您正在看的就是<strong>「開發流程自動化」實際成果</strong></span>
-  </div>
-  <div class="meta-live__steps">
-    <span class="meta-live__step" data-i18n="metalive.step.01">① 載入頁面</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.02">② AI 審查挑最弱點</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.03">③ 瀏覽器自動化親測</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.04">④ 聚焦修改</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.05">⑤ git commit</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.06">⑥ push</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.07">⑦ GitHub Pages 自動部署</span>
-  </div>
-  <div class="meta-live__recent" id="ml-recent" hidden></div>
-</div>
 <div class="grid-bg"></div>
 
 <div id="root"></div>
+<section class="legacy-cases container" id="legacy-cases">
+    <h2 id="embedded-cases-title" data-i18n="legacy-title">嵌入式與早期開發案例</h2>
+      <p data-i18n="legacy-intro">從掌上型電腦、車用系統到企業平台，以下是王英豪本人歷年參與的開發案例，包含任職期間的產品開發，不限於颶風軟體成立後的接案。</p>
+      <h3 data-i18n="legacy-casio-title">Casio CASSIOPEIA｜Windows CE 應用開發</h3>
+      <p data-i18n="legacy-casio-desc">於米迪亞從事 C++／Windows CE 應用開發，包含行事曆、果凍立體按鈕的 Menu 主選單與子選單，以及提供應用切換和系統狀態資訊的 Menu Bar。其他應用經驗涵蓋聯絡人、設定、工具列與照片功能。</p>
+      <div class="legacy-gallery">
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-jelly-menu.png" alt="Casio 淡紫色立體按鈕 Menu 主選單與子選單" loading="lazy" width="450" height="272"><figcaption data-i18n="legacy-menu-caption">Menu 主選單與子選單｜本人已認圖確認；畫面出自 E-2000 官方手冊第54頁。</figcaption></figure>
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-mobile-calendar.png" alt="Casio Mobile Calendar 日週月與三個月檢視" loading="lazy" width="680" height="890"><figcaption data-i18n="legacy-calendar-caption">行事曆｜本人已認圖確認；EM-500 應用手冊第4頁。</figcaption></figure>
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-mobile-address-book.png" alt="Casio Mobile Address Book 聯絡人輸入與名片瀏覽介面" loading="lazy" width="730" height="1050"><figcaption data-i18n="legacy-address-caption">聯絡人｜公開手冊介面參考，個別版本仍在核對。</figcaption></figure>
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-picture-video.png" alt="Casio Picture and Video Player 照片影片縮圖索引" loading="lazy" width="380" height="460"><figcaption data-i18n="legacy-photo-caption">照片／影片 App｜公開手冊介面參考，不將整套播放器全部歸為本人實作。</figcaption></figure>
+      </div>
+      <p class="legacy-note" data-i18n="legacy-version-note">機型與版本：本人確認曾參與 EM-500；果凍按鈕 Menu 與 Menu Bar 的認圖來源是 E-2000 官方手冊。兩者分開標示，確切專案年度與版本沿用關係仍待核對。</p>
+      <h3 data-i18n="legacy-other-title">車用系統、樣品機與元件整合</h3>
+      <ul>
+        <li data-i18n="legacy-globalsat"><strong>環天科技｜第一款車用系統上層 App</strong>：參與車機應用開發，包含影音播放器等功能；產品型號與介面原圖持續補齊。</li>
+        <li data-i18n="legacy-quanta"><strong>廣達｜樣品機開發</strong>：參與嵌入式裝置樣品機開發，具裝置應用與系統整合經驗。</li>
+      </ul>
+      <h3 data-i18n="case-east-title">東岸互動｜PHP POP 線上編輯器</h3>
+      <p data-i18n="case-east-desc">參與 DIYPOP.com／POP大販店線上編輯器開發，以 PHP 與瀏覽器頁面提供促銷海報製作服務。公開專利可參考系統設計；附圖為網站頁面，不當作編輯器操作畫面，亦不宣稱本人為專利發明人。</p>
+      <p><a href="https://cancleeric.github.io/resume/docs/east-coast-pop/README.md" data-i18n="case-east-link">查看東岸案例、專利公報與沿革查證 →</a></p>
+      <h3 data-i18n="case-sta-title">STA 中華民國游泳救生協會｜三套 Web 系統</h3>
+      <p data-i18n="case-sta-desc">開發會員／課程報名前台、HRM 課程管理後台與 Webservice CMS，使用 PHP、CodeIgniter、MySQL、HTML／CSS／JavaScript，涵蓋會員、課程、報名審核、付款確認、報表與網站內容管理。</p>
+      <p data-i18n="case-sta-version">早期 CodeIgniter 架構與後續 PHP 8.3／CI3 維護版本分開記錄；不混入另案教育雲 V3，也不把後續登入整合倒填為原始版本。</p>
+      <p><a href="https://cancleeric.github.io/resume/docs/sta-systems/README.md" data-i18n="case-sta-link">查看 STA 三套系統與技術說明 →</a></p>
+      <h3 data-i18n="legacy-download-title">原始文件下載</h3>
+      <p data-i18n="legacy-download-note">提供歷史產品手冊供查閱介面與功能；手冊及商標權利屬原權利人，並非本人撰寫的文件。</p>
+      <ul class="legacy-downloads">
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/E2000UG.pdf" download data-i18n="legacy-dl-e2000">E-2000 官方手冊（含果凍 Menu／Menu Bar，第53–54頁）· PDF · 3.0 MB</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/calendar.pdf" download data-i18n="legacy-dl-calendar">EM-500 行事曆 · PDF · 31頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/address.pdf" download data-i18n="legacy-dl-address">EM-500 聯絡人 · PDF · 20頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/menu.pdf" download data-i18n="legacy-dl-menu">EM-500 Menu 3.1（綠色方格版本對照）· PDF · 18頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/photo-video.pdf" download data-i18n="legacy-dl-photo">EM-500 照片／影片 App · PDF · 61頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/toolbar.pdf" download data-i18n="legacy-dl-btask">bTASK 第三方工具參考（BSQUARE，非本人作品）· PDF · 4頁</a></li>
+      </ul>
+      <p><a href="https://github.com/cancleeric/resume/tree/main/docs/legacy-wince" data-i18n="legacy-sources">查看案例來源、版本說明與認圖紀錄 →</a></p>
+
+</section>
+
 
 <!-- i18n — 必須在 Babel / JSX 之前載入 -->
 <script src="i18n/dict-zh.js?v=9.06"></script>
@@ -534,7 +795,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
-<!-- Sections -->
+<!-- Sections (shared with index.html) -->
 <script type="text/babel" src="src/shared.jsx?v=9.06"></script>
 <script type="text/babel" src="src/hero.jsx?v=9.06"></script>
 <script type="text/babel" src="src/trust.jsx?v=9.06"></script>
@@ -563,33 +824,8 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   },{passive:true});
 })();
 </script>
-<script>
-/* 量 meta-live 高度，讓 sticky nav 接在其下方 */
-(function(){
-  function setMetaH(){
-    var m=document.querySelector('.meta-live');
-    if(m)document.documentElement.style.setProperty('--meta-h',m.offsetHeight+'px');
-  }
-  setMetaH();
-  window.addEventListener('resize',setMetaH);
-  window.addEventListener('load',setMetaH);
-})();
-</script>
 
-<script>
-// 近期自動優化 — 讀 CHANGELOG.md 顯示最近一次優化（轉換策略槓桿 1：自我優化證據）
-(function(){
-  fetch('../CHANGELOG.md?v=9.06').then(function(r){return r.ok?r.text():Promise.reject();}).then(function(t){
-    var e=t.split(/\n## /)[1]; if(!e) return;
-    var ln=e.split('\n'), h=(ln[0]||'').split(' — '), ver=(h[0]||'').trim();
-    var b=''; for(var i=1;i<ln.length;i++){ if(ln[i].indexOf('- ')===0){ b=ln[i].slice(2); break; } }
-    b=b.replace(/<[^>]+>/g,'').replace(/`/g,''); if(b.length>48) b=b.slice(0,48)+'…';
-    var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
-    var el=document.getElementById('ml-recent'); if(!el) return;
-    el.innerHTML='最近自動優化　<strong>'+esc(ver)+'</strong>　·　'+esc(b);
-    el.hidden=false;
-  }).catch(function(){});
-})();
-</script>
+
+
 </body>
 </html>

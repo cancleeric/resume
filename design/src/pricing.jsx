@@ -6,7 +6,7 @@ function Pricing() {
       key: 'healthcheck',
       label: 'HEALTH CHECK',
       tcKey: 'pricing.tier.04.tc',
-      price: 'US$ 1,500',
+      price: '',
       unitKey: 'pricing.tier.04.unit',
       taglineKey: 'pricing.tier.04.tagline',
       descKey: 'pricing.tier.04.desc',
@@ -20,13 +20,13 @@ function Pricing() {
       ctaKey: 'pricing.tier.04.cta',
       tone: 'entry',
       // 低風險入口 CTA 直接帶意圖進 mailto（主旨/正文預填健檢），不丟到通用 #cta 諮詢
-      href: 'mailto:cancleeric@gmail.com?subject=%5B%E9%A0%90%E7%B4%84%E5%81%A5%E6%AA%A2%5D%20HurricaneSoft%20%C2%B7%202%20%E9%80%B1%E9%96%8B%E7%99%BC%E6%B5%81%E7%A8%8B%E8%87%AA%E5%8B%95%E5%8C%96%E5%81%A5%E6%AA%A2&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%83%B3%E9%A0%90%E7%B4%84%E3%80%8C2%20%E9%80%B1%E9%96%8B%E7%99%BC%E6%B5%81%E7%A8%8B%E8%87%AA%E5%8B%95%E5%8C%96%E5%81%A5%E6%AA%A2%E3%80%8D%EF%BC%88US%24%201%2C500%E2%80%932%2C000%EF%BC%89%EF%BC%9A%0A%0A%E3%80%90%E7%9B%AE%E5%89%8D%E6%9E%B6%E6%A7%8B%20/%20%E6%8A%80%E8%A1%93%E6%A3%A7%E7%B0%A1%E8%BF%B0%E3%80%91%EF%BC%9A%0A%E3%80%90%E6%9C%80%E6%83%B3%E5%85%88%E8%A7%A3%E6%B1%BA%E7%9A%84%E6%8A%80%E8%A1%93%E5%82%B5%20/%20%E7%97%9B%E9%BB%9E%E3%80%91%EF%BC%9A%0A%E3%80%90%E6%96%B9%E4%BE%BF%E8%81%AF%E7%B5%A1%E6%99%82%E6%AE%B5%E3%80%91%EF%BC%9A%0A',
+      href: 'mailto:cancleeric@gmail.com?subject=HurricaneSoft%20engagement',
     },
     {
       key: 'project',
       label: 'PROJECT',
       tcKey: 'pricing.tier.01.tc',
-      price: 'US$ 8,000',
+      price: '',
       unitKey: 'pricing.tier.01.unit',
       taglineKey: 'pricing.tier.01.tagline',
       descKey: 'pricing.tier.01.desc',
@@ -44,7 +44,7 @@ function Pricing() {
       key: 'retainer',
       label: 'RETAINER · FLAGSHIP',
       tcKey: 'pricing.tier.02.tc',
-      price: 'US$ 10,000',
+      price: '',
       unitKey: 'pricing.tier.02.unit',
       taglineKey: 'pricing.tier.02.tagline',
       descKey: 'pricing.tier.02.desc',
@@ -58,13 +58,13 @@ function Pricing() {
       ctaKey: 'pricing.tier.02.cta',
       tone: 'highlight',
       // 旗艦方案 CTA 帶意圖直連 mailto（主旨/正文預填月費 Retainer），對齊標準版 v7.80
-      href: 'mailto:cancleeric@gmail.com?subject=%E3%80%90%E9%A0%90%E7%B4%84%E6%9C%88%E8%B2%BB%20Retainer%E3%80%91HurricaneSoft%20%E5%B7%A5%E4%BD%9C%E5%AE%A4&body=%E6%82%A8%E5%A5%BD%EF%BC%8C%0A%0A%E6%88%91%E5%BE%9E%20HurricaneSoft%20%E5%B7%A5%E4%BD%9C%E5%AE%A4%E7%9A%84%E7%B6%B2%E9%A0%81%E6%83%B3%E9%A0%90%E7%B4%84%E3%80%8C%E6%9C%88%E8%B2%BB%20Retainer%E3%80%8D%E6%96%B9%E6%A1%88%EF%BC%88US%24%2010%2C000%20/%20%E6%9C%88%EF%BC%89%EF%BC%9A%0A%0A%E3%80%90%E7%9B%AE%E5%89%8D%E5%9C%98%E9%9A%8A%20/%20%E5%B0%88%E6%A1%88%E7%B0%A1%E8%BF%B0%E3%80%91%EF%BC%9A%0A%0A%E3%80%90%E6%9C%80%E6%83%B3%E4%BA%A4%E7%B5%A6%E8%87%AA%E5%8B%95%E5%8C%96%E7%9A%84%E7%92%B0%E7%AF%80%E3%80%91%EF%BC%9A%0A%0A%E3%80%90%E9%A0%90%E8%A8%88%E5%90%88%E4%BD%9C%E8%B5%B7%E5%A7%8B%E6%99%82%E9%96%93%E3%80%91%EF%BC%9A%0A%0A%E3%80%90%E6%96%B9%E4%BE%BF%E8%81%AF%E7%B5%A1%E6%99%82%E6%AE%B5%E3%80%91%EF%BC%9A%0A%0A%E8%AC%9D%E8%AC%9D%EF%BC%81%0A',
+      href: 'mailto:cancleeric@gmail.com?subject=HurricaneSoft%20engagement',
     },
     {
       key: 'advisory',
       label: 'ADVISORY',
       tcKey: 'pricing.tier.03.tc',
-      price: 'US$ 250',
+      price: '',
       unitKey: 'pricing.tier.03.unit',
       taglineKey: 'pricing.tier.03.tagline',
       descKey: 'pricing.tier.03.desc',
@@ -168,9 +168,9 @@ function Pricing() {
           margin-bottom: 6px;
           line-height: 1;
         }
-        .price-amount .num { font-size: 48px; }
+        .price-amount .num { font-size: 23px; }
         .price-card.highlight .price-amount .num {
-          font-size: 80px;
+          font-size: 23px;
           background: linear-gradient(180deg, #fff, #FF9E7E);
           -webkit-background-clip: text; background-clip: text;
           color: transparent;
@@ -248,7 +248,7 @@ function Pricing() {
               <h3 className="price-tc">{t(tier.tcKey)}</h3>
               <p className="price-tagline">{t(tier.taglineKey)}</p>
               <div className="price-amount">
-                <span className="num">{tier.price}</span>
+                <span className="num">{t('pricing.quote')}</span>
                 <span className="unit">{t(tier.unitKey)}</span>
               </div>
               <p className="price-desc">{t(tier.descKey)}</p>
