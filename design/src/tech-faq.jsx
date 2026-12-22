@@ -6,10 +6,10 @@ function TechStack() {
     { nameKey: 'tech.cat.backend', en: 'BACKEND', items: ['.NET 8', 'ASP.NET Core', 'FastAPI', 'Express', 'Next.js', 'EF Core', 'SQLAlchemy 2.0', 'Blazor Server', 'WPF', 'Hardhat (Solidity)', 'MCP'] },
     { nameKey: 'tech.cat.frontend', en: 'FRONTEND', items: ['React 18', 'Next.js', 'TypeScript', 'SwiftUI', 'SpriteKit', 'Vue.js', 'Android (Kotlin)'] },
     { nameKey: 'tech.cat.database', en: 'DATABASE', items: ['PostgreSQL', 'SQL Server', 'MySQL', 'SQLite', 'Redis', 'ClickHouse', 'Firestore', 'CloudKit', 'Alembic', 'EF Migrations', 'RLS'] },
-    { nameKey: 'tech.cat.cloud', en: 'CLOUD · DEVOPS', items: [{ name: 'GCP Cloud Run', badge: '19 svc' }, 'Cloud SQL', 'Cloud Build', 'Artifact Registry', 'GCP Secret Manager', 'Firebase', 'Docker', 'Docker Compose', { name: 'Drone CI', badge: '12+ repos' }, 'GitHub Actions', t('tech.item.gitea'), t('tech.item.stalwart'), 'Headscale VPN', 'Tailscale', 'Sentry', 'OpenTelemetry', 'Prometheus'] },
+    { nameKey: 'tech.cat.cloud', en: 'CLOUD · DEVOPS', items: [{ name: 'GCP Cloud Run', badge: '' }, 'Cloud SQL', 'Cloud Build', 'Artifact Registry', 'GCP Secret Manager', 'Firebase', 'Docker', 'Docker Compose', { name: 'Drone CI', badge: '' }, 'GitHub Actions', t('tech.item.gitea'), t('tech.item.stalwart'), 'Headscale VPN', 'Tailscale', 'Sentry', 'OpenTelemetry', 'Prometheus'] },
     { nameKey: 'tech.cat.auth', en: 'AUTH · SECURITY', items: ['OAuth 2.0', 'OIDC', 'JWT RS256', 'MFA', 'RBAC', 'BCrypt', 'AES-256-GCM', 'Rate Limiting', 'Audit Logging', t('tech.item.scanner')] },
     { nameKey: 'tech.cat.ai', en: 'AI · LLM', items: ['MCP', 'Anthropic Claude API', 'Google Gemini', 'OpenAI API', 'AutoGen v0.4', t('tech.item.brain'), t('tech.item.anemone'), t('tech.item.modelhub'), 'RAG', 'Provider Routing'] },
-    { nameKey: 'tech.cat.payments', en: 'PAYMENTS', items: [{ name: 'PayPal Production', badge: 'LIVE' }, t('tech.item.newebpay'), 'StoreKit 2', 'IAP', t('tech.item.hpay')] },
+    { nameKey: 'tech.cat.payments', en: 'PAYMENTS', items: [{ name: 'PayPal', badge: '' }, t('tech.item.ecpay'), 'StoreKit 2', 'IAP', t('tech.item.hpay')] },
   ];
   return (
     <section id="tech" className="section tech-section">
@@ -80,9 +80,9 @@ function TechStack() {
           sub={t('tech.section.sub')}
         />
         <div className="tech-profile" aria-label={t('tech.profile.aria')}>
-          <div className="tech-profile__item"><span className="tech-profile__value">60+</span><span className="tech-profile__label">{t('tech.profile.languages')}</span></div>
-          <div className="tech-profile__item"><span className="tech-profile__value">13+</span><span className="tech-profile__label">{t('tech.profile.top25')}</span></div>
-          <div className="tech-profile__item"><span className="tech-profile__value">25 yr</span><span className="tech-profile__label">{t('tech.profile.experience')}</span></div>
+          <div className="tech-profile__item"><span className="tech-profile__label">{t('tech.profile.languages')}</span></div>
+          <div className="tech-profile__item"><span className="tech-profile__label">{t('tech.profile.top25')}</span></div>
+          <div className="tech-profile__item"><span className="tech-profile__label">{t('tech.profile.experience')}</span></div>
           <div className="tech-profile__item"><span className="tech-profile__value">B.S.</span><span className="tech-profile__label">{t('tech.profile.education')}</span></div>
         </div>
         {cats.map(c => (
