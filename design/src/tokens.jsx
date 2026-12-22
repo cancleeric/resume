@@ -115,7 +115,7 @@ function Tokens() {
         <SectionHead
           label={isLight ? "DESIGN TOKENS · LIGHT" : "DESIGN TOKENS · DARK"}
           title={<>Design tokens · {isLight ? '亮色版' : '深色版'}風格說明書</>}
-          sub={`本頁所用的色板、字級、圓角、間距。可以直接抄成 CSS variables 或 Figma token。${isLight ? '深色版見另一檔。' : '亮色版見 index-light.html。'}`}
+          sub={`本頁所用的色板、字級、圓角、間距。可以直接抄成 CSS variables 或 Figma token。`}
         />
 
         <div className="tokens-grid">
