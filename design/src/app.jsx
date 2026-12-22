@@ -18,7 +18,7 @@ function Nav({ onMenuOpen }) {
           </span>
         </a>
         <nav className="nav-links">
-          <a href="../services/" className="nav-link-text">{window.LANG === 'en' ? 'Business services' : '企業營運服務'}</a>
+          <a href="../services/?v=toolbar-free-1" className="nav-link-text">{window.LANG === 'en' ? 'Business services' : '企業營運服務'}</a>
           <a href="#services" className="nav-link-text">{t('nav.services')}</a>
           <a href="#pricing" className="nav-link-text">{t('nav.pricing')}</a>
           <a href="#systems" className="nav-link-text">{t('nav.systems')}</a>
@@ -50,7 +50,7 @@ function Nav({ onMenuOpen }) {
 
 function MobileMenu({ open, onClose }) {
   const links = [
-    { href: '../services/', labelKey: null, en: 'BUSINESS SERVICES' },
+    { href: '../services/?v=toolbar-free-1', labelKey: null, en: 'BUSINESS SERVICES' },
     { href: '#services', labelKey: 'mobile.link.services', en: 'SERVICES' },
     { href: '#pricing', labelKey: 'mobile.link.pricing', en: 'PRICING' },
     { href: '#systems', labelKey: 'mobile.link.systems', en: 'SYSTEMS' },
