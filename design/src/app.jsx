@@ -27,14 +27,14 @@ function Nav({ onMenuOpen }) {
           <a href="https://www.hurricanesoft.com.tw/pipeline" target="_blank" rel="noopener" className="lf nav-link-text" style={{ color: 'var(--cyan)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             LF Pipeline <ArrowUpRight size={12}/>
           </a>
-          <span className="ver-switch" role="navigation" aria-label="版面切換 / Switch layout">
-            <a href="../resume.html">{t('vs.standard')}</a>
-            <a href="index.html" className={isLight ? '' : 'active'}>{t('vs.design.dark')}</a>
-            <a href="index-light.html" className={isLight ? 'active' : ''}>{t('vs.design.light')}</a>
+          <span className="design-controls">
+            <button onClick={() => window.setDesignTheme(isLight ? 'dark' : 'light')} aria-label={window.LANG === 'en' ? 'Switch color theme' : '切換亮暗色'} title={window.LANG === 'en' ? 'Switch color theme' : '切換亮暗色'}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+            </button>
+            <button onClick={() => window.setDesignLang(window.LANG === 'en' ? 'zh' : 'en')} aria-label={window.LANG === 'en' ? 'Switch to Chinese' : '切換為英文'} title={window.LANG === 'en' ? '中文' : 'English'}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></svg>
+            </button>
           </span>
-          <button className="vs-lang-btn" onClick={() => window.setDesignLang(window.LANG === 'en' ? 'zh' : 'en')} aria-label="切換語言 / Switch language">
-            {window.LANG === 'en' ? '中文' : 'EN'}
-          </button>
           <a href="index-book.html" className="cta btn btn-primary btn-sm nav-cta" style={{ marginLeft: 4 }}>
             {t('nav.cta')}
           </a>

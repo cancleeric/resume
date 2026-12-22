@@ -2,13 +2,13 @@
 
 function TrustBar() {
   const domains = [
-    { nameKey: 'trust.item.01.name', en: 'YEARS', count: '25' },
-    { nameKey: 'trust.item.02.name', en: 'ENTERPRISE', count: '100+' },
-    { nameKey: 'trust.item.03.name', en: 'PROD SYSTEMS', count: '30+' },
-    { nameKey: 'trust.item.04.name', en: 'PUBLIC CASES', count: '2' },
-    { nameKey: 'trust.item.05.name', en: 'CLOUD RUN', count: '19' },
-    { nameKey: 'trust.item.06.name', en: 'SAAS INTEGRATED', count: '9+' },
-    { nameKey: 'trust.item.07.name', en: 'SaaS 0→PROD', count: '23d' },
+    { nameKey: 'trust.item.01.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.02.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.03.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.04.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.05.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.06.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.07.name', en: '', count: '↳' },
   ];
 
   return (

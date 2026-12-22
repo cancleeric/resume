@@ -2,41 +2,42 @@
 
 function Systems() {
   const tabs = [
-    { key: 'ai', labelKey: 'systems.tab.ai.label', en: 'AI / AGENT', count: 12 },
+    { key: 'ai', labelKey: 'systems.tab.ai.label', en: 'AI / AGENT', count: 13 },
     { key: 'saas', labelKey: 'systems.tab.saas.label', en: 'PUBLIC SAAS', count: 5 },
     { key: 'infra', labelKey: 'systems.tab.infra.label', en: 'GROUP INFRA', count: 7 },
   ];
 
   const systems = {
     ai: [
-      { name: 'LobsterFarm', taglineKey: 'sys.lobsterfarm.tagline', stack: ['Multi-model', 'RBAC', 'Cost Analytics', 'KPI'], status: 'LIVE', metricKey: 'sys.lobsterfarm.metric' },
-      { name: 'Squid', taglineKey: 'sys.squid.tagline', stack: ['LIDS OAuth2', 'JWT', 'API Key', 'Python SDK', 'JS SDK'], status: 'LIVE', metricKey: 'sys.squid.metric' },
-      { name: 'OpenClaw', taglineKey: 'sys.openclaw.tagline', stack: ['Email', 'LINE / Slack', 'Scheduling', 'Reporting'], status: 'LIVE', metricKey: 'sys.openclaw.metric' },
-      { name: 'Manta', taglineKey: 'sys.manta.tagline', stack: ['sys.stack.sandbox', 'Webhook', 'sys.stack.realtime-monitor'], status: 'LIVE', metricKey: 'sys.manta.metric' },
-      { name: 'AICAD', taglineKey: 'sys.aicad.tagline', stack: ['Anemone', 'Claude Vision', 'DXF'], status: 'LIVE', metricKey: 'sys.aicad.metric' },
-      { name: 'fiona-radar', taglineKey: 'sys.fiona-radar.tagline', stack: ['Anemone', 'JSONB', 'YouTube'], status: 'GA', metricKey: null, metric: 'v1.1.0' },
-      { name: 'fiona-pipeline', taglineKey: 'sys.fiona-pipeline.tagline', stack: ['n8n', 'webhook'], status: 'LIVE', metricKey: 'sys.fiona-pipeline.metric' },
-      { name: '智腦平台', taglineKey: 'sys.brain.tagline', stack: ['Anemone', 'Brain Cloud', 'LLM Gateway'], status: 'BETA', metricKey: null, metric: 'Anemone 已上線 · Brain Cloud 驗證中' },
-      { name: 'Claude Agents', taglineKey: 'sys.claude-agents.tagline', stack: ['sys.stack.multirole', 'sys.stack.cross-machine-sync', 'sys.stack.tiered-access'], status: 'LIVE', metricKey: 'sys.claude-agents.metric' },
-      { name: 'Modelhub', taglineKey: 'sys.modelhub.tagline', stack: ['FastAPI', 'SQLAlchemy', 'SQLite'], status: 'GA', metricKey: 'sys.modelhub.metric' },
-      { name: 'Anemone', taglineKey: 'sys.anemone.tagline', stack: ['LLM ingress', 'sys.stack.cross-tenant'], status: 'LIVE', metricKey: 'sys.anemone.metric' },
-      { name: 'Aegis', taglineKey: 'sys.aegis.tagline', stack: ['AI Security', 'SAST', 'Release Gate'], status: 'LIVE', metricKey: 'sys.aegis.metric' },
+      { name: 'TrustForge', taglineKey: 'sys.trustforge.tagline', stack: ['AI', 'Analysis'] },
+      { name: 'LobsterFarm', taglineKey: 'sys.lobsterfarm.tagline', stack: ['Multi-model', 'RBAC', 'Cost Analytics', 'KPI'], metricKey: 'sys.lobsterfarm.metric' },
+      { name: 'Squid', taglineKey: 'sys.squid.tagline', stack: ['LIDS OAuth2', 'JWT', 'API Key', 'Python SDK', 'JS SDK'], metricKey: 'sys.squid.metric' },
+      { name: 'OpenClaw', taglineKey: 'sys.openclaw.tagline', stack: ['Email', 'LINE / Slack', 'Scheduling', 'Reporting'], metricKey: 'sys.openclaw.metric' },
+      { name: 'Manta', taglineKey: 'sys.manta.tagline', stack: ['sys.stack.sandbox', 'Webhook', 'sys.stack.realtime-monitor'], metricKey: 'sys.manta.metric' },
+      { name: 'AICAD', taglineKey: 'sys.aicad.tagline', stack: ['Anemone', 'Claude Vision', 'DXF'], metricKey: 'sys.aicad.metric' },
+      { name: 'fiona-radar', taglineKey: 'sys.fiona-radar.tagline', stack: ['Anemone', 'JSONB', 'YouTube'], metricKey: null },
+      { name: 'fiona-pipeline', taglineKey: 'sys.fiona-pipeline.tagline', stack: ['n8n', 'webhook'], metricKey: 'sys.fiona-pipeline.metric' },
+      { name: '智腦平台', taglineKey: 'sys.brain.tagline', stack: ['Anemone', 'Brain Cloud', 'LLM Gateway'], metricKey: null },
+      { name: 'Claude Agents', taglineKey: 'sys.claude-agents.tagline', stack: ['sys.stack.multirole', 'sys.stack.cross-machine-sync', 'sys.stack.tiered-access'], metricKey: 'sys.claude-agents.metric' },
+      { name: 'Modelhub', taglineKey: 'sys.modelhub.tagline', stack: ['FastAPI', 'SQLAlchemy', 'SQLite'], metricKey: 'sys.modelhub.metric' },
+      { name: 'Anemone', taglineKey: 'sys.anemone.tagline', stack: ['LLM ingress', 'sys.stack.cross-tenant'], metricKey: 'sys.anemone.metric' },
+      { name: 'Aegis', taglineKey: 'sys.aegis.tagline', stack: ['AI Security', 'SAST', 'Release Gate'], metricKey: 'sys.aegis.metric' },
     ],
     saas: [
-      { name: 'Conch (RS / 海螺訂位)', taglineKey: 'sys.conch.tagline', stack: ['LINE Pay', 'PayPal Live', 'iOS App'], status: 'LIVE', metricKey: null, metric: '1,265+ tests / 28 migrations / 29 PRs' },
-      { name: 'Abacus 算盤', taglineKey: 'sys.abacus.tagline', stack: ['.NET 8', 'Blazor', 'LIDS PKCE', 'Playwright 24'], status: 'LIVE', metricKey: 'sys.abacus.metric' },
-      { name: 'Tianji 天機', taglineKey: 'sys.tianji.tagline', stack: ['iOS', 'Web'], status: 'LIVE', metricKey: 'sys.tianji.metric' },
-      { name: '打工仔 DaGongZai', taglineKey: 'sys.dagongzai.tagline', stack: ['FastAPI', 'Next.js 14', 'Swift iOS', 'PayPal Escrow'], status: 'LIVE', metricKey: 'sys.dagongzai.metric' },
-      { name: 'Gyre v0.11.0', taglineKey: 'sys.gyre.tagline', stack: ['Secret Manager', 'sys.stack.env-isolation'], status: 'BETA', metricKey: 'sys.gyre.metric' },
+      { name: 'Conch (RS / 海螺訂位)', taglineKey: 'sys.conch.tagline', stack: ['API', 'Web', 'iOS'], metricKey: null },
+      { name: 'Abacus 算盤', taglineKey: 'sys.abacus.tagline', stack: ['.NET 8', 'Blazor', 'LIDS PKCE', 'Playwright 24'], metricKey: 'sys.abacus.metric' },
+      { name: 'Tianji 天機', taglineKey: 'sys.tianji.tagline', stack: ['iOS', 'Web'], metricKey: 'sys.tianji.metric' },
+      { name: '打工仔 DaGongZai', taglineKey: 'sys.dagongzai.tagline', stack: ['FastAPI', 'Next.js 14', 'Swift iOS', 'API'], metricKey: 'sys.dagongzai.metric' },
+      { name: 'Gyre', taglineKey: 'sys.gyre.tagline', stack: ['Secret Manager', 'sys.stack.env-isolation'], metricKey: 'sys.gyre.metric' },
     ],
     infra: [
-      { name: 'Nautilus', taglineKey: 'sys.nautilus.tagline', stack: ['SAML', 'OIDC', 'MFA', 'RBAC'], status: 'LIVE', metricKey: 'sys.nautilus.metric' },
-      { name: 'LocalIDS', taglineKey: 'sys.localids.tagline', stack: ['On-prem', 'OIDC', 'Audit'], status: 'LIVE', metricKey: 'sys.localids.metric' },
-      { name: 'Hurricane Pay', taglineKey: 'sys.hurricane-pay.tagline', stack: ['FastAPI', 'PostgreSQL', 'PayPal SDK'], status: 'LIVE', metricKey: null, metric: '15 routes / 90 tests / 88% coverage' },
-      { name: 'LIDS', taglineKey: 'sys.lids.tagline', stack: ['OAuth2', 'OIDC', 'sys.stack.custom-oidc-patch'], status: 'LIVE', metricKey: 'sys.lids.metric' },
-      { name: 'Hurricane Vault', taglineKey: 'sys.vault.tagline', stack: ['Secret Manager', 'sys.stack.audit', 'sys.stack.symmetric-backup'], status: 'LIVE', metricKey: null, metric: '90+ secrets' },
-      { name: 'Tentacle BFF', taglineKey: 'sys.tentacle.tagline', stack: ['BFF', 'neritic CLI'], status: 'LIVE', metricKey: 'sys.tentacle.metric' },
-      { name: 'Headscale', taglineKey: 'sys.headscale.tagline', stack: ['ACL', 'sys.stack.cross-node'], status: 'LIVE', metricKey: 'sys.headscale.metric' },
+      { name: 'Nautilus', taglineKey: 'sys.nautilus.tagline', stack: ['SAML', 'OIDC', 'MFA', 'RBAC'], metricKey: 'sys.nautilus.metric' },
+      { name: 'LocalIDS', taglineKey: 'sys.localids.tagline', stack: ['On-prem', 'OIDC', 'Audit'], metricKey: 'sys.localids.metric' },
+      { name: 'hPay', taglineKey: 'sys.hurricane-pay.tagline', stack: ['FastAPI', 'PostgreSQL', 'PayPal SDK'], metricKey: null },
+      { name: 'LIDS', taglineKey: 'sys.lids.tagline', stack: ['OAuth2', 'OIDC', 'sys.stack.custom-oidc-patch'], metricKey: 'sys.lids.metric' },
+      { name: 'Hurricane Vault', taglineKey: 'sys.vault.tagline', stack: ['Secret Manager', 'sys.stack.audit', 'sys.stack.symmetric-backup'], metricKey: null },
+      { name: 'Tentacle BFF', taglineKey: 'sys.tentacle.tagline', stack: ['BFF', 'neritic CLI'], metricKey: 'sys.tentacle.metric' },
+      { name: 'Headscale', taglineKey: 'sys.headscale.tagline', stack: ['ACL', 'sys.stack.cross-node'], metricKey: 'sys.headscale.metric' },
     ],
   };
 
@@ -191,11 +192,11 @@ function Systems() {
           {systems[active].map((s, i) => (
             <div key={s.name} className="sys-card grid-fade-in" style={{ animationDelay: `${i * 0.04}s` }}>
               <div className="head">
-                <div className="name">{s.name}</div>
-                <span className={`badge badge-dot badge-${s.status.toLowerCase()}`}>{s.status}</span>
+                <div className="name">{t(s.taglineKey)} ({s.name})</div>
+
               </div>
-              <p className="tagline">{t(s.taglineKey)}</p>
-              <div className="metric">{s.metricKey ? t(s.metricKey) : s.metric}</div>
+              <p className="tagline">{t('sys.scope')}</p>
+
               <div className="stack">
                 {s.stack.map(st => <span key={st}>{st.startsWith('sys.stack.') ? t(st) : st}</span>)}
               </div>
