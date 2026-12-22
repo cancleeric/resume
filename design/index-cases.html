@@ -494,6 +494,14 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   letter-spacing: 0.04em;
   margin-top: 20px;
 }
+
+.legacy-cases{padding:64px 24px;line-height:1.8;color:var(--text-mid)}
+.legacy-cases h2,.legacy-cases h3{color:var(--text-hi);margin:28px 0 12px}
+.legacy-cases p,.legacy-cases ul{margin-bottom:16px}.legacy-cases ul{padding-left:22px}
+.legacy-cases a{color:var(--cyan);text-decoration:underline;overflow-wrap:anywhere}
+.legacy-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.legacy-gallery img{max-width:100%;height:auto;max-height:360px;object-fit:contain;background:#fff}
+.legacy-gallery figcaption{font-size:13px}
 </style>
 </head>
 <body>
@@ -520,7 +528,7 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
 <!-- nav -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="../resume.html" class="nav-logo">
+    <a href="./" class="nav-logo">
       <svg class="mark" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
         <g transform="translate(15 15) rotate(-18)">
           <ellipse cx="0" cy="-3.5" rx="11" ry="4" />
@@ -530,11 +538,11 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
       <span class="tc">颶風軟體</span>
     </a>
     <div class="nav-links">
-      <a href="../resume.html">首頁</a>
+      <a href="./">首頁</a>
       <div class="ver-switch">
-        <a href="../resume.html">標準</a>
-        <a href="index.html">設計·深</a>
-        <a href="index-light.html">設計·亮</a>
+
+
+        <a href="./">首頁</a>
         <a href="index-cases.html" class="active">案例牆</a>
       </div>
       <a href="index-book.html" class="btn btn-primary btn-sm cta" style="margin-left:8px;">預約諮詢</a>
@@ -729,6 +737,48 @@ button { font: inherit; background: none; border: none; color: inherit; cursor: 
   </div>
 </section>
 
+<section class="legacy-cases container" id="legacy-cases">
+    <h2 id="embedded-cases-title" data-i18n="legacy-title">嵌入式與早期開發案例</h2>
+      <p data-i18n="legacy-intro">從掌上型電腦、車用系統到企業平台，以下是王英豪本人歷年參與的開發案例，包含任職期間的產品開發，不限於颶風軟體成立後的接案。</p>
+      <h3 data-i18n="legacy-casio-title">Casio CASSIOPEIA｜Windows CE 應用開發</h3>
+      <p data-i18n="legacy-casio-desc">於米迪亞從事 C++／Windows CE 應用開發，包含行事曆、果凍立體按鈕的 Menu 主選單與子選單，以及提供應用切換和系統狀態資訊的 Menu Bar。其他應用經驗涵蓋聯絡人、設定、工具列與照片功能。</p>
+      <div class="legacy-gallery">
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-jelly-menu.png" alt="Casio 淡紫色立體按鈕 Menu 主選單與子選單" loading="lazy" width="450" height="272"><figcaption data-i18n="legacy-menu-caption">Menu 主選單與子選單｜本人已認圖確認；畫面出自 E-2000 官方手冊第54頁。</figcaption></figure>
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-mobile-calendar.png" alt="Casio Mobile Calendar 日週月與三個月檢視" loading="lazy" width="680" height="890"><figcaption data-i18n="legacy-calendar-caption">行事曆｜本人已認圖確認；EM-500 應用手冊第4頁。</figcaption></figure>
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-mobile-address-book.png" alt="Casio Mobile Address Book 聯絡人輸入與名片瀏覽介面" loading="lazy" width="730" height="1050"><figcaption data-i18n="legacy-address-caption">聯絡人｜公開手冊介面參考，個別版本仍在核對。</figcaption></figure>
+        <figure><img src="https://cancleeric.github.io/resume/docs/legacy-wince/images/casio-picture-video.png" alt="Casio Picture and Video Player 照片影片縮圖索引" loading="lazy" width="380" height="460"><figcaption data-i18n="legacy-photo-caption">照片／影片 App｜公開手冊介面參考，不將整套播放器全部歸為本人實作。</figcaption></figure>
+      </div>
+      <p class="legacy-note" data-i18n="legacy-version-note">機型與版本：本人確認曾參與 EM-500；果凍按鈕 Menu 與 Menu Bar 的認圖來源是 E-2000 官方手冊。兩者分開標示，確切專案年度與版本沿用關係仍待核對。</p>
+      <h3 data-i18n="legacy-other-title">車用系統、樣品機與元件整合</h3>
+      <ul>
+        <li data-i18n="legacy-globalsat"><strong>環天科技｜第一款車用系統上層 App</strong>：參與車機應用開發，包含影音播放器等功能；產品型號與介面原圖持續補齊。</li>
+        <li data-i18n="legacy-quanta"><strong>廣達｜樣品機開發</strong>：參與嵌入式裝置樣品機開發，具裝置應用與系統整合經驗。</li>
+      </ul>
+      <h3 data-i18n="case-east-title">東岸互動｜PHP POP 線上編輯器</h3>
+      <p data-i18n="case-east-desc">參與 DIYPOP.com／POP大販店線上編輯器開發，以 PHP 與瀏覽器頁面提供促銷海報製作服務。公開專利可參考系統設計；附圖為網站頁面，不當作編輯器操作畫面，亦不宣稱本人為專利發明人。</p>
+      <p><a href="https://cancleeric.github.io/resume/docs/east-coast-pop/README.md" data-i18n="case-east-link">查看東岸案例、專利公報與沿革查證 →</a></p>
+      <h3 data-i18n="case-sta-title">STA 中華民國游泳救生協會｜三套 Web 系統</h3>
+      <p data-i18n="case-sta-desc">開發會員／課程報名前台、HRM 課程管理後台與 Webservice CMS，使用 PHP、CodeIgniter、MySQL、HTML／CSS／JavaScript，涵蓋會員、課程、報名審核、付款確認、報表與網站內容管理。</p>
+      <p data-i18n="case-sta-version">早期 CodeIgniter 架構與後續 PHP 8.3／CI3 維護版本分開記錄；不混入另案教育雲 V3，也不把後續登入整合倒填為原始版本。</p>
+      <p><a href="https://cancleeric.github.io/resume/docs/sta-systems/README.md" data-i18n="case-sta-link">查看 STA 三套系統與技術說明 →</a></p>
+      <h3 data-i18n="legacy-download-title">原始文件下載</h3>
+      <p data-i18n="legacy-download-note">提供歷史產品手冊供查閱介面與功能；手冊及商標權利屬原權利人，並非本人撰寫的文件。</p>
+      <ul class="legacy-downloads">
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/E2000UG.pdf" download data-i18n="legacy-dl-e2000">E-2000 官方手冊（含果凍 Menu／Menu Bar，第53–54頁）· PDF · 3.0 MB</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/calendar.pdf" download data-i18n="legacy-dl-calendar">EM-500 行事曆 · PDF · 31頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/address.pdf" download data-i18n="legacy-dl-address">EM-500 聯絡人 · PDF · 20頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/menu.pdf" download data-i18n="legacy-dl-menu">EM-500 Menu 3.1（綠色方格版本對照）· PDF · 18頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/photo-video.pdf" download data-i18n="legacy-dl-photo">EM-500 照片／影片 App · PDF · 61頁</a></li>
+        <li><a href="https://cancleeric.github.io/resume/docs/legacy-wince/documents/toolbar.pdf" download data-i18n="legacy-dl-btask">bTASK 第三方工具參考（BSQUARE，非本人作品）· PDF · 4頁</a></li>
+      </ul>
+      <p><a href="https://github.com/cancleeric/resume/tree/main/docs/legacy-wince" data-i18n="legacy-sources">查看案例來源、版本說明與認圖紀錄 →</a></p>
+
+</section>
+
+<script src="i18n/dict-en.js?v=9.06"></script>
+<script>
+if(new URL(location.href).searchParams.get("lang")==="en"){document.querySelectorAll(".legacy-cases [data-i18n]").forEach(function(el){var text=window.DICT_EN[el.dataset.i18n];if(text)el.innerHTML=text;});}
+</script>
 <!-- footer mini -->
 <footer class="footer-mini">
   <div class="container">

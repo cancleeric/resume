@@ -27,14 +27,14 @@ function Nav({ onMenuOpen }) {
           <a href="https://www.hurricanesoft.com.tw/pipeline" target="_blank" rel="noopener" className="lf nav-link-text" style={{ color: 'var(--cyan)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             LF Pipeline <ArrowUpRight size={12}/>
           </a>
-          <span className="ver-switch" role="navigation" aria-label="版面切換 / Switch layout">
-            <a href="../resume.html">{t('vs.standard')}</a>
-            <a href="index.html" className={isLight ? '' : 'active'}>{t('vs.design.dark')}</a>
-            <a href="index-light.html" className={isLight ? 'active' : ''}>{t('vs.design.light')}</a>
+          <span className="design-controls">
+            <button onClick={() => window.setDesignTheme(isLight ? 'dark' : 'light')} aria-label={window.LANG === 'en' ? 'Switch color theme' : '切換亮暗色'} title={window.LANG === 'en' ? 'Switch color theme' : '切換亮暗色'}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+            </button>
+            <button onClick={() => window.setDesignLang(window.LANG === 'en' ? 'zh' : 'en')} aria-label={window.LANG === 'en' ? 'Switch to Chinese' : '切換為英文'} title={window.LANG === 'en' ? '中文' : 'English'}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></svg>
+            </button>
           </span>
-          <button className="vs-lang-btn" onClick={() => window.setDesignLang(window.LANG === 'en' ? 'zh' : 'en')} aria-label="切換語言 / Switch language">
-            {window.LANG === 'en' ? '中文' : 'EN'}
-          </button>
           <a href="index-book.html" className="cta btn btn-primary btn-sm nav-cta" style={{ marginLeft: 4 }}>
             {t('nav.cta')}
           </a>
@@ -96,18 +96,18 @@ function MobileMenu({ open, onClose }) {
 
 function StickyTOC() {
   const sections = [
-    { id: 'hero', label: 'HERO' },
-    { id: 'trust', label: 'TRUST' },
-    { id: 'why', label: 'WHY' },
-    { id: 'secure', label: 'SECURE' },
-    { id: 'services', label: 'SERVICES' },
-    { id: 'pricing', label: 'PRICING' },
-    { id: 'systems', label: 'SYSTEMS' },
-    { id: 'timeline', label: 'TIMELINE' },
-    { id: 'tech', label: 'TECH' },
-    { id: 'oss', label: 'OSS' },
-    { id: 'faq', label: 'FAQ' },
-    { id: 'cta', label: 'CONTACT' },
+    { id: 'hero', label: t('toc.hero') },
+    { id: 'trust', label: t('toc.trust') },
+    { id: 'why', label: t('toc.why') },
+    { id: 'secure', label: t('toc.secure') },
+    { id: 'services', label: t('toc.services') },
+    { id: 'pricing', label: t('toc.pricing') },
+    { id: 'systems', label: t('toc.systems') },
+    { id: 'timeline', label: t('toc.timeline') },
+    { id: 'tech', label: t('toc.tech') },
+    { id: 'oss', label: t('toc.oss') },
+    { id: 'faq', label: t('toc.faq') },
+    { id: 'cta', label: t('toc.cta') },
   ];
   const [active, setActive] = useState('hero');
   useEffect(() => {
@@ -191,6 +191,7 @@ function App() {
       {/* --text-mid 而非 --text-dim：footer 含公司名/統編/負責人等資訊，--text-dim 深版僅 ~2.3:1 近乎不可見 */}
       <footer style={{ padding: '40px 16px 140px', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-mid)', letterSpacing: '0.08em', borderTop: '1px solid var(--border-subtle)' }}>
         <div>{t('footer.copy')}</div>
+        <div style={{ marginTop: 12 }}>{t('footer.version')} v9.07 · {t('footer.updated')} 2026-12-22</div>
         {/* 低調入口：noindex 面試簡報，只給頁尾小連結，不進主 nav（受眾＝面試官，非接案客戶）*/}
         <div style={{ marginTop: 12 }}>
           <a href="interview.html" style={{ color: 'var(--text-low)', textDecoration: 'none', borderBottom: '1px solid var(--border-subtle)', paddingBottom: 1 }}>

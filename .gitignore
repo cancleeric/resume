@@ -55,8 +55,3 @@ NOTES.md
 # Internal documentation (contains sensitive information)
 PROJECTS.md
 INSTRUCTIONS.md
-
-# Published historical product manuals requested for portfolio downloads
-!docs/legacy-wince/documents/*.pdf
-
-!docs/east-coast-pop/documents/*.pdf

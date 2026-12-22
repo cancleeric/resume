@@ -2,13 +2,13 @@
 
 function TrustBar() {
   const domains = [
-    { nameKey: 'trust.item.01.name', en: 'YEARS', count: '25' },
-    { nameKey: 'trust.item.02.name', en: 'ENTERPRISE', count: '100+' },
-    { nameKey: 'trust.item.03.name', en: 'PROD SYSTEMS', count: '30+' },
-    { nameKey: 'trust.item.04.name', en: 'PUBLIC CASES', count: '2' },
-    { nameKey: 'trust.item.05.name', en: 'CLOUD RUN', count: '19' },
-    { nameKey: 'trust.item.06.name', en: 'SAAS INTEGRATED', count: '9+' },
-    { nameKey: 'trust.item.07.name', en: 'SaaS 0→PROD', count: '23d' },
+    { nameKey: 'trust.item.01.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.02.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.03.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.04.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.05.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.06.name', en: '', count: '↳' },
+    { nameKey: 'trust.item.07.name', en: '', count: '↳' },
   ];
 
   return (
@@ -34,17 +34,19 @@ function TrustBar() {
           background: var(--border-subtle);
         }
         .trust-grid {
-          display: grid;
-          grid-template-columns: repeat(6, 1fr);
+          display: flex;
+          flex-wrap: wrap;
           gap: 0;
           border: 1px solid var(--border);
           border-radius: var(--r-md);
           overflow: hidden;
         }
-        /* 6 格：平板斷點用 3 欄（不是 4）—— 4 欄會留 4+2 破格，3 欄整齊 3+3 */
-        @media (max-width: 980px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 580px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 980px) { .trust-cell { flex-basis: calc(50% - 1px) !important; } }
+        @media (max-width: 580px) { .trust-cell { flex-basis: 100% !important; } }
         .trust-cell {
+          flex: 1 1 calc(25% - 1px);
+          min-width: 0;
+          box-sizing: border-box;
           padding: 22px 18px;
           border-right: 1px solid var(--border-subtle);
           border-bottom: 1px solid var(--border-subtle);
@@ -80,9 +82,9 @@ function TrustBar() {
         <div className="trust-grid">
           {domains.map(d => (
             <div key={d.nameKey} className="trust-cell">
-              <div className="count">{d.count}</div>
+
               <div className="name">{t(d.nameKey)}</div>
-              <div className="en">{d.en}</div>
+
             </div>
           ))}
         </div>
