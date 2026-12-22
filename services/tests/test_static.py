@@ -36,16 +36,19 @@ class StaticServiceTests(unittest.TestCase):
             if ref.startswith('#'):
                 self.assertIn(ref[1:], self.page.ids)
             elif not ref.startswith(('https://', 'http://', 'mailto:')):
-                self.assertTrue((ROOT / ref).is_file(), ref)
+                self.assertTrue((ROOT / ref.split('?', 1)[0]).is_file(), ref)
         css = (ROOT / 'style.css').read_text()
         for ref in re.findall(r'url\(([^)]+)\)', css):
             self.assertTrue((ROOT / ref.strip('\"\'')).is_file(), ref)
-    def test_three_view_controls(self):
-        self.assertEqual(self.page.views, {'auto', 'desktop', 'mobile'})
+    def test_automatic_layout_without_toolbar(self):
+        self.assertEqual(self.page.views, set())
+        self.assertNotIn('<button', self.html)
+        self.assertNotIn('class="tools"', self.html)
+        self.assertNotIn('layout.js', self.html)
+        self.assertNotIn('setView', self.html)
         self.assertIn('max-width:899px', (ROOT / 'style.css').read_text())
         self.assertNotIn('<picture', self.html)
         self.assertNotIn('data:image/', self.html)
-        self.assertIn('function setView(mode)', (ROOT / 'layout.js').read_text())
     def test_png_orientation(self):
         for name, expected in [('overview-desktop.png', (3840, 2160)), ('overview-mobile.png', (2160, 3160))]:
             b = (ROOT / 'assets' / name).read_bytes()
