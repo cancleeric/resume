@@ -79,6 +79,10 @@ rtk proxy python3 -m http.server 8765 --bind 127.0.0.1
 
 本倉庫 GitHub Pages 目前由 `main` 發布，因此 main 整合會公開變更，不可當作僅本機驗收。Gitea 為來源主平台，同步 GitHub 後仍須讀回分支及公開頁面。
 
+## 企業營運服務介紹
+
+[企業營運服務介紹](services/) 是獨立的標準化產品與服務頁，整合桌機橫式與手機直式總覽，支援自動與手動切換。原有電子名片與接案頁保持不變；維護及測試方式見 [services/README.md](services/README.md)。公開頁面仍依正常發布流程驗證。
+
 ## i18n 系統
 
 設計版支援繁體中文 / 英文切換，由 `design/i18n/` 驅動。
