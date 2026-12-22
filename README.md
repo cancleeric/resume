@@ -1,6 +1,6 @@
 # 颶風軟體有限公司 · HurricaneSoft Ltd. — 接案工作室 Landing Page
 
-把整套開發流程自動化（規格→設計→實作→審查→部署→維運），一個人扛起以往需要整支團隊的產出。
+AI 應用整合、企業系統開發、既有系統現代化與部署維運。交付範圍及合作條件依需求書面議定。
 
 這個 repo 是**公司對外接案的主要入口頁**，同時也是「開發流程自動化」的實體證明——規格、實作、審查、測試與部署皆納入 AI 原生工程流程，實際優化紀錄可由 commit 與 CHANGELOG 查證。
 
@@ -10,12 +10,11 @@
 
 | 頁面 | URL |
 |------|-----|
-| 主入口（redirect） | https://cancleeric.github.io/resume/ |
-| 設計版 · 亮（主力） | https://cancleeric.github.io/resume/design/index-light.html |
-| 設計版 · 深 | https://cancleeric.github.io/resume/design/index.html |
-| 標準版 | https://cancleeric.github.io/resume/resume.html |
+| 主入口／設計版 | https://cancleeric.github.io/resume/design/ |
 | 案例牆 | https://cancleeric.github.io/resume/design/index-cases.html |
 | 預約諮詢 | https://cancleeric.github.io/resume/design/index-book.html |
+
+根入口直接導向 design；同頁圖示切換亮暗色與中英文，偏好保存在瀏覽器。舊亮色 URL 相容導向單一設計版；標準版僅保留歷史檔案，不在頁面導航或 sitemap 曝光。
 
 ---
 
@@ -23,26 +22,23 @@
 
 ```
 resume/
-├── index.html                  # 根入口，redirect → design/index-light.html
-├── resume.md                   # 標準版原稿（Markdown）
-├── resume.html                 # pandoc build 出的標準版 HTML
+├── index.html                  # 根入口，redirect → design/
+├── resume.html                 # 直接維護的標準版 HTML（含內嵌英文 I18N）
 ├── resume-style.css            # 標準版樣式（螢幕 + 列印 A4）
-├── template.html5              # pandoc HTML5 模板
-├── build.sh                    # 一鍵 build 腳本（需 pandoc）
 ├── CHANGELOG.md                # 版本紀錄（v<major>.<minor>，目前 v9.x）
 ├── sitemap.xml                 # SEO sitemap（五個公開頁面）
 ├── robots.txt                  # 爬蟲指引
 │
 ├── design/                     # 主力設計版（接案 landing page）
-│   ├── index-light.html        # 亮色版（主力，SEO canonical）
-│   ├── index.html              # 深色版
+│   ├── index-light.html        # 舊網址相容導向
+│   ├── index.html              # 單一設計版（亮暗切換）
 │   ├── index-cases.html        # 對外交付案例牆
 │   ├── index-book.html         # 預約諮詢與合作方案
 │   ├── i18n/
 │   │   ├── core.js             # i18n runtime（語系切換邏輯）
 │   │   ├── dict-zh.js          # 繁體中文字典（fallback / default）
 │   │   └── dict-en.js          # 英文字典
-│   └── src/                    # React JSX 元件原始碼（僅供參考，未 bundle）
+│   └── src/                    # React JSX 元件原始碼（由瀏覽器 Babel 載入）
 │       ├── app.jsx             # 根元件
 │       ├── hero.jsx            # Hero 區段
 │       ├── services.jsx        # 服務項目
@@ -62,45 +58,26 @@ resume/
 
 ## 本地預覽
 
-設計版是純 HTML + 內聯 JS，直接開瀏覽器即可：
+三種版型是靜態來源，沒有 `resume.md`、`template.html5` 或 `build.sh`。標準版直接維護 `resume.html`；設計深／亮共用 `design/src/*.jsx` 與雙語字典，由瀏覽器載入 React／Babel。
+
+從儲存庫根目錄啟動靜態 HTTP server，再開啟各頁（不可依賴 file:// 跨檔 JSX 載入）：
 
 ```bash
-open design/index-light.html
+rtk proxy python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-標準版需要 pandoc build：
+- `http://127.0.0.1:8765/resume.html`
+- `http://127.0.0.1:8765/design/index.html`
+- `http://127.0.0.1:8765/design/index-light.html`
 
-```bash
-brew install pandoc       # 僅首次
-./build.sh                # build 全部 .html
-open resume.html
-```
 
 ---
 
-## 自動優化 Loop
+## 維護與發布
 
-這個 repo 接入 Agentic OS 控制台的 `/loop` 自動優化排程。
+依上層 AGENTS.md，Kelly 工單／task-worktree → feature PR → develop → main；作者終檢、Eye 與獨立審查後才合併。不得照歷史 loop 範例直推 main。
 
-**排程**：每小時 `:23` 分（`23 * * * *`，session-only，session 結束需重建）
-
-**每輪流程**：
-
-```
-CPO（計劃）→ CEO（審核）→ CTO（實作）→ eye 驗收 → CEO 親測 → git commit + push
-```
-
-**紀律**：
-- 每輪挑最弱一個點聚焦修改，不大改
-- skip 只留給真的窮舉過無改進空間的版面
-- 禁止 CPO 動 code，禁止任何副手執行 git 操作
-- git 操作只由 CEO 本人執行
-
-**loop 設定檔**：`/Users/apple/HurricaneSoft/console/LOOP-SETUP.md`
-
-push main 後 GitHub Pages 約 1–2 分鐘自動部署，無需手動操作。
-
----
+本倉庫 GitHub Pages 目前由 `main` 發布，因此 main 整合會公開變更，不可當作僅本機驗收。Gitea 為來源主平台，同步 GitHub 後仍須讀回分支及公開頁面。
 
 ## i18n 系統
 
@@ -134,14 +111,7 @@ push main 後 GitHub Pages 約 1–2 分鐘自動部署，無需手動操作。
 
 ## 部署方式
 
-push `main` branch → GitHub Pages 自動部署，無需額外設定。
-
-```bash
-git push origin main
-# GitHub Pages 約 1–2 分鐘後生效
-```
-
-GitHub Pages 設定：Source = `main` branch，根目錄 `/`
+GitHub Pages 的現行 main 發布路徑須在每次發布前核對；不修改 Pages 設定、不另建 release 捷徑。先保存可還原來源備份，經適用發布門檻後由正常 PR 整合；禁止直接推受保護分支。來源同步與公開網站驗收分開記錄。
 
 ---
 

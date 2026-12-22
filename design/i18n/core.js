@@ -2,7 +2,7 @@
 // (但實際上 window.LANG / window.t 在 dict 前定義也沒問題，
 //  因為 t() 被呼叫時 dict 已透過 DOMContentLoaded 之前的同步 script 載入)
 
-window.LANG = localStorage.getItem('design-lang') || 'zh';
+try { window.LANG = (new URL(location.href).searchParams.get('lang') || localStorage.getItem('design-lang')) === 'en' ? 'en' : 'zh'; } catch (_) { window.LANG = new URL(location.href).searchParams.get('lang') === 'en' ? 'en' : 'zh'; }
 
 window.t = function(key) {
   var d = (window.LANG === 'en') ? window.DICT_EN : window.DICT_ZH;
@@ -10,8 +10,8 @@ window.t = function(key) {
 };
 
 window.setDesignLang = function(lang) {
-  localStorage.setItem('design-lang', lang);
-  location.reload();
+  try { localStorage.setItem('design-lang', lang); } catch (_) {}
+  var url = new URL(location.href); url.searchParams.set('lang', lang); location.replace(url.href);
 };
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -68,6 +68,16 @@ document.addEventListener('DOMContentLoaded', function() {
     var twDesc = document.querySelector('meta[name="twitter:description"]');
     if (twDesc && d['twitter.description']) twDesc.setAttribute('content', d['twitter.description']);
 
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(s) {
+      try {
+        var obj = JSON.parse(s.textContent);
+        if (obj['@type'] !== 'FAQPage' && obj.description) {
+          obj.description = d['meta.description'];
+          s.textContent = JSON.stringify(obj, null, 2);
+        }
+      } catch(e) {}
+    });
+
     // (d) 把 FAQPage JSON-LD 換成英文
     var faqScript = null;
     document.querySelectorAll('script[type="application/ld+json"]').forEach(function(s) {
@@ -85,6 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
         ['faq.05.q', 'faq.05.a'],
         ['faq.06.q', 'faq.06.a'],
         ['faq.07.q', 'faq.07.a'],
+        ['faq.08.q', 'faq.08.a'],
       ];
       var entities = faqKeys.map(function(pair) {
         return {
@@ -102,3 +113,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 });
+
+window.setDesignTheme = function(theme) {
+  try { localStorage.setItem('design-theme', theme); } catch (_) {}
+  var url = new URL(location.href); url.searchParams.set('theme', theme); location.replace(url.href);
+};
