@@ -407,19 +407,19 @@ function Hero() {
 
             <div className="kpi-band">
               <div className="kpi">
-                <div className="value">↳</div>
+
                 <div className="label">{t('hero.kpi.01.label')}</div>
               </div>
               <div className="kpi">
-                <div className="value">↳</div>
+
                 <div className="label">{t('hero.kpi.02.label')}</div>
               </div>
               <div className="kpi">
-                <div className="value">↳</div>
+
                 <div className="label">{t('hero.kpi.03.label')}</div>
               </div>
               <div className="kpi">
-                <div className="value">↳</div>
+
                 <div className="label">{t('hero.kpi.04.label')}</div>
               </div>
             </div>

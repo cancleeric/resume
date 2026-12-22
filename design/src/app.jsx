@@ -96,18 +96,18 @@ function MobileMenu({ open, onClose }) {
 
 function StickyTOC() {
   const sections = [
-    { id: 'hero', label: 'HERO' },
-    { id: 'trust', label: 'TRUST' },
-    { id: 'why', label: 'WHY' },
-    { id: 'secure', label: 'SECURE' },
-    { id: 'services', label: 'SERVICES' },
-    { id: 'pricing', label: 'PRICING' },
-    { id: 'systems', label: 'SYSTEMS' },
-    { id: 'timeline', label: 'TIMELINE' },
-    { id: 'tech', label: 'TECH' },
-    { id: 'oss', label: 'OSS' },
-    { id: 'faq', label: 'FAQ' },
-    { id: 'cta', label: 'CONTACT' },
+    { id: 'hero', label: t('toc.hero') },
+    { id: 'trust', label: t('toc.trust') },
+    { id: 'why', label: t('toc.why') },
+    { id: 'secure', label: t('toc.secure') },
+    { id: 'services', label: t('toc.services') },
+    { id: 'pricing', label: t('toc.pricing') },
+    { id: 'systems', label: t('toc.systems') },
+    { id: 'timeline', label: t('toc.timeline') },
+    { id: 'tech', label: t('toc.tech') },
+    { id: 'oss', label: t('toc.oss') },
+    { id: 'faq', label: t('toc.faq') },
+    { id: 'cta', label: t('toc.cta') },
   ];
   const [active, setActive] = useState('hero');
   useEffect(() => {
@@ -191,6 +191,7 @@ function App() {
       {/* --text-mid 而非 --text-dim：footer 含公司名/統編/負責人等資訊，--text-dim 深版僅 ~2.3:1 近乎不可見 */}
       <footer style={{ padding: '40px 16px 140px', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-mid)', letterSpacing: '0.08em', borderTop: '1px solid var(--border-subtle)' }}>
         <div>{t('footer.copy')}</div>
+        <div style={{ marginTop: 12 }}>{t('footer.version')} v9.07 · {t('footer.updated')} 2026-12-22</div>
         {/* 低調入口：noindex 面試簡報，只給頁尾小連結，不進主 nav（受眾＝面試官，非接案客戶）*/}
         <div style={{ marginTop: 12 }}>
           <a href="interview.html" style={{ color: 'var(--text-low)', textDecoration: 'none', borderBottom: '1px solid var(--border-subtle)', paddingBottom: 1 }}>

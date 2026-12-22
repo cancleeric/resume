@@ -435,5 +435,20 @@ Object.assign(window.DICT_EN, {
   "legacy-dl-menu": "EM-500 Menu 3.1 (green-grid version reference) · PDF · 18 pages",
   "legacy-dl-photo": "EM-500 Picture / Video App · PDF · 61 pages",
   "legacy-dl-btask": "bTASK third-party reference (BSQUARE, not an Eric project) · PDF · 4 pages",
-  "legacy-sources": "Case sources, version notes and identification records →"
+  "legacy-sources": "Case sources, version notes and identification records →",
+
+  'toc.hero': 'Overview',
+  'toc.trust': 'Focus',
+  'toc.why': 'Approach',
+  'toc.secure': 'Security',
+  'toc.services': 'Services',
+  'toc.pricing': 'Pricing',
+  'toc.systems': 'Work',
+  'toc.timeline': 'Delivery',
+  'toc.tech': 'Technology',
+  'toc.oss': 'Open source',
+  'toc.faq': 'FAQ',
+  'toc.cta': 'Contact',
+  'footer.version': 'Version',
+  'footer.updated': 'Updated',
 });

@@ -672,7 +672,7 @@ html[data-theme="light"] .tk-color .sw { box-shadow: 0 0 0 1px rgba(15,23,42,0.0
 
 /* meta-live sticky 常駐 + nav 推到其下方 */
 .meta-live{position:sticky;top:0;z-index:40}
-.nav{top:var(--meta-h,72px)!important}
+.nav{top:0!important}
 html[data-theme="dark"] {
   /* surfaces */
   --bg: #08090C;
@@ -743,22 +743,6 @@ html[data-theme="dark"] .grid-bg { opacity: .2; }
 <link rel="stylesheet" href="src/responsive.css" />
 </head>
 <body>
-<div class="meta-live">
-  <div class="meta-live__head">
-    <span class="meta-live__dot"></span>
-    <span data-i18n="metalive.head">AI 工具輔助研究、開發與審查；交付依約定範圍驗收。</span>
-  </div>
-  <div class="meta-live__steps">
-    <span class="meta-live__step" data-i18n="metalive.step.01">① 載入頁面</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.02">② AI 審查挑最弱點</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.03">③ 瀏覽器自動化親測</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.04">④ 聚焦修改</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.05">⑤ git commit</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.06">⑥ push</span><span class="meta-live__arr">→</span>
-    <span class="meta-live__step" data-i18n="metalive.step.07">⑦ GitHub Pages 自動部署</span>
-  </div>
-  <div class="meta-live__recent" id="ml-recent" hidden></div>
-</div>
 <div class="grid-bg"></div>
 
 <div id="root"></div>
@@ -840,33 +824,8 @@ html[data-theme="dark"] .grid-bg { opacity: .2; }
   },{passive:true});
 })();
 </script>
-<script>
-/* 量 meta-live 高度，讓 sticky nav 接在其下方 */
-(function(){
-  function setMetaH(){
-    var m=document.querySelector('.meta-live');
-    if(m)document.documentElement.style.setProperty('--meta-h',m.offsetHeight+'px');
-  }
-  setMetaH();
-  window.addEventListener('resize',setMetaH);
-  window.addEventListener('load',setMetaH);
-})();
-</script>
 
-<script>
-// 近期自動優化 — 讀 CHANGELOG.md 顯示最近一次優化（轉換策略槓桿 1：自我優化證據）
-(function(){
-  fetch('../CHANGELOG.md?v=9.06').then(function(r){return r.ok?r.text():Promise.reject();}).then(function(t){
-    var e=t.split(/\n## /)[1]; if(!e) return;
-    var ln=e.split('\n'), h=(ln[0]||'').split(' — '), ver=(h[0]||'').trim();
-    var b=''; for(var i=1;i<ln.length;i++){ if(ln[i].indexOf('- ')===0){ b=ln[i].slice(2); break; } }
-    b=b.replace(/<[^>]+>/g,'').replace(/`/g,''); if(b.length>48) b=b.slice(0,48)+'…';
-    var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
-    var el=document.getElementById('ml-recent'); if(!el) return;
-    el.innerHTML='最近自動優化　<strong>'+esc(ver)+'</strong>　·　'+esc(b);
-    el.hidden=false;
-  }).catch(function(){});
-})();
-</script>
+
+
 </body>
 </html>

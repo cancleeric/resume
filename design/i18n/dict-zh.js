@@ -428,5 +428,20 @@ Object.assign(window.DICT_ZH, {
   "legacy-dl-menu": "EM-500 Menu 3.1（綠色方格版本對照）· PDF · 18頁",
   "legacy-dl-photo": "EM-500 照片／影片 App · PDF · 61頁",
   "legacy-dl-btask": "bTASK 第三方工具參考（BSQUARE，非本人作品）· PDF · 4頁",
-  "legacy-sources": "查看案例來源、版本說明與認圖紀錄 →"
+  "legacy-sources": "查看案例來源、版本說明與認圖紀錄 →",
+
+  'toc.hero': '介紹',
+  'toc.trust': '合作重點',
+  'toc.why': '合作方式',
+  'toc.secure': '安全交付',
+  'toc.services': '服務內容',
+  'toc.pricing': '報價方式',
+  'toc.systems': '系統作品',
+  'toc.timeline': '交付流程',
+  'toc.tech': '技術能力',
+  'toc.oss': '開源作品',
+  'toc.faq': '常見問題',
+  'toc.cta': '聯絡洽詢',
+  'footer.version': '版本',
+  'footer.updated': '更新日期',
 });
