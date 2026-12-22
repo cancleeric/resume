@@ -19,9 +19,9 @@
 
 ## 檔案與維護
 
-- `index.html`：服務介紹與版型切換控制。
+- `index.html`：直接呈現服務介紹，不放版型切換或列印工具列。
 - `style.css`：版面與響應式規則；900px 起使用桌機圖，較窄視窗使用直式圖。
-- `layout.js`：手動選擇自動／桌機／手機。自動版型由 CSS 決定，停用 JavaScript 時仍可閱讀。
+- 自動版型完全由 CSS 決定，不需要 JavaScript 或手動切換。
 - `assets/overview-*.png`：已驗證的總覽輸出；用完整圖片承載總覽，避免預覽器裁切行內 SVG。
 - `source/overview-*.svg`：可編輯的橫式與直式圖稿，含字型與原有品牌圖形。
 - `assets/architecture-tc.ttf`、`assets/OFL.txt`：Noto Sans TC 字型子集與授權。改文案時須同步確認所用字元涵蓋，避免缺字或字型代換。
@@ -34,4 +34,4 @@
 python3 -m unittest discover -s services/tests -v
 ```
 
-瀏覽器驗證除寬度與溢出外，也確認當下真正可見的圖版、圖片載入及手動切換。至少測試 320、390、430、899、1366、1920px。參見 `docs/verification.md`。
+瀏覽器驗證除寬度與溢出外，也確認當下真正可見的圖版、圖片載入、頂部無工具列。至少測試 320、390、430、899、1366、1920px。參見 `docs/verification.md`。
