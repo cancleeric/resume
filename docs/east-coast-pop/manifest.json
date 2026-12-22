@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-21",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2938,
+      "sha256": "f554892be21d8ffe0e6794c26fdf9a0ef01a3977c571afff19b4fced1a8bd1ff"
+    },
+    {
+      "path": "documents/TW507144B.pdf",
+      "bytes": 2669257,
+      "sha256": "9f580143a33968a9e2d4bf2fd45775c93db01819eeec03cca161126ecdc1791a"
+    },
+    {
+      "path": "documents/US20020087398A1.pdf",
+      "bytes": 958859,
+      "sha256": "4b1ce02cd675aaeffee6b4e5b7c4ea79605fe6c2fbbf8673f2a9e5682b30b7cc"
+    },
+    {
+      "path": "images/diypop-website-patent.png",
+      "bytes": 257928,
+      "sha256": "f8d449a92634a3ba86ae2bb39c5c13090d902db83464e9514e81cb5592af205a"
+    }
+  ]
+}
