@@ -6,7 +6,7 @@ function Nav({ onMenuOpen }) {
     <header className="nav">
       <div className="nav-inner">
         <a href="#hero" className="nav-logo">
-          <svg className="mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+          <svg className="mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label={window.LANG === 'en' ? 'HurricaneSoft logo' : '颶風軟體 logo'} role="img">
             <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
               <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
               <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
@@ -127,7 +127,7 @@ function StickyTOC() {
     return () => window.removeEventListener('scroll', handler);
   }, []);
   return (
-    <nav className="sticky-toc" aria-label="頁面目錄">
+    <nav className="sticky-toc" aria-label={window.LANG === 'en' ? 'Page contents' : '頁面目錄'}>
       {sections.map(s => (
         <a key={s.id} href={`#${s.id}`} className={active === s.id ? 'active' : ''}>
           <span className="dot"></span>
@@ -141,7 +141,7 @@ function StickyTOC() {
 function BottomDock() {
   return (
     <div className="bottom-dock">
-      <a className="item" href="tel:+886921107206" aria-label="電話">
+      <a className="item" href="tel:+886921107206" aria-label={window.LANG === 'en' ? 'Phone' : '電話'}>
         <Phone size={14}/>
         <span className="dock-label">0921-107-206</span>
       </a>
