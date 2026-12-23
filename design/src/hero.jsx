@@ -403,6 +403,7 @@ function Hero() {
                 <ArrowUpRight />
               </a>
             </div>
+            <p><a href="../reports/liequan/" className="btn btn-ghost" style={{ maxWidth: '100%', height: 'auto', minHeight: 44, whiteSpace: 'normal', textAlign: 'left' }} aria-label="獵犬產品文件中心">獵犬｜產品介紹、價格、教學與執行結果 ↗</a></p>
             <p className="hero-cta-note">{t('hero.cta.note')}</p>
 
             <div className="kpi-band">
