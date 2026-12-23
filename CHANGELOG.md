@@ -1276,3 +1276,8 @@
 ---
 
 **版號規則**：v<major>.<minor> · major = positioning shift / minor = polish iteration batch
+
+
+## 獵犬文件中心 v1.1.0 — 2026-12-23
+
+新增 reports/liequan/，集中客戶簡報、產品與價格、實際畫面圖解教學；各頁同源響應式，不另維護手機版本。
