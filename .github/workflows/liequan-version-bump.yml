@@ -1,0 +1,57 @@
+name: liequan version bump
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reports/liequan/**'
+      - '!.github/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: liequan-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    # 機器人自己的 bump push 不再觸發，避免循環
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 只在內容變更時 bump（version.json 自身變更不觸發）
+        id: gate
+        run: |
+          CHANGED=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'reports/liequan' | grep -v 'version.json' | head -1)
+          if [ -z "$CHANGED" ]; then
+            echo "only version.json changed; skip"
+            echo "bump=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "bump=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Bump version.json（patch +1，更新日期 = 台灣時間）
+        if: steps.gate.outputs.bump == 'true'
+        run: |
+          python3 - <<'PY'
+          import json, datetime
+          p = 'reports/liequan/version.json'
+          d = json.load(open(p, encoding='utf-8'))
+          major, minor, patch = (int(x) for x in d['version'].split('.'))
+          d['version'] = f'{major}.{minor}.{patch + 1}'
+          tw = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+          d['updated'] = tw.strftime('%Y-%m-%d %H:%M') + '（台灣）'
+          json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          print('bumped ->', d['version'], d['updated'])
+          PY
+      - name: Commit and push
+        if: steps.gate.outputs.bump == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/liequan/version.json
+          git commit -m "chore(liequan): auto bump version and updated date" || exit 0
+          git push
