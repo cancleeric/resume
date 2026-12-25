@@ -1440,9 +1440,6 @@ body.hs-sheet-open { overflow: hidden; }
 .hs-foot-contact a:hover { color: var(--hs-accent); }
 .hs-foot-icon { width: 13px; height: 13px; flex: 0 0 13px; margin-top: 3px; opacity: 0.6; }
 /* GitHub icon */
-.hs-foot-social { margin-top: 14px; }
-.hs-foot-social a { color: var(--hs-fg-mute); transition: color .15s; display: inline-flex; padding: 6px; margin-left: 16px; }
-.hs-foot-social a:hover { color: var(--hs-accent); }
 /* version tag */
 .hs-foot-ver { margin-left: 8px; opacity: 0.3; font-size: 10px; font-variant-numeric: tabular-nums; }
 .hs-foot-bottom {
@@ -2516,7 +2513,6 @@ body.light .hs-foot-contact a:hover { color: var(--hs-accent-text); }
 /* 連結加深更好讀 */
 body.light .hs-foot-col ul a { color: rgba(15,23,42,0.72); }
 /* footer 次要文字 + 見證卡公司名：原 alpha 太低在淺底 < 4.5:1 WCAG fail → 0.62 (~4.8-5.0:1 AA) */
-body.light .hs-foot-social a { color: rgba(15,23,42,0.62); }
 body.light .hs-foot-bottom { color: rgba(15,23,42,0.62); }
 body.light .hs-foot-bottom .links a { color: rgba(15,23,42,0.62); }
 body.light .hs-case .co { color: rgba(15,23,42,0.62); }
@@ -2984,6 +2980,12 @@ main[data-hs-skip-target] {
 #rd-nav > div > a[aria-current="page"] {
   box-shadow: inset 0 -2px 0 var(--rd-nav-current-color);
 }
+/* Brand logo link is two-line (name + HURRICANESOFT); the current-page
+   underline would strike through the small line on the homepage. */
+#rd-nav a.rd-brand[aria-current="page"] {
+  text-decoration-line: none !important;
+  box-shadow: none;
+}
 </style>
 </head>
 <body data-basepath="">
@@ -3012,7 +3014,7 @@ main[data-hs-skip-target] {
         <!-- ===== redesign-v2 NAVBAR ===== -->
     <header id="rd-nav" class="z-40">
       <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between">
-        <a href="https://www.hurricanesoft.com.tw/" class="flex items-center gap-2 font-bold text-lg whitespace-nowrap shrink-0 no-underline" style="text-decoration:none;color:inherit;">
+        <a href="https://www.hurricanesoft.com.tw/" class="rd-brand flex items-center gap-2 font-bold text-lg whitespace-nowrap shrink-0 no-underline" style="text-decoration:none;color:inherit;">
           <span class="w-8 h-8 inline-flex items-center justify-center shrink-0" style="color:#8ec5c0;">
             <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="颶風軟體 logo" style="width:100%;height:100%;display:block;overflow:visible;">
               <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -3414,7 +3416,7 @@ body:not(.light) .lq-img-dark .lq-loop-img { border-color: rgba(255,255,255,0.14
             </li>
             <li><a href="https://www.hurricanesoft.com.tw/aegis">Aegis — AI 資安掃描</a></li>
           </ul>
-          <h4 style="margin-top:24px">自有產品</h4>
+          <h4>自有產品</h4>
           <ul>
             <li>
               <a href="https://www.hurricanesoft.com.tw/ai-cad">
@@ -3452,13 +3454,6 @@ body:not(.light) .lq-img-dark .lq-loop-img { border-color: rgba(255,255,255,0.14
             <li><a href="https://www.hurricanesoft.com.tw/terms">服務條款</a></li>
                         <li><a href="#" data-lq-lang="en">English</a></li>
           </ul>
-          <div class="hs-foot-social">
-            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-              </svg>
-            </a>
-          </div>
         </div>
 
       </div><!-- .hs-foot-grid -->
@@ -3487,8 +3482,7 @@ body:not(.light) .lq-img-dark .lq-loop-img { border-color: rgba(255,255,255,0.14
         
     
     
-    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
-    <!-- anemone widget omitted in preview --></div>
+    </div>
 <div id="lq-doc-en" style="display:none">
 <script>
 /* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
@@ -3514,7 +3508,7 @@ body:not(.light) .lq-img-dark .lq-loop-img { border-color: rgba(255,255,255,0.14
         <!-- ===== redesign-v2 NAVBAR ===== -->
     <header id="rd-nav-en" class="z-40">
       <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between">
-        <a href="https://www.hurricanesoft.com.tw/en/" class="flex items-center gap-2 font-bold text-lg whitespace-nowrap shrink-0 no-underline" style="text-decoration:none;color:inherit;">
+        <a href="https://www.hurricanesoft.com.tw/en/" class="rd-brand flex items-center gap-2 font-bold text-lg whitespace-nowrap shrink-0 no-underline" style="text-decoration:none;color:inherit;">
           <span class="w-8 h-8 inline-flex items-center justify-center shrink-0" style="color:#8ec5c0;">
             <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HurricaneSoft logo" style="width:100%;height:100%;display:block;overflow:visible;">
               <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -3916,7 +3910,7 @@ body:not(.light) .lq-img-dark .lq-loop-img { border-color: rgba(255,255,255,0.14
             </li>
             <li><a href="https://www.hurricanesoft.com.tw/en/aegis">Aegis — AI Security Scanner</a></li>
           </ul>
-          <h4 style="margin-top:24px">Our Products</h4>
+          <h4>Our Products</h4>
           <ul>
             <li>
               <a href="https://www.hurricanesoft.com.tw/en/ai-cad">
@@ -3954,13 +3948,6 @@ body:not(.light) .lq-img-dark .lq-loop-img { border-color: rgba(255,255,255,0.14
             <li><a href="https://www.hurricanesoft.com.tw/en/terms">Terms of Service</a></li>
                         <li><a href="#" data-lq-lang="zh">繁體中文</a></li>
           </ul>
-          <div class="hs-foot-social">
-            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-              </svg>
-            </a>
-          </div>
         </div>
 
       </div><!-- .hs-foot-grid -->
@@ -3989,8 +3976,7 @@ body:not(.light) .lq-img-dark .lq-loop-img { border-color: rgba(255,255,255,0.14
         
     
     
-    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
-    <!-- anemone widget omitted in preview --></div>
+    </div>
 <script>/* Responsive sticky stack and active installation tab */
 (function () {
   var observer, observedHeader;

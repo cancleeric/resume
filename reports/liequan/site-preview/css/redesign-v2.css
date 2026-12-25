@@ -1324,9 +1324,6 @@ body.hs-sheet-open { overflow: hidden; }
 .hs-foot-contact a:hover { color: var(--hs-accent); }
 .hs-foot-icon { width: 13px; height: 13px; flex: 0 0 13px; margin-top: 3px; opacity: 0.6; }
 /* GitHub icon */
-.hs-foot-social { margin-top: 14px; }
-.hs-foot-social a { color: var(--hs-fg-mute); transition: color .15s; display: inline-flex; padding: 6px; margin-left: 16px; }
-.hs-foot-social a:hover { color: var(--hs-accent); }
 /* version tag */
 .hs-foot-ver { margin-left: 8px; opacity: 0.3; font-size: 10px; font-variant-numeric: tabular-nums; }
 .hs-foot-bottom {
@@ -2400,7 +2397,6 @@ body.light .hs-foot-contact a:hover { color: var(--hs-accent-text); }
 /* 連結加深更好讀 */
 body.light .hs-foot-col ul a { color: rgba(15,23,42,0.72); }
 /* footer 次要文字 + 見證卡公司名：原 alpha 太低在淺底 < 4.5:1 WCAG fail → 0.62 (~4.8-5.0:1 AA) */
-body.light .hs-foot-social a { color: rgba(15,23,42,0.62); }
 body.light .hs-foot-bottom { color: rgba(15,23,42,0.62); }
 body.light .hs-foot-bottom .links a { color: rgba(15,23,42,0.62); }
 body.light .hs-case .co { color: rgba(15,23,42,0.62); }
@@ -2867,4 +2863,10 @@ main[data-hs-skip-target] {
 }
 #rd-nav > div > a[aria-current="page"] {
   box-shadow: inset 0 -2px 0 var(--rd-nav-current-color);
+}
+/* Brand logo link is two-line (name + HURRICANESOFT); the current-page
+   underline would strike through the small line on the homepage. */
+#rd-nav a.rd-brand[aria-current="page"] {
+  text-decoration-line: none !important;
+  box-shadow: none;
 }
