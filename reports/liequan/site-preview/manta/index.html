@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-TW" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="Manta 是 AI 工作流自動化平台。拖曳節點組建自動化 Bot，串接 LLM、資料庫、Webhook 與影音生成，讓重複流程自動跑。">
+    <meta name="keywords" content="Manta,AI工作流,自動化平台,Bot編排,工作流自動化,AI工具,颶風軟體">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/manta">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/manta">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/manta">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/manta">
+
+    <title>Manta — AI 工作流自動化平台 | 颶風軟體</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="zh_TW">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="Manta — AI 工作流自動化平台 | 颶風軟體">
+    <meta property="og:description" content="Manta 是 AI 工作流自動化平台。拖曳節點組建自動化 Bot，串接 LLM、資料庫、Webhook 與影音生成，讓重複流程自動跑。">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/manta">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Manta — AI 工作流自動化平台 | 颶風軟體">
+    <meta name="twitter:description" content="Manta 是 AI 工作流自動化平台。拖曳節點組建自動化 Bot，串接 LLM、資料庫、Webhook 與影音生成，讓重複流程自動跑。">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "颶風軟體",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "颶風軟體是專注 AI 工程、SaaS 與系統整合的軟體公司，提供 AI 驅動的開發自動化（Squid）、企業身份認證（Nautilus/LocalIDS）、iOS/Android/Web 客製開發",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "忠孝東路六段79號2樓",
+                "addressLocality": "台北市",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "颶風軟體",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首頁",
+                    "item": "https://www.hurricanesoft.com.tw/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Manta — AI 工作流自動化平台 | 颶風軟體",
+                    "item": "https://www.hurricanesoft.com.tw/manta"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Manta",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.hurricanesoft.com.tw/manta",
+    "description": "Manta 是 AI 工作流自動化平台。拖曳節點組建自動化 Bot，串接 LLM、資料庫、Webhook 與影音生成，讓重複流程自動跑。",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    },
+    "featureList": [
+        "工作流節點編輯器",
+        "17 種內建節點執行器",
+        "Bot 匯入 / 匯出",
+        "批次執行",
+        "Prompt 模板庫",
+        "Webhook 回呼",
+        "非同步任務處理",
+        "使用者 API Key",
+        "稽核日誌"
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="manta"></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== A. Hero ======== -->
+    <section class="hs-hero" style="padding: 100px 0 80px;">
+      <div class="hs-wrap">
+        <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+          <div>
+            <span class="hs-eyebrow accent">// MANTA · AI 工作流自動化平台</span>
+            <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+              拖節點，<br>把重複工作<br><span style="color: var(--hs-accent);">串成自動化 Bot</span>。            </h1>
+            <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 36px; max-width: 500px;">
+              <b style="color: var(--hs-fg);">Manta</b> — AI 工作流自動化平台。以拖曳節點組建 Bot，串接 LLM 推論、資料庫查詢、HTTP 呼叫、Webhook 回呼、影音生成等 17 種節點，讓開發、客服、報表、影音等重複流程自動化運作。            </p>
+            <div class="hs-hero-ctas">
+              <a href="../go/manta/" target="_blank" rel="noopener" class="hs-btn hs-btn-primary">進入 Manta <span class="arrow"></span></a>
+              <a href="#how-it-works" class="hs-btn hs-btn-ghost">了解流程</a>
+            </div>
+            <p style="font-size: 13px; color: var(--hs-fg-mute); margin-top: 16px;">LLM 全路由 Anemone 智腦平台 · 企業自建 · 資料自主</p>
+          </div>
+
+          <!-- 右：三步驟流程視覺 -->
+          <div style="position: relative;">
+            <div class="hs-hero-vis-card">
+              <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; margin-bottom: 18px;">// MANTA · 工作流節點</div>
+
+              <!-- Step 1 -->
+              <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px;">
+                <div style="min-width: 32px; height: 32px; border-radius: 8px; background: var(--hs-accent); color: #1a1000; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-family: 'JetBrains Mono', monospace;">01</div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">選模板或拉節點</div>
+                  <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">17 種節點 · LLM / HTTP / DB / Webhook / 影音</div>
+                </div>
+              </div>
+              <div style="width: 1px; height: 14px; background: var(--hs-hairline); margin: 0 0 14px 15px;"></div>
+
+              <!-- Step 2 -->
+              <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px;">
+                <div style="min-width: 32px; height: 32px; border-radius: 8px; background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.3); color: var(--hs-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-family: 'JetBrains Mono', monospace;">02</div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">設定節點參數</div>
+                  <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">Prompt template · 分支條件 · 子工作流 invoke</div>
+                </div>
+              </div>
+              <div style="width: 1px; height: 14px; background: var(--hs-hairline); margin: 0 0 14px 15px;"></div>
+
+              <!-- Step 3 -->
+              <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px;">
+                <div style="min-width: 32px; height: 32px; border-radius: 8px; background: rgba(255,140,0,0.08); border: 1px solid rgba(255,140,0,0.2); color: var(--hs-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; font-family: 'JetBrains Mono', monospace;">03</div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">批次執行 / 排程觸發</div>
+                  <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">Async Job · Webhook 回呼 · Audit Log · Metrics</div>
+                </div>
+              </div>
+
+              <div style="padding: 10px 14px; border-radius: 8px; background: rgba(255,140,0,0.06); border: 1px solid rgba(255,140,0,0.15); font-size: 11px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace;">
+                ✓ Bot 匯入/匯出 · User API Key · 資料自主              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== B. Pain ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 自動化之前的痛點</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">流程懂，<br>但每次都得<br><span style="color:var(--hs-accent);">靠人工串</span>。</h2>
+          </div>
+          <p>重複流程佔掉大量人工，一旦跨工具就得複製貼上、手動推進。Manta 把這些串成可重複執行的 Bot。</p>
+        </div>
+        <div class="hs-pain-grid">
+          <div class="hs-pain">
+            <div class="n">// 01 · 跨工具搬資料</div>
+            <h3>每個流程都要手動開<br>N 個工具、複製貼上。</h3>
+            <p><span class="strike">CRM 撈資料 → 丟進試算表 → 手動餵 AI → 複製輸出 → 寄信。</span><br>Manta 的 db、http、json_parse、template 節點把這條鏈一次串好，跑一次就自動到底。</p>
+          </div>
+          <div class="hs-pain">
+            <div class="n">// 02 · 條件邏輯靠人判斷</div>
+            <h3>遇到例外狀況，<br>流程就得人工介入。</h3>
+            <p><span class="strike">「如果 API 回傳 error → 改走 B 路線」這種判斷都要人看完再手動跑。</span><br>Manta 的 branch 節點可直接在工作流裡寫條件分支；loop 節點處理批次重試，不需要人守。</p>
+          </div>
+          <div class="hs-pain">
+            <div class="n">// 03 · 換工具就斷流</div>
+            <h3>自家系統難接外部 AI，<br>換工具就要重建流程。</h3>
+            <p><span class="strike">SaaS AI 工具資料進雲端、API key 散落各處、一換供應商全部重串。</span><br>Manta 所有 LLM 呼叫走 Anemone 閘道集中管理，Bot 可匯入匯出帶走，串自家系統不需改架構。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== C. How it works ======== -->
+    <section class="hs-section hs-section-alt" id="how-it-works">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// 三步驟上線</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">選模板或拉節點，<br><span style="color:var(--hs-accent);">批次執行就自動跑完</span>。</h2>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px;">
+
+          <div class="hs-mod">
+            <div class="ico">模</div>
+            <h3>Step 1 — 選模板或建 Bot</h3>
+            <p>從 prompt template 庫一鍵套用現成 Bot（如短影音腳本、客服回覆、報表摘要），或拖曳 17 種節點自組流程。Bot 可匯入匯出帶走。</p>
+            <div class="n">// TEMPLATE</div>
+          </div>
+
+          <div class="hs-mod">
+            <div class="ico">設</div>
+            <h3>Step 2 — 設定節點與參數</h3>
+            <p>為每個節點指定 prompt template、分支條件或 HTTP endpoint。需要子工作流就用 invoke_bot 節點呼叫另一支 Bot，複雜邏輯模組化拆開。</p>
+            <div class="n">// CONFIGURE</div>
+          </div>
+
+          <div class="hs-mod">
+            <div class="ico">跑</div>
+            <h3>Step 3 — 批次執行或排程觸發</h3>
+            <p>手動單次執行，或批次送入多筆輸入。每個 Job 非同步背景執行，完成後推送 Webhook 回呼；Audit Log 記錄每次執行結果。</p>
+            <div class="n">// EXECUTE</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== D. Technical Foundation ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 企業級基礎架構</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">資料自主、<br><span style="color:var(--hs-accent);">串自家系統不需改架構</span>。</h2>
+          </div>
+          <p>Manta 以 FastAPI 為核心，PostgreSQL 持久化 Bot 與節點定義，LLM 全路由 Anemone 閘道。Webhook、User API Key、Audit Log 讓企業可信賴地把 Manta 接進現有系統。</p>
+        </div>
+        <div class="hs-sec-grid">
+          <div class="hs-sec-item">
+            <div class="k">// ASYNC</div>
+            <h4>非同步 Job · Batch 批次</h4>
+            <p>每個 Bot 執行為背景非同步 Job；支援批次送入多筆輸入同時跑，不佔用前端。</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// GATEWAY</div>
+            <h4>Anemone 閘道 · 資料自主</h4>
+            <p>所有 LLM 推論走 Anemone 閘道集中路由，Manta 本身不持有 API Key；資料不外送至第三方雲端。</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// WEBHOOK</div>
+            <h4>Webhook 回呼</h4>
+            <p>Job 完成後自動推送 Webhook 到你的 endpoint，實現事件驅動串接，不需要輪詢。</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// AUDIT</div>
+            <h4>Audit Log · Metrics</h4>
+            <p>每次 Bot 執行寫入 Audit Log，Metrics endpoint 提供執行統計；User API Key 支援多帳號獨立管理。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== E. Use Cases ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 適用場景</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">開發、營運、<br><span style="color:var(--hs-accent);">影音團隊</span>都能用。</h2>
+          </div>
+          <p>17 種節點覆蓋從 API 串接、資料查詢到影音合成的全場景；Bot 可匯入匯出，跨團隊共用。</p>
+        </div>
+        <div class="hs-aud-grid">
+          <div class="hs-aud">
+            <div class="who">// FOR · 開發與技術團隊</div>
+            <h3>開發與技術團隊</h3>
+            <div class="scale">內部工具 · API 串接 · 資料管線</div>
+            <ul>
+              <li>HTTP 節點直接串內部 API 或第三方服務</li>
+              <li>DB 節點查詢資料庫，json_parse 節點整理回傳</li>
+              <li>invoke_bot 節點組合子工作流，複雜邏輯模組化</li>
+              <li>User API Key 讓多系統獨立整合，Webhook 回呼串接</li>
+            </ul>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// FOR · 業務與營運團隊</div>
+            <h3>業務與營運團隊</h3>
+            <div class="scale">客服自動化 · 報表摘要 · 資料處理</div>
+            <ul>
+              <li>email 節點自動發送客服回覆或通知</li>
+              <li>RAG 節點檢索知識庫，生成有依據的 AI 回覆</li>
+              <li>template 節點套用統一格式，prompt template 庫跨 Bot 共用</li>
+              <li>branch 節點依條件分流，batch 批次處理大量任務</li>
+            </ul>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// FOR · 影音與內容團隊</div>
+            <h3>影音與內容團隊</h3>
+            <div class="scale">旗艦範例工作流 · 短影音腳本 to 影片</div>
+            <ul>
+              <li>script 節點生成主題擴展→大綱→完整腳本</li>
+              <li>tts 節點合成語音，pexels / stock_footage 取素材</li>
+              <li>video_compose 節點合成最終影片，scenes 節點控制畫面切換</li>
+              <li>download_link 節點產生帶期效的下載連結，整條流程全自動</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== F. CTA Final ======== -->
+    <section class="hs-section">
+  <div class="hs-wrap">
+    <div class="hs-platbase">
+      <div class="hs-platbase__head">
+        <span class="hs-eyebrow accent">// BUILT ON HURRICANE PLATFORM</span>
+        <h3>本產品建構於颶風統一平台</h3>
+        <p>身份、AI 能力、金流由平台層開箱提供 —— 產品不必各自串接，AI 接得上、收得了款、管得了多租戶。</p>
+      </div>
+      <div class="hs-platbase__pillars">
+        <div class="hs-platbase__pillar">
+          <div class="k">LIDS</div>
+          <div class="d">統一身份 · 多租戶 SSO（OAuth2 / OIDC）</div>
+        </div>
+        <div class="hs-platbase__pillar hs-platbase__pillar--ai">
+          <div class="k">智腦平台</div>
+          <div class="d">AI 能力閘道 —— 接 AI 免各自串接</div>
+        </div>
+        <div class="hs-platbase__pillar">
+          <div class="k">Hurricane Pay</div>
+          <div class="d">統一金流 · 訂閱與發票</div>
+        </div>
+      </div>
+      <a class="hs-platbase__link" href="../#platform">看完整平台架構 →</a>
+    </div>
+  </div>
+</section>
+
+    <section class="hs-cta-final" style="padding: 120px 0;">
+      <div class="hs-wrap">
+        <div class="hs-cta-card">
+          <span class="hs-eyebrow accent" style="display: inline-flex;">// 開始自動化</span>
+          <h2>少花時間手動串，<br>多花時間做<span class="em">真正重要的事</span>。</h2>
+          <p>Manta 目前開放早鳥申請。聯繫我們取得試用資格，或了解如何串接自家系統。</p>
+          <div class="hs-cta-ctas">
+            <a href="../go/manta/" target="_blank" rel="noopener" class="hs-btn hs-btn-primary">申請早鳥試用 <span class="arrow"></span></a>
+            <a href="../about/#contact" class="hs-btn hs-btn-ghost">聯絡我們</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>颶風軟體<small>HURRICANESOFT</small></span>          </a>
+          <p>AI 時代的軟體開發夥伴。<br>2002 年成立於台北，專注 SaaS、AI 自動化與企業系統開發。</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              台北市忠孝東路六段79號2樓            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              統一編號：80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>開發自動化</h4>
+          <ul>
+            <li>
+              <a href="../squid/">
+                <img src="../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI 開發自動化              </a>
+            </li>
+            <li><a href="../pipeline/">開發流水線</a></li>
+            <li><a href="../liequan/">獵犬 Liequan — QA 自主驗證</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>企業自動化</h4>
+          <ul>
+            <li>
+              <a href="../lobsterfarm/">
+                <img src="../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent 平台              </a>
+            </li>
+            <li><a href="../install/">數位員工安裝</a></li>
+            <li>
+              <a href="../anemone/">
+                <img src="../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI 客服              </a>
+            </li>
+            <li><a href="../manta/">Manta — AI 工作流平台</a></li>
+            <li><a href="../gyre/">Gyre — 社群同步</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>安全認證</h4>
+          <ul>
+            <li>
+              <a href="../nautilus/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — 企業級身份認證              </a>
+            </li>
+            <li>
+              <a href="../localids/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — 地端身份認證              </a>
+            </li>
+            <li><a href="../aegis/">Aegis — AI 資安掃描</a></li>
+          </ul>
+          <h4>自有產品</h4>
+          <ul>
+            <li>
+              <a href="../ai-cad/">
+                <img src="../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                墨斗 AICAD — P&ID 轉換              </a>
+            </li>
+            <li>
+              <a href="../conch/">
+                <img src="../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                海螺 Conch              </a>
+            </li>
+            <li>
+              <a href="../abacus/">
+                <img src="../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                算盤 Abacus — 雲帳務              </a>
+            </li>
+            <li>
+              <a href="../tianji/">
+                <img src="../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                天機閣 TianJi              </a>
+            </li>
+            <li><a href="../dagongzai/">打工仔 Dagongzai — 接案媒合</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="../about/">關於我們</a></li>
+            <li><a href="../education/">Triton — 教育培訓</a></li>
+            <li><a href="../ai-subsidy/">AI 補助申請</a></li>
+            <li><a href="../install/faq/">常見問題</a></li>
+            <li><a href="../privacy/">隱私權政策</a></li>
+            <li><a href="../terms/">服務條款</a></li>
+                        <li><a href="../en/manta/">English</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../domino/">多米諾封鎖 — iOS 對戰遊戲</a>
+        <a href="../dagongzai/">打工仔 — iOS 接案 App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 颶風軟體 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../privacy/">隱私權政策</a>
+          <a href="../terms/">服務條款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/theme-toggle.js?v=1798183173"></script>
+
+</div><!-- .hs-page -->
+
+<!-- HS Navbar JS (active key = manta) -->
+<script src="../js/hs-nav.js?v=1798183173"></script>
+
+<!-- Scroll reveal -->
+<script>
+(function(){
+  var els = document.querySelectorAll('.hs-pain, .hs-mod, .hs-aud, .hs-sec-item, .hs-faq-item');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    io.observe(el);
+  });
+})();
+</script>

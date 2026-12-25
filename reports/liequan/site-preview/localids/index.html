@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-TW" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="LocalIDS 讓您在自己的伺服器上運行企業級身份認證，資料不離境、符合個資法與 GDPR 合規要求，採 OAuth2 / OIDC 標準，支援 Docker 一鍵部署。">
+    <meta name="keywords" content="LocalIDS,本地部署,身份認證,OAuth2,OIDC,自架伺服器,資料主權,GDPR,個資法,合規,Docker,企業安全">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/localids">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/localids">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/localids">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/localids">
+
+    <title>LocalIDS — 企業級本地部署身份認證平台 | 颶風軟體</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="zh_TW">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="LocalIDS — 企業級本地部署身份認證平台 | 颶風軟體">
+    <meta property="og:description" content="LocalIDS 讓您在自己的伺服器上運行企業級身份認證，資料不離境、符合個資法與 GDPR 合規要求，採 OAuth2 / OIDC 標準，支援 Docker 一鍵部署。">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/localids">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-localids.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LocalIDS — 企業級本地部署身份認證平台 | 颶風軟體">
+    <meta name="twitter:description" content="LocalIDS 讓您在自己的伺服器上運行企業級身份認證，資料不離境、符合個資法與 GDPR 合規要求，採 OAuth2 / OIDC 標準，支援 Docker 一鍵部署。">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-localids.png">
+    <meta name="twitter:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "颶風軟體",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "颶風軟體是專注 AI 工程、SaaS 與系統整合的軟體公司，提供 AI 驅動的開發自動化（Squid）、企業身份認證（Nautilus/LocalIDS）、iOS/Android/Web 客製開發",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "忠孝東路六段79號2樓",
+                "addressLocality": "台北市",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "颶風軟體",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首頁",
+                    "item": "https://www.hurricanesoft.com.tw/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "LocalIDS — 企業級本地部署身份認證平台 | 颶風軟體",
+                    "item": "https://www.hurricanesoft.com.tw/localids"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalIDS",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Linux, Docker",
+    "url": "https://www.hurricanesoft.com.tw/localids",
+    "description": "企業級本地部署身份認證平台。資料不離境、符合合規要求，OAuth2/OIDC 標準，Docker 部署。",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    },
+    "featureList": [
+        "OAuth2 / OIDC",
+        "MFA 多因素認證",
+        "SSO 單一登入",
+        "SAML 2.0",
+        "LDAP / AD 同步",
+        "FIDO2 硬體金鑰",
+        "RBAC 角色權限",
+        "稽核日誌"
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="localids"></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== A. Hero ======== -->
+    <section class="hs-hero" style="padding: 100px 0 80px;">
+      <div class="hs-wrap">
+        <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+          <!-- 左：文字 -->
+          <div>
+            <span class="hs-eyebrow accent">// LOCALIDS · 本地部署身份認證</span>
+            <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+              資料不離境，<br>認證在<br><span style="color: var(--hs-accent);">自己伺服器</span>。            </h1>
+            <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 36px; max-width: 500px;">
+              <b style="color: var(--hs-fg);">LocalIDS</b> — 資料不離境・完全自主掌控・OAuth2/OIDC 標準協議<br>協助滿足 GDPR、個資法等資料在地化與管理要求            </p>
+            <div class="hs-hero-ctas">
+              <a href="mailto:service@hurricanesoft.com.tw?subject=LocalIDS%20%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E8%A9%A2%E5%95%8F" class="hs-btn hs-btn-primary">聯絡我們 <span class="arrow"></span></a>
+              <a href="../nautilus/" class="hs-btn hs-btn-ghost">了解 Nautilus 雲端版</a>
+            </div>
+            <p style="font-size: 13px; color: var(--hs-fg-mute); margin-top: 16px;">所有方案提供 30 天試用，聯絡我們索取試用授權</p>
+          </div>
+
+          <!-- 右：視覺卡 -->
+          <div style="position: relative;">
+            <div class="hs-hero-vis-card">
+              <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; margin-bottom: 16px;">// LocalIDS &middot; 本地部署</div>
+
+              <!-- Feature pills -->
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">OAuth2 / OIDC</span>
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">SAML 2.0</span>
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">MFA</span>
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">SSO</span>
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">FIDO2</span>
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">LDAP/AD</span>
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">RBAC</span>
+                            <span style="display:inline-block; margin: 4px 4px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); font-size: 12px; color: var(--hs-fg-dim);">稽核日誌</span>
+              
+              <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hs-hairline);">
+                <div style="font-size: 11px; color: var(--hs-fg-mute); margin-bottom: 8px; font-family: 'JetBrains Mono', monospace;">// 部署目標</div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:13px; color:var(--hs-fg-dim);">
+                  <span style="width:6px; height:6px; border-radius:50%; background:var(--hs-accent); flex:none;"></span>
+                  Docker                </div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:13px; color:var(--hs-fg-dim);">
+                  <span style="width:6px; height:6px; border-radius:50%; background:var(--hs-accent); flex:none;"></span>
+                  Kubernetes                </div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:13px; color:var(--hs-fg-dim);">
+                  <span style="width:6px; height:6px; border-radius:50%; background:var(--hs-accent); flex:none;"></span>
+                  Linux VM                </div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:13px; color:var(--hs-fg-dim);">
+                  <span style="width:6px; height:6px; border-radius:50%; background:var(--hs-accent); flex:none;"></span>
+                  Private Cloud                </div>
+                              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Stats bar -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; margin-top: 60px; padding-top: 48px; border-top: 1px solid var(--hs-hairline);">
+                    <div style="text-align: center;">
+            <div style="font-size: clamp(28px,3.5vw,44px); font-weight: 800; color: var(--hs-accent); letter-spacing: -0.02em;">100%</div>
+            <div style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 6px; line-height: 1.5;">本地部署，資料不離開您的伺服器</div>
+          </div>
+                    <div style="text-align: center;">
+            <div style="font-size: clamp(28px,3.5vw,44px); font-weight: 800; color: var(--hs-accent); letter-spacing: -0.02em;">OAuth2</div>
+            <div style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 6px; line-height: 1.5;">OIDC / SAML 標準協議</div>
+          </div>
+                    <div style="text-align: center;">
+            <div style="font-size: clamp(28px,3.5vw,44px); font-weight: 800; color: var(--hs-accent); letter-spacing: -0.02em;">30 天</div>
+            <div style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 6px; line-height: 1.5;">免費試用，聯絡我們申請</div>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== B. Why On-Premise ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 為什麼本地部署</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">資料主權，<br><span style="color:var(--hs-accent);">完全自主掌控</span>。</h2>
+          </div>
+          <p style="color: var(--hs-fg-dim); font-size: 16px; line-height: 1.8;">當資料是您最重要的資產，控制權不能外包</p>
+        </div>
+        <div class="hs-mod-grid">
+                    <div class="hs-mod">
+            <div class="ico">主</div>
+            <h3>資料主權</h3>
+            <p>所有認證資料完全儲存在您自己的伺服器，任何第三方（包含颶風軟體）都無法存取您的身份資料。</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">規</div>
+            <h3>合規需求</h3>
+            <p>支援資料完整落地，協助滿足 GDPR、個資法、金融監理及醫療資料保護等在地化要求，並提供稽核所需的完整日誌紀錄。</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">控</div>
+            <h3>完全掌控</h3>
+            <p>自訂認證政策、Token 有效期、MFA 強度、IP 白名單，不受雲端廠商限制，無廠商鎖定風險。</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== C. Core Features ======== -->
+    <section class="hs-section" id="features">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 核心功能</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">企業級認證，<br><span style="color:var(--hs-accent);">部署在您的環境</span>。</h2>
+          </div>
+          <p style="color: var(--hs-fg-dim); font-size: 16px; line-height: 1.8;">企業級身份認證的完整能力，部署在您的環境</p>
+        </div>
+        <div class="hs-mod-grid">
+                    <div class="hs-mod">
+            <div class="ico">認</div>
+            <h3>標準身份認證</h3>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; color: var(--hs-fg-dim); font-size: 14px; line-height: 2;">
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>OAuth 2.0 / OIDC 標準協議              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>JWT Access Token + Refresh Token              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>MFA 多因素認證（TOTP/Email）              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>SSO 單一登入              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>社交帳號登入（Google 等）              </li>
+                          </ul>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">戶</div>
+            <h3>多租戶架構</h3>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; color: var(--hs-fg-dim); font-size: 14px; line-height: 2;">
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>多組織完全隔離              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>自訂 Domain 與 Branding              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>角色權限管理（RBAC）              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>租戶配額管理              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>管理員 / 用戶分層管理              </li>
+                          </ul>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">署</div>
+            <h3>部署彈性</h3>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; color: var(--hs-fg-dim); font-size: 14px; line-height: 2;">
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>Docker 一行指令啟動              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>Kubernetes / Helm 支援              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>內建 SSL/TLS 憑證管理              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>PostgreSQL 資料庫              </li>
+                            <li style="display:flex; align-items:center; gap:8px;">
+                <span style="color:var(--hs-accent); font-size:10px;">&#x25B8;</span>支援私有雲 / 地端機房              </li>
+                          </ul>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== D. Use Cases ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// 適用場景</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">適用場景</h2>
+            <p style="color: var(--hs-fg-dim); margin-top: 12px;">對資料主權有嚴格要求的各類組織</p>
+          </div>
+        </div>
+        <div class="hs-sec-grid" style="margin-top: 48px;">
+                    <div class="hs-sec-item">
+            <div class="k">金</div>
+            <h4>金融機構</h4>
+            <p>銀行、保險、券商面臨嚴格的金融監理要求，客戶身份資料必須存放在受監管的環境。LocalIDS 協助您因應金融資安合規要求，提供完整稽核日誌供內部或外部審查使用。</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">醫</div>
+            <h4>醫療院所</h4>
+            <p>病患身份資料涉及敏感個人資訊，依法不得任意外流。LocalIDS 讓醫院在院內環境管理醫療人員與病患的身份認證，協助因應醫療資料保護相關法規的資料落地與管理要求。</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">政</div>
+            <h4>政府機關</h4>
+            <p>政府系統的身份認證資料不得存放於境外或私人雲端。LocalIDS 部署於機關內網，完全符合政府資安規範，支援與現有 AD/LDAP 整合。</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">企</div>
+            <h4>高資安企業</h4>
+            <p>採用零信任架構的企業，需要對每一個認證請求都有完整掌控。LocalIDS 提供細粒度的存取控制、即時風險評估，以及完整的安全事件日誌。</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== E. Comparison ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// 方案比較</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">LocalIDS vs Nautilus</h2>
+            <p style="color: var(--hs-fg-dim); margin-top: 12px;">選擇最適合您需求的部署方式</p>
+          </div>
+        </div>
+        <div style="margin-top: 48px; overflow-x: auto;">
+          <table style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px;">
+            <thead>
+              <tr>
+                <th style="padding: 12px 16px; text-align: left; color: var(--hs-fg-mute); font-weight: 500; border-bottom: 1px solid var(--hs-hairline); width: 30%;">項目</th>
+                <th style="padding: 12px 16px; text-align: center; color: var(--hs-accent); font-weight: 700; border-bottom: 1px solid var(--hs-hairline);">
+                  LocalIDS<br><span style="font-size: 12px; font-weight: 400; color: var(--hs-fg-mute);">本地部署版</span>
+                </th>
+                <th style="padding: 12px 16px; text-align: center; color: var(--hs-fg-dim); font-weight: 700; border-bottom: 1px solid var(--hs-hairline);">
+                  Nautilus<br><span style="font-size: 12px; font-weight: 400; color: var(--hs-fg-mute);">雲端版</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+                            <tr style="border-bottom: 1px solid var(--hs-hairline);">
+                <td style="padding: 14px 16px; color: var(--hs-fg-mute);">部署方式</td>
+                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg);" >自架伺服器 / 私有雲</td>
+                                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg-dim);">颶風軟體托管雲端</td>
+                              </tr>
+                            <tr style="border-bottom: 1px solid var(--hs-hairline);">
+                <td style="padding: 14px 16px; color: var(--hs-fg-mute);">資料位置</td>
+                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg);" >完全在自己環境</td>
+                                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg-dim);">颶風軟體雲端資料中心</td>
+                              </tr>
+                            <tr style="border-bottom: 1px solid var(--hs-hairline);">
+                <td style="padding: 14px 16px; color: var(--hs-fg-mute);">系統維護</td>
+                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg);" >自行 / 委託颶風軟體</td>
+                                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg-dim);">颶風軟體全管理</td>
+                              </tr>
+                            <tr style="border-bottom: 1px solid var(--hs-hairline);">
+                <td style="padding: 14px 16px; color: var(--hs-fg-mute);">上手速度</td>
+                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg);" >需要環境設定（數小時）</td>
+                                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg-dim);">即開即用（數分鐘）</td>
+                              </tr>
+                            <tr style="border-bottom: 1px solid var(--hs-hairline);">
+                <td style="padding: 14px 16px; color: var(--hs-fg-mute);">合規認證</td>
+                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg);" >完全符合境內法規</td>
+                                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg-dim);">一般合規需求</td>
+                              </tr>
+                            <tr style="border-bottom: 1px solid var(--hs-hairline);">
+                <td style="padding: 14px 16px; color: var(--hs-fg-mute);">核心功能</td>
+                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg);" colspan="2">OAuth2 / OIDC / MFA / 多租戶（相同）</td>
+                              </tr>
+                            <tr style="border-bottom: 1px solid var(--hs-hairline);">
+                <td style="padding: 14px 16px; color: var(--hs-fg-mute);">適合對象</td>
+                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg);" >合規要求嚴格的企業</td>
+                                <td style="padding: 14px 16px; text-align: center; color: var(--hs-fg-dim);">快速上線需求的團隊</td>
+                              </tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== F. Pricing ======== -->
+    <section class="hs-section hs-section-alt" id="pricing">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// 定價</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">透明定價，無隱藏費用</h2>
+            <p style="color: var(--hs-fg-dim); margin-top: 12px;">一次授權、年費維護，資料永遠在您手中。比自架 Keycloak 更省心，比國際大廠更親民。</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px;">
+                    <div style="padding: 32px; border-radius: var(--hs-radius-lg); border: 1px solid var(--hs-hairline); background: var(--hs-panel); position: relative; display: flex; flex-direction: column;">
+                        <div style="font-size: 18px; font-weight: 700; color: var(--hs-fg); margin-bottom: 4px;">Starter</div>
+            <div style="font-size: 13px; color: var(--hs-fg-mute); margin-bottom: 20px;">最多 100 人</div>
+            <div style="margin-bottom: 24px;">
+              <span style="font-size: 36px; font-weight: 800; color: var(--hs-fg);">NT$60,000</span>
+              <span style="font-size: 14px; color: var(--hs-fg-mute);"> / 年</span>
+            </div>
+            <ul style="list-style: none; padding: 0; margin: 0 0 28px; flex: 1;">
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>OAuth2 / OIDC / SAML              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>MFA（OTP、Email、SMS）              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>最多 5 個 OAuth Client              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>Email 支援（5 工作日）              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>政府小單位、學校              </li>
+                          </ul>
+            <a href="mailto:service@hurricanesoft.com.tw?subject=LocalIDS%20Starter%20%E8%A9%A6%E7%94%A8%E7%94%B3%E8%AB%8B" class="hs-btn hs-btn-ghost" style="text-align: center; justify-content: center;">申請試用</a>
+          </div>
+                    <div style="padding: 32px; border-radius: var(--hs-radius-lg); border: 1px solid var(--hs-accent); background: rgba(255,194,74,0.04); position: relative; display: flex; flex-direction: column;">
+                        <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--hs-accent); color: #1a1000; font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 20px; white-space: nowrap;">最受歡迎</div>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--hs-fg); margin-bottom: 4px;">Standard</div>
+            <div style="font-size: 13px; color: var(--hs-fg-mute); margin-bottom: 20px;">最多 2,000 人</div>
+            <div style="margin-bottom: 24px;">
+              <span style="font-size: 36px; font-weight: 800; color: var(--hs-accent);">NT$360,000</span>
+              <span style="font-size: 14px; color: var(--hs-fg-mute);"> / 年</span>
+            </div>
+            <ul style="list-style: none; padding: 0; margin: 0 0 28px; flex: 1;">
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>OAuth2 / OIDC / SAML + LDAP/AD 同步              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>MFA + 硬體金鑰（FIDO2）              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>無限 OAuth Client              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>合規稽核報表（個資法稽核格式）              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>電話 + Email 支援（1 工作日）              </li>
+                          </ul>
+            <a href="mailto:service@hurricanesoft.com.tw?subject=LocalIDS%20Standard%20%E5%A0%B1%E5%83%B9%E8%A9%A2%E5%95%8F" class="hs-btn hs-btn-primary" style="text-align: center; justify-content: center;">索取報價</a>
+          </div>
+                    <div style="padding: 32px; border-radius: var(--hs-radius-lg); border: 1px solid var(--hs-hairline); background: var(--hs-panel); position: relative; display: flex; flex-direction: column;">
+                        <div style="font-size: 18px; font-weight: 700; color: var(--hs-fg); margin-bottom: 4px;">Enterprise</div>
+            <div style="font-size: 13px; color: var(--hs-fg-mute); margin-bottom: 20px;">無限人數</div>
+            <div style="margin-bottom: 24px;">
+              <span style="font-size: 36px; font-weight: 800; color: var(--hs-fg);">NT$800,000</span>
+              <span style="font-size: 14px; color: var(--hs-fg-mute);"> / 年</span>
+            </div>
+            <ul style="list-style: none; padding: 0; margin: 0 0 28px; flex: 1;">
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>Standard 全部功能              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>HA 高可用叢集（雙節點）              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>4 小時緊急 SLA 熱線              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>年度安全健診 + 版本升級              </li>
+                            <li style="display:flex; align-items:center; gap:8px; padding: 6px 0; border-bottom: 1px solid var(--hs-hairline); font-size: 14px; color: var(--hs-fg-dim);">
+                <span style="color:var(--hs-accent);">&#x2714;</span>金融、醫療、大型集團              </li>
+                          </ul>
+            <a href="mailto:service@hurricanesoft.com.tw?subject=LocalIDS%20Enterprise%20%E5%A0%B1%E5%83%B9%E8%A9%A2%E5%95%8F" class="hs-btn hs-btn-ghost" style="text-align: center; justify-content: center;">索取報價</a>
+          </div>
+                  </div>
+        <p style="text-align: center; color: var(--hs-fg-mute); font-size: 13px; margin-top: 24px;">* 到府安裝部署服務另計 NT$120,000（一次性費用）</p>
+        <p style="text-align: center; color: var(--hs-fg-mute); font-size: 13px; margin-top: 8px;">所有方案提供 30 天試用，聯絡我們索取試用授權</p>
+      </div>
+    </section>
+
+    <!-- ======== G. CTA Final ======== -->
+    <section class="hs-cta-final" style="padding: 120px 0;">
+      <div class="hs-wrap">
+        <div class="hs-cta-card">
+          <span class="hs-eyebrow accent" style="display: inline-flex;">// 開始諮詢</span>
+          <h2>準備好掌控您的<br><span class="em">身份認證基礎設施</span>了嗎？</h2>
+          <p>聯絡颶風軟體，我們協助您評估與部署。</p>
+          <div class="hs-cta-ctas">
+            <a href="mailto:service@hurricanesoft.com.tw?subject=LocalIDS%20%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E8%A9%A2%E5%95%8F" class="hs-btn hs-btn-primary">聯絡我們 <span class="arrow"></span></a>
+            <a href="../nautilus/" class="hs-btn hs-btn-ghost">了解 Nautilus 雲端版</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>颶風軟體<small>HURRICANESOFT</small></span>          </a>
+          <p>AI 時代的軟體開發夥伴。<br>2002 年成立於台北，專注 SaaS、AI 自動化與企業系統開發。</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              台北市忠孝東路六段79號2樓            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              統一編號：80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>開發自動化</h4>
+          <ul>
+            <li>
+              <a href="../squid/">
+                <img src="../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI 開發自動化              </a>
+            </li>
+            <li><a href="../pipeline/">開發流水線</a></li>
+            <li><a href="../liequan/">獵犬 Liequan — QA 自主驗證</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>企業自動化</h4>
+          <ul>
+            <li>
+              <a href="../lobsterfarm/">
+                <img src="../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent 平台              </a>
+            </li>
+            <li><a href="../install/">數位員工安裝</a></li>
+            <li>
+              <a href="../anemone/">
+                <img src="../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI 客服              </a>
+            </li>
+            <li><a href="../manta/">Manta — AI 工作流平台</a></li>
+            <li><a href="../gyre/">Gyre — 社群同步</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>安全認證</h4>
+          <ul>
+            <li>
+              <a href="../nautilus/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — 企業級身份認證              </a>
+            </li>
+            <li>
+              <a href="../localids/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — 地端身份認證              </a>
+            </li>
+            <li><a href="../aegis/">Aegis — AI 資安掃描</a></li>
+          </ul>
+          <h4>自有產品</h4>
+          <ul>
+            <li>
+              <a href="../ai-cad/">
+                <img src="../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                墨斗 AICAD — P&ID 轉換              </a>
+            </li>
+            <li>
+              <a href="../conch/">
+                <img src="../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                海螺 Conch              </a>
+            </li>
+            <li>
+              <a href="../abacus/">
+                <img src="../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                算盤 Abacus — 雲帳務              </a>
+            </li>
+            <li>
+              <a href="../tianji/">
+                <img src="../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                天機閣 TianJi              </a>
+            </li>
+            <li><a href="../dagongzai/">打工仔 Dagongzai — 接案媒合</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="../about/">關於我們</a></li>
+            <li><a href="../education/">Triton — 教育培訓</a></li>
+            <li><a href="../ai-subsidy/">AI 補助申請</a></li>
+            <li><a href="../install/faq/">常見問題</a></li>
+            <li><a href="../privacy/">隱私權政策</a></li>
+            <li><a href="../terms/">服務條款</a></li>
+                        <li><a href="../en/localids/">English</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../domino/">多米諾封鎖 — iOS 對戰遊戲</a>
+        <a href="../dagongzai/">打工仔 — iOS 接案 App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 颶風軟體 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../privacy/">隱私權政策</a>
+          <a href="../terms/">服務條款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/theme-toggle.js?v=1798183173"></script>
+
+</div><!-- .hs-page -->
+
+<script src="../js/hs-nav.js?v=1798183173"></script>
+<script>
+(function(){
+  var els = document.querySelectorAll('.hs-mod, .hs-sec-item, .hs-pain, .hs-aud');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    io.observe(el);
+  });
+})();
+</script>

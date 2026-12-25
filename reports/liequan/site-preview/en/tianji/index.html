@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="TianJi introduces AI-assisted BaZi and ZiWei readings for people interested in Chinese astrology. Features, reports and plan terms need confirmation through the product entry or an inquiry.">
+    <meta name="keywords" content="TianJi,BaZi,ZiWei,Chinese astrology,AI fortune telling,synastry,annual forecast">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/tianji">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/tianji">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/tianji">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/tianji">
+
+    <title>TianJi — AI BaZi &amp; ZiWei Astrology | HurricaneSoft</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="TianJi — AI BaZi &amp; ZiWei Astrology | HurricaneSoft">
+    <meta property="og:description" content="TianJi introduces AI-assisted BaZi and ZiWei readings for people interested in Chinese astrology. Features, reports and plan terms need confirmation through the product entry or an inquiry.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/tianji">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TianJi — AI BaZi &amp; ZiWei Astrology | HurricaneSoft">
+    <meta name="twitter:description" content="TianJi introduces AI-assisted BaZi and ZiWei readings for people interested in Chinese astrology. Features, reports and plan terms need confirmation through the product entry or an inquiry.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "TianJi — AI BaZi & ZiWei Astrology | HurricaneSoft",
+                    "item": "https://www.hurricanesoft.com.tw/en/tianji"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TianJi",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.hurricanesoft.com.tw/en/tianji",
+    "description": "TianJi introduces AI-assisted BaZi and ZiWei readings for people interested in Chinese astrology. Features, reports and plan terms need confirmation through the product entry or an inquiry.",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    },
+    "featureList": [
+        "AI-assisted BaZi and ZiWei reading introduction; feature and report availability needs confirmation"
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="tianji"></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== A. Hero ======== -->
+    <section class="hs-hero" style="padding: 100px 0 80px;">
+      <div class="hs-wrap">
+        <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+          <!-- 左：文字 -->
+          <div>
+            <span class="hs-eyebrow accent">// TIANJI · AI ASTROLOGY</span>
+            <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+              Enter your birth data,<br>AI reads your<br><span style="color: var(--hs-accent);">destiny &amp; fortune</span>.            </h1>
+            <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 36px; max-width: 500px;">
+              <b style="color: var(--hs-fg);">TianJi</b> — Traditional astrology meets artificial intelligence. Enter your birth data and TianJi interprets your BaZi chart and ZiWei horoscope, guiding you through your destiny.            </p>
+            <div class="hs-hero-ctas">
+              <a href="https://tianji-api-production-990786197222.asia-east1.run.app/?utm_source=hurricanesoft&amp;utm_medium=tianji_page&amp;utm_campaign=free_consult" target="_blank" rel="noopener" class="hs-btn hs-btn-primary">Explore TianJi <span class="arrow"></span></a>
+              <a href="#features" class="hs-btn hs-btn-ghost">See Services</a>
+            </div>
+            <p style="font-size: 13px; color: var(--hs-fg-mute); margin-top: 16px;">Check the product entry or inquire to confirm features, registration and fees</p>
+          </div>
+
+          <!-- 右：AI 對話視覺 -->
+          <div style="position: relative;">
+            <div class="hs-hero-vis-card">
+              <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; margin-bottom: 16px;">// TianJi · DEMO</div>
+
+              <div style="padding: 12px 14px; border-radius: 8px; background: rgba(255,140,0,0.06); border: 1px solid rgba(255,140,0,0.15); margin-bottom: 10px; font-size: 13px; color: var(--hs-fg-dim); line-height: 1.6;">
+                👋 Hello! What would you like to know — love, career, wealth, or health?              </div>
+
+              <div style="text-align: right; margin-bottom: 10px;">
+                <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background: var(--hs-accent); color: #1a1000; font-size: 12px; font-weight: 600;">Career</span>
+              </div>
+
+              <div style="padding: 12px 14px; border-radius: 8px; background: rgba(255,140,0,0.06); border: 1px solid rgba(255,140,0,0.15); margin-bottom: 16px; font-size: 13px; color: var(--hs-fg-dim); line-height: 1.6;">
+                ✨ Got it! Please share your birth year, month, day, and hour.              </div>
+
+              <div style="padding: 8px 12px; border-radius: 8px; border: 1px solid var(--hs-hairline); background: rgba(255,255,255,0.02); display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-size: 12px; color: var(--hs-fg-mute);">Enter your birth data...</span>
+                <span style="font-size: 14px; color: var(--hs-accent);">&#x27A4;</span>
+              </div>
+
+              <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                                <span style="padding: 3px 10px; border-radius: 12px; border: 1px solid var(--hs-hairline); font-size: 11px; color: var(--hs-fg-mute);">BaZi</span>
+                                <span style="padding: 3px 10px; border-radius: 12px; border: 1px solid var(--hs-hairline); font-size: 11px; color: var(--hs-fg-mute);">ZiWei Dou Shu</span>
+                                <span style="padding: 3px 10px; border-radius: 12px; border: 1px solid var(--hs-hairline); font-size: 11px; color: var(--hs-fg-mute);">Synastry</span>
+                                <span style="padding: 3px 10px; border-radius: 12px; border: 1px solid var(--hs-hairline); font-size: 11px; color: var(--hs-fg-mute);">Annual Forecast</span>
+                              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="hs-section" aria-label="Product scope and plan source">
+      <div class="hs-wrap">
+        <p>Who it is for: people interested in BaZi, ZiWei and AI-assisted Chinese astrology readings.</p>
+        <p>Feature availability needs confirmation: this page introduces the product and reading topics; chat, payment and PDF report workflows have not been verified here.</p>
+        <p>Plan source: check the TianJi product entry and inquire to confirm current terms. This page does not guarantee fees, registration requirements or report scope.</p>
+      </div>
+    </section>
+
+    <!-- ======== B. Services ======== -->
+    <section class="hs-section" id="features">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Services</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Eight traditions,<br><span style="color:var(--hs-accent);">one platform</span>.</h2>
+          </div>
+          <p>Reading topics below are a product introduction, not proof of enabled features or completed workflows.</p>
+        </div>
+        <div class="hs-mod-grid">
+                    <div class="hs-mod">
+            <div class="ico">BZI</div>
+            <h3>BaZi</h3>
+            <p>Four Pillars chart, Five Elements analysis, Major & Annual cycles.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">ZWI</div>
+            <h3>ZiWei</h3>
+            <p>Purple Star Astrology — Ming Palace and 12-House full reading.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">SYN</div>
+            <h3>Synastry</h3>
+            <p>Two-chart compatibility: harmony, conflict, and complementary dynamics.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">YLY</div>
+            <h3>Annual Forecast</h3>
+            <p>Current year fortune highlights and auspicious/inauspicious timing.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">CAR</div>
+            <h3>Career Chart</h3>
+            <p>Career House analysis and suitable career direction guidance.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">NME</div>
+            <h3>Name Analysis</h3>
+            <p>Three Talents, Five Elements stroke count — auspiciousness assessment.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">DAT</div>
+            <h3>Auspicious Dates</h3>
+            <p>Best dates for marriage, business opening, or relocation.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">AI</div>
+            <h3>AI Consultation</h3>
+            <p>Natural language multi-turn conversation — ask anything, anytime.</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== C. How it works ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// How It Works</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Before using<br><span style="color:var(--hs-accent);">TianJi</span>.</h2>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px;">
+                    <div class="hs-mod">
+            <div class="ico">DOB</div>
+            <div style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.12em; margin-bottom: 8px;">// STEP 01</div>
+            <h3>Enter Birth Data</h3>
+            <p>Check the product entry for available services, required birth data and supported calendars.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">CHT</div>
+            <div style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.12em; margin-bottom: 8px;">// STEP 02</div>
+            <h3>AI Generates Chart</h3>
+            <p>Review readings according to the options available in the product; actual functionality needs confirmation.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">RPT</div>
+            <div style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.12em; margin-bottom: 8px;">// STEP 03</div>
+            <h3>Get Your Report</h3>
+            <p>Confirm report content, PDF downloads and chat terms before purchase; this introduction does not guarantee availability.</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== D. Pricing note ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Plans & Pricing</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Explore readings,<br><span style="color:var(--hs-accent);">confirm plan details</span>.</h2>
+          </div>
+          <p>Check report plans on the TianJi platform; current pricing is shown there subject to confirmation before purchase.</p>
+        </div>
+        <div class="hs-sec-grid">
+          <div class="hs-sec-item">
+            <div class="k">// CHART</div>
+            <h4>Chart Introduction</h4>
+            <p>AI chat is a product topic; access, fees and registration conditions need confirmation.</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// REPORT — BASIC</div>
+            <h4>Basic Report</h4>
+            <p>BaZi chart, ZiWei chart, Five Elements stats, Major Cycle timeline, PDF download.</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// REPORT — STANDARD</div>
+            <h4>Standard Report</h4>
+            <p>Everything in Basic plus AI BaZi deep-dive, AI ZiWei analysis, current-year annual forecast, PDF.</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// REPORT — PREMIUM</div>
+            <h4>Premium Report</h4>
+            <p>Full premium report — all Standard content plus comprehensive multi-year forecast and synastry.</p>
+          </div>
+        </div>
+        <div style="margin-top: 32px; padding: 20px 24px; border-radius: 12px; background: rgba(255,140,0,0.04); border: 1px solid rgba(255,140,0,0.15); font-size: 13px; color: var(--hs-fg-mute);">
+          The report categories above are introductory, not confirmed package entitlements. Confirm pricing, payment and delivery conditions through the TianJi product entry.        </div>
+      </div>
+    </section>
+
+    <section class="hs-section">
+  <div class="hs-wrap">
+    <div class="hs-platbase">
+      <div class="hs-platbase__head">
+        <span class="hs-eyebrow accent">// BUILT ON HURRICANE PLATFORM</span>
+        <h3>Built on the HurricaneSoft platform</h3>
+        <p>Identity, AI capability and payments come from the platform layer — products need no per-app wiring: AI-ready, payment-ready, multi-tenant-ready out of the box.</p>
+      </div>
+      <div class="hs-platbase__pillars">
+        <div class="hs-platbase__pillar">
+          <div class="k">LIDS</div>
+          <div class="d">Unified identity · multi-tenant SSO (OAuth2 / OIDC)</div>
+        </div>
+        <div class="hs-platbase__pillar hs-platbase__pillar--ai">
+          <div class="k">AI Gateway</div>
+          <div class="d">AI capability gateway — no per-app AI wiring</div>
+        </div>
+        <div class="hs-platbase__pillar">
+          <div class="k">Hurricane Pay</div>
+          <div class="d">Unified payments · subscriptions &amp; invoicing</div>
+        </div>
+      </div>
+      <a class="hs-platbase__link" href="../../en/#platform">See the full platform architecture →</a>
+    </div>
+  </div>
+</section>
+
+    <!-- ======== E. CTA Final ======== -->
+    <section class="hs-cta-final" style="padding: 120px 0;">
+      <div class="hs-wrap">
+        <div class="hs-cta-card">
+          <span class="hs-eyebrow accent" style="display: inline-flex;">// START YOUR READING</span>
+          <h2>Your birth data tells<br>a story — let <span class="em">TianJi</span> read it.</h2>
+          <p>Visit the TianJi product entry to check available services and terms.</p>
+          <div class="hs-cta-ctas">
+            <a href="https://tianji-api-production-990786197222.asia-east1.run.app/?utm_source=hurricanesoft&amp;utm_medium=tianji_footer&amp;utm_campaign=free_consult" target="_blank" rel="noopener" class="hs-btn hs-btn-primary">Explore TianJi <span class="arrow"></span></a>
+            <a href="../../en/about/#contact" class="hs-btn hs-btn-ghost">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/squid/">
+                <img src="../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/lobsterfarm/">
+                <img src="../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../en/anemone/">
+                <img src="../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../en/nautilus/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../en/localids/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../en/ai-cad/">
+                <img src="../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../en/conch/">
+                <img src="../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../en/abacus/">
+                <img src="../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../en/tianji/">
+                <img src="../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../en/about/">About Us</a></li>
+            <li><a href="../../en/education/">Triton — Education</a></li>
+            <li><a href="../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../tianji/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../en/privacy/">Privacy Policy</a>
+          <a href="../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/theme-toggle.js?v=1798183173"></script>
+
+</div><!-- .hs-page -->
+
+<!-- HS Navbar JS (active key = tianji) -->
+<script src="../../js/hs-nav.js?v=1798183173"></script>
+
+<!-- Scroll reveal -->
+<script>
+(function(){
+  var els = document.querySelectorAll('.hs-pain, .hs-mod, .hs-aud, .hs-sec-item, .hs-faq-item');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    io.observe(el);
+  });
+})();
+</script>

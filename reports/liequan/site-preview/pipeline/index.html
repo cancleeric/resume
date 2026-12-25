@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-TW" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="颶風開發流水線整合 LobsterFarm AI 員工、Squid 工單管理、LIDS 認證系統，從需求建立到程式碼交付，全程 AI 驅動自動化。">
+    <meta name="keywords" content="開發流水線,AI開發,自動化,LobsterFarm,Squid,LIDS,CI/CD,DevOps,颶風軟體">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/pipeline">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/pipeline">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/pipeline">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/pipeline">
+
+    <title>颶風開發流水線 — AI 驅動的軟體交付系統 | 颶風軟體</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="zh_TW">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="颶風開發流水線 — AI 驅動的軟體交付系統 | 颶風軟體">
+    <meta property="og:description" content="颶風開發流水線整合 LobsterFarm AI 員工、Squid 工單管理、LIDS 認證系統，從需求建立到程式碼交付，全程 AI 驅動自動化。">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/pipeline">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-pipeline.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="颶風開發流水線 — AI 驅動的軟體交付系統 | 颶風軟體">
+    <meta name="twitter:description" content="颶風開發流水線整合 LobsterFarm AI 員工、Squid 工單管理、LIDS 認證系統，從需求建立到程式碼交付，全程 AI 驅動自動化。">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-pipeline.png">
+    <meta name="twitter:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "颶風軟體",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "颶風軟體是專注 AI 工程、SaaS 與系統整合的軟體公司，提供 AI 驅動的開發自動化（Squid）、企業身份認證（Nautilus/LocalIDS）、iOS/Android/Web 客製開發",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "忠孝東路六段79號2樓",
+                "addressLocality": "台北市",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "颶風軟體",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "SoftwareApplication",
+            "name": "Pipeline",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://www.hurricanesoft.com.tw/pipeline",
+            "description": "Hurricane Pipeline — AI 驅動的開發工作流平台。工單管理、版本控制、AI 員工協作、身份認證，整合為單一系統。",
+            "author": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            },
+            "featureList": [
+                "AI 員工協作",
+                "工單驅動開發",
+                "版本控制整合",
+                "人機協作通訊",
+                "統一身份認證",
+                "自動化 CI/CD"
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首頁",
+                    "item": "https://www.hurricanesoft.com.tw"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "開發流水線",
+                    "item": "https://www.hurricanesoft.com.tw/pipeline"
+                }
+            ]
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://www.hurricanesoft.com.tw/pipeline#webpage",
+            "url": "https://www.hurricanesoft.com.tw/pipeline",
+            "name": "颶風開發流水線 — AI 驅動的軟體交付系統 | 颶風軟體",
+            "description": "颶風開發流水線整合 LobsterFarm AI 員工、Squid 工單管理、LIDS 認證系統，從需求建立到程式碼交付，全程 AI 驅動自動化。",
+            "isPartOf": {
+                "@id": "https://www.hurricanesoft.com.tw/#website"
+            },
+            "inLanguage": "zh-TW"
+        }
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<style>
+@media (max-width: 768px) {
+  .hs-page { padding-bottom: 5rem; }
+}
+/* Section E「自用先行」的 1fr 1fr 卡片在手機(~141px/欄)過於擠迫；≤640px 收單欄提升可讀性。
+   桌面保留 inline 雙欄不動。 */
+@media (max-width: 640px) {
+  .hs-page .hs-self-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<div id="site-navbar" data-active="pipeline"></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== A. Hero ======== -->
+    <section class="hs-hero" style="padding: 100px 0 80px;">
+      <div class="hs-wrap">
+        <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+          <!-- 左：文字 -->
+          <div>
+            <span class="hs-eyebrow accent">// PIPELINE &middot; AI 開發工作流</span>
+            <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+              颶風開發流水線            </h1>
+            <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 12px; max-width: 500px;">
+              從需求到交付，AI 全程驅動            </p>
+            <p style="font-size: 15px; color: var(--hs-fg-mute); line-height: 1.7; margin-bottom: 36px; max-width: 500px;">
+              整合 LobsterFarm AI 員工、Squid 工單管理、LIDS 身份認證，加上 Gitea 版本控制與 CMC 通訊，打造一條讓人類與 AI 並肩運作的全自動開發流水線。            </p>
+            <div class="hs-hero-ctas">
+              <a href="mailto:service@hurricanesoft.com.tw?subject=Pipeline%20%E8%A9%A2%E5%95%8F" class="hs-btn hs-btn-primary">導入流水線 <span class="arrow"></span></a>
+              <a href="#architecture" class="hs-btn hs-btn-ghost">了解架構</a>
+            </div>
+            <!-- Stats strip -->
+            <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--hs-hairline);">
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">全自動</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">需求到交付，零人工介入</div>
+              </div>
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">6 步</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">全自動交付流程</div>
+              </div>
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">24/7</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">AI 員工全天工作</div>
+              </div>
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">全端整合</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">從 AI 到安全合規</div>
+              </div>
+                          </div>
+          </div>
+
+          <!-- 右：Pipeline 架構 SVG -->
+          <div style="position: relative;">
+            <div class="hs-hero-vis-card hs-vis-keepdark" style="padding: 18px; overflow: hidden;">
+              <svg viewBox="0 0 420 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+                <!-- LobsterFarm layer -->
+                <rect x="10" y="10" width="400" height="70" rx="12" fill="rgba(245,166,35,0.06)" stroke="rgba(245,166,35,0.3)" stroke-width="1.5"/>
+                <text x="210" y="35" text-anchor="middle" fill="#F5A623" font-size="13" font-weight="bold" font-family="JetBrains Mono, monospace">// LobsterFarm — AI 員工</text>
+                <text x="210" y="55" text-anchor="middle" class="pip-sub-label" font-size="10" font-family="JetBrains Mono, monospace">執行開發任務的核心</text>
+                <!-- Agent pods -->
+                <rect x="30" y="62" width="50" height="14" rx="4" fill="rgba(245,166,35,0.12)" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+                <text x="55" y="72" text-anchor="middle" fill="#F5A623" font-size="8" font-family="JetBrains Mono, monospace">Alice</text>
+                <rect x="90" y="62" width="50" height="14" rx="4" fill="rgba(245,166,35,0.12)" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+                <text x="115" y="72" text-anchor="middle" fill="#F5A623" font-size="8" font-family="JetBrains Mono, monospace">Bob</text>
+                <rect x="150" y="62" width="50" height="14" rx="4" fill="rgba(245,166,35,0.12)" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+                <text x="175" y="72" text-anchor="middle" fill="#F5A623" font-size="8" font-family="JetBrains Mono, monospace">Carol</text>
+                <!-- Connectors down -->
+                <line x1="110" y1="82" x2="70" y2="108" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="210" y1="82" x2="210" y2="108" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="310" y1="82" x2="350" y2="108" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <!-- Middle layer -->
+                <rect x="10" y="108" width="125" height="60" rx="10" class="pip-mid-box" stroke-width="1.5"/>
+                <text x="72" y="130" text-anchor="middle" fill="var(--hs-fg, #e8eaf0)" font-size="11" font-weight="bold">Squid</text>
+                <text x="72" y="147" text-anchor="middle" class="pip-sub-label" font-size="9" font-family="JetBrains Mono, monospace">工單 / 專案</text>
+                <rect x="147" y="108" width="125" height="60" rx="10" class="pip-mid-box" stroke-width="1.5"/>
+                <text x="209" y="130" text-anchor="middle" fill="var(--hs-fg, #e8eaf0)" font-size="11" font-weight="bold">Gitea</text>
+                <text x="209" y="147" text-anchor="middle" class="pip-sub-label" font-size="9" font-family="JetBrains Mono, monospace">版控 / CI/CD</text>
+                <rect x="284" y="108" width="126" height="60" rx="10" class="pip-mid-box" stroke-width="1.5"/>
+                <text x="347" y="130" text-anchor="middle" fill="var(--hs-fg, #e8eaf0)" font-size="11" font-weight="bold">CMC</text>
+                <text x="347" y="147" text-anchor="middle" class="pip-sub-label" font-size="9" font-family="JetBrains Mono, monospace">人機通訊</text>
+                <!-- Connectors to LIDS -->
+                <line x1="72"  y1="170" x2="72"  y2="200" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="210" y1="170" x2="210" y2="200" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="347" y1="170" x2="347" y2="200" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <!-- LIDS layer -->
+                <rect x="10" y="200" width="400" height="60" rx="12" fill="rgba(245,166,35,0.04)" stroke="rgba(245,166,35,0.2)" stroke-width="1.5"/>
+                <text x="210" y="227" text-anchor="middle" fill="#F5A623" font-size="13" font-weight="bold" font-family="JetBrains Mono, monospace">// LIDS — 統一身份認證</text>
+                <text x="210" y="247" text-anchor="middle" class="pip-sub-label" font-size="10" font-family="JetBrains Mono, monospace">OAuth2 / OIDC &middot; Multi-Tenant &middot; SSO</text>
+                <!-- Connectors to Security layer -->
+                <line x1="72"  y1="262" x2="72"  y2="292" stroke="rgba(181,123,238,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="210" y1="262" x2="210" y2="292" stroke="rgba(181,123,238,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="347" y1="262" x2="347" y2="292" stroke="rgba(181,123,238,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <!-- Security & Governance layer -->
+                <rect x="10" y="292" width="400" height="68" rx="12" fill="rgba(181,123,238,0.06)" stroke="rgba(181,123,238,0.35)" stroke-width="1.5"/>
+                <text x="210" y="315" text-anchor="middle" fill="#B57BEE" font-size="13" font-weight="bold" font-family="JetBrains Mono, monospace">// SECURITY &amp; GOVERNANCE</text>
+                <text x="210" y="333" text-anchor="middle" class="pip-sub-label" font-size="10" font-family="JetBrains Mono, monospace">安全治理層 &middot; Audit &middot; Compliance</text>
+                <!-- eye sub-box -->
+                <rect x="30" y="341" width="80" height="14" rx="4" fill="rgba(181,123,238,0.12)" stroke="rgba(181,123,238,0.3)" stroke-width="1"/>
+                <text x="70" y="351" text-anchor="middle" fill="#B57BEE" font-size="8" font-family="JetBrains Mono, monospace">eye — Code Intel</text>
+                <!-- Aegis sub-box -->
+                <rect x="120" y="341" width="80" height="14" rx="4" fill="rgba(181,123,238,0.12)" stroke="rgba(181,123,238,0.3)" stroke-width="1"/>
+                <text x="160" y="351" text-anchor="middle" fill="#B57BEE" font-size="8" font-family="JetBrains Mono, monospace">Aegis — SecScan</text>
+                <!-- Legend -->
+                <circle cx="22" cy="376" r="3" fill="rgba(245,166,35,0.6)"/>
+                <text x="30" y="380" fill="rgba(245,166,35,0.6)" font-size="9" font-family="JetBrains Mono, monospace">AI 執行層</text>
+                <circle cx="22" cy="390" r="3" class="pip-legend-tools"/>
+                <text x="30" y="394" class="pip-legend-tools" font-size="9" font-family="JetBrains Mono, monospace">工具整合層</text>
+                <circle cx="22" cy="404" r="3" fill="rgba(245,166,35,0.4)"/>
+                <text x="30" y="408" fill="rgba(245,166,35,0.4)" font-size="9" font-family="JetBrains Mono, monospace">認證基礎層</text>
+                <circle cx="22" cy="420" r="3" fill="rgba(181,123,238,0.6)"/>
+                <text x="30" y="424" fill="rgba(181,123,238,0.6)" font-size="9" font-family="JetBrains Mono, monospace">安全治理層</text>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== B. Architecture ======== -->
+    <section class="hs-section hs-section-alt" id="architecture">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 系統架構</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">全端整合，<br><span style="color:var(--hs-accent);">一條流水線</span>。</h2>
+          </div>
+          <p>系統整合，一條流水線</p>
+        </div>
+        <div class="hs-mod-grid">
+          <!-- LobsterFarm -->
+          <div class="hs-mod">
+            <div class="ico">AI</div>
+            <h3>LobsterFarm — AI 員工執行層</h3>
+            <p>每位 AI 員工運行在獨立 K8s Pod，接收任務、撰碼、審查、彙報</p>
+            <div class="n">// AI EXECUTION</div>
+            <div style="margin-top: 12px;">
+              <a href="../lobsterfarm/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">了解更多 &#x2192;</a>
+            </div>
+          </div>
+          <!-- Squid -->
+          <div class="hs-mod">
+            <div class="ico">票</div>
+            <h3>Squid — 工單與專案管理</h3>
+            <p>需求工單、PR 自動建立、140 分制評分審查</p>
+            <div class="n">// TICKET ENGINE</div>
+            <div style="margin-top: 12px;">
+              <a href="../squid/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">了解更多 &#x2192;</a>
+            </div>
+          </div>
+          <!-- Gitea -->
+          <div class="hs-mod">
+            <div class="ico">版</div>
+            <h3>Gitea — 版本控制</h3>
+            <p>工單驅動分支、Webhook 自動觸發、CI/CD Hooks</p>
+            <div class="n">// VERSION CONTROL</div>
+          </div>
+          <!-- CMC -->
+          <div class="hs-mod">
+            <div class="ico">通</div>
+            <h3>CMC — 人機通訊</h3>
+            <p>AI 員工與人類透過 commtool 即時溝通協作</p>
+            <div class="n">// HUMAN-AI COMMS</div>
+          </div>
+          <!-- LIDS -->
+          <div class="hs-mod">
+            <div class="ico">驗</div>
+            <h3>LIDS — 統一身份認證</h3>
+            <p>所有系統的統一登入入口，OAuth2 / OIDC，多租戶隔離</p>
+            <div class="n">// IDENTITY LAYER</div>
+            <div style="margin-top: 12px;">
+              <a href="../nautilus/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">了解更多 &#x2192;</a>
+            </div>
+          </div>
+          <!-- Self-use -->
+          <div class="hs-mod">
+            <div class="ico">用</div>
+            <h3>颶風軟體自己在用</h3>
+            <p>這條流水線不只是產品，更是颶風軟體自身的開發基礎設施。所有內部專案（包括本平台本身）都在這條流水線上運作，我們用自己的工具交付自己的工具。</p>
+            <div class="n">// EAT OUR OWN COOKING</div>
+          </div>
+          <!-- eye 颶風之眼 -->
+          <div class="hs-mod">
+            <div class="ico">EYE</div>
+            <h3>颶風之眼 eye — 程式碼影響範圍分析</h3>
+            <p>靜態符號 Blast Radius 分析工具，在 commit 前找出所有受影響的呼叫端，以 MCP 工具形式整合進 AI 開發助理。</p>
+            <div class="n">// CODE INTELLIGENCE</div>
+            <div style="margin-top: 12px;">
+              <a href="mailto:eric.wang@hurricanesoft.com.tw?subject=eye%20%E8%A9%A2%E5%95%8F" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">聯絡詢問 &#x2192;</a>
+            </div>
+          </div>
+          <!-- Aegis 聖盾 -->
+          <div class="hs-mod">
+            <div class="ico">SEC</div>
+            <h3>Aegis 聖盾 — 自主網路安全 Agent</h3>
+            <p>以 12 個安全模組持續掃描集團資產，每次發現新漏洞即自動強化偵測能力，並支援台灣 PII 合規。</p>
+            <div class="n">// SECURITY LAYER</div>
+            <div style="margin-top: 12px;">
+              <a href="mailto:eric.wang@hurricanesoft.com.tw?subject=Aegis%20%E8%A9%A2%E5%95%8F" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">聯絡詢問 &#x2192;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== C. Development Flow ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 一個需求，六個步驟，全程自動</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">從需求<br>到<span style="color:var(--hs-accent);">上線</span>。</h2>
+          </div>
+          <p>人類決策 + AI 執行，協作完成每一次交付</p>
+        </div>
+        <div class="hs-aud-grid">
+                    <div class="hs-aud">
+            <div class="who">// STEP 1 &middot; 人類 / AI</div>
+            <h3>建立需求工單</h3>
+            <div class="scale">Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">人類或 AI 在 Squid 建立工單，描述功能需求與驗收條件</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 2 &middot; 自動</div>
+            <h3>工單指派 AI 員工</h3>
+            <div class="scale">Squid + LobsterFarm</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Squid 透過 LobsterFarm 將工單指派給適合的 AI 員工，狀態自動更新</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 3 &middot; AI</div>
+            <h3>AI 員工開始開發</h3>
+            <div class="scale">LobsterFarm + Gitea + CMC</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">AI 員工在 Gitea 建立 feature branch，撰寫程式碼，定期透過 CMC 彙報進度</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 4 &middot; 自動</div>
+            <h3>自動建立 PR</h3>
+            <div class="scale">Gitea + Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">開發完成後自動建立 Pull Request，Webhook 通知審查人員，CI 自動跑測試</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 5 &middot; 人類</div>
+            <h3>審查與評分</h3>
+            <div class="scale">Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">審查人員透過 Squid VR 系統給出 140 分制評分報告，不通過自動退回</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 6 &middot; 自動</div>
+            <h3>合併交付</h3>
+            <div class="scale">Gitea + Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">審查通過後自動 merge，工單狀態更新為 completed，CI/CD 自動部署</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== D. Benefits ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 傳統開發 vs 颶風流水線</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">傳統方式 vs<br><span style="color:var(--hs-accent);">Pipeline 工作流</span>。</h2>
+          </div>
+        </div>
+        <div class="hs-sec-grid">
+                    <div class="hs-sec-item">
+            <div class="k">// 需求到開始</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">1-3 天</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">分鐘內</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// 每日工作時數</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">8 小時</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">24 小時（AI）</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// 工單狀態追蹤</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">手動更新</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">全程自動</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// Code Review</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">等待人工，1-3 天</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">AI 輔助，當天完成</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// 交付準時率</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">常因人工交接延誤</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">颶風流水線全程追蹤</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// 規模擴充</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">招聘耗時 1-3 月</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">Hire AI 員工，即時</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== E. Self-use details ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 自用先行</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">6 套系統，全程跑在自己的流水線上</h2>
+          </div>
+          <p>颶風軟體以 LobsterFarm + Squid + Gitea + CMC + LIDS + Aegis 管理超過 12 個在產專案、每週處理數百張工單、AI 員工 24 小時不中斷提交，這個架構頁本身也在同一條流水線上誕生。</p>
+        </div>
+        <div class="hs-self-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div style="padding: 28px; border: 1px solid var(--hs-hairline); border-radius: 14px; background: rgba(255,255,255,0.02);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              <li style="padding: 10px 0; border-bottom: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-size: 14px;">
+                <span style="color: var(--hs-accent); margin-right: 8px;">&#x2713;</span>本網站由流水線維護              </li>
+              <li style="padding: 10px 0; border-bottom: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-size: 14px;">
+                <span style="color: var(--hs-accent); margin-right: 8px;">&#x2713;</span>所有工單在 Squid 追蹤              </li>
+              <li style="padding: 10px 0; color: var(--hs-fg-dim); font-size: 14px;">
+                <span style="color: var(--hs-accent); margin-right: 8px;">&#x2713;</span>AI 員工參與日常開發              </li>
+            </ul>
+          </div>
+          <div style="padding: 28px; border: 1px solid var(--hs-hairline); border-radius: 14px; background: rgba(255,255,255,0.02);">
+            <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; margin-bottom: 16px;">// 本頁面的建立過程：</div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">1</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">在 Squid 建立工單</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">2</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">指派給 AI 員工</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">3</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">AI 撰寫程式碼與測試</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">4</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">人工審查與核准</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; ">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">5</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">Merge & 部署</div>
+            </div>
+                                  </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== F. Related Products ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// 三個 SaaS，一套流水線</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">探索<br><span style="color:var(--hs-accent);">平台元件</span>。</h2>
+          </div>
+          <p>每個產品可獨立使用，整合後發揮最大效能</p>
+        </div>
+        <div class="hs-aud-grid">
+          <div class="hs-aud">
+            <div class="who">// PLATFORM &middot; AI WORKERS</div>
+            <h3>LobsterFarm</h3>
+            <div class="scale">AI 員工管理平台</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">部署 AI 員工、指派任務、透過平台管理你的 AI 工作隊伍。</p>
+            <div style="margin-top: 16px;"><a href="../lobsterfarm/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">了解更多 &#x2192;</a></div>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// PLATFORM &middot; TICKET ENGINE</div>
+            <h3>Squid</h3>
+            <div class="scale">工單驅動開發平台</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">工單驅動的開發自動化，從需求到審查完成，全程追蹤。</p>
+            <div style="margin-top: 16px;"><a href="../squid/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">了解更多 &#x2192;</a></div>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// PLATFORM &middot; IDENTITY</div>
+            <h3>LIDS / Nautilus</h3>
+            <div class="scale">企業身份認證基礎設施</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">企業身份認證基礎設施，一個帳號登入所有系統，多租戶隔離。</p>
+            <div style="margin-top: 16px;"><a href="../nautilus/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">了解更多 &#x2192;</a></div>
+          </div>
+          <!-- eye 颶風之眼 -->
+          <div class="hs-aud">
+            <div class="who">// CODE INTELLIGENCE &middot; CLI</div>
+            <h3>eye</h3>
+            <div class="scale">程式碼影響範圍分析 CLI</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">一行指令掌握任何函式改動的波及範圍。支援 TypeScript、Python、C#、Go、PHP，並可作為 MCP Server 嵌入 Claude Code，讓 AI 在重構前自動查詢影響範圍。</p>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; font-size: 13px; color: var(--hs-fg-mute); line-height: 1.9;">
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Blast Radius 分析：列出直接呼叫者、型別引用、re-export 鏈，附風險等級</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Staged Change 偵測：commit 前自動掃描暫存變更，攔截高風險改動</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>跨 Repo 符號追蹤：在整個 organization 追蹤 breaking change</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>MCP Server 整合：Claude Code / Cursor 直接呼叫，AI 重構前自動查詢</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>支援 TypeScript / Python / C# / Go / PHP 五大語言</li>
+                          </ul>
+            <div style="margin-top: 16px;"><a href="mailto:eric.wang@hurricanesoft.com.tw?subject=eye%20%E8%A9%A2%E5%95%8F" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">聯絡詢問 &#x2192;</a></div>
+          </div>
+          <!-- Aegis 聖盾 -->
+          <div class="hs-aud">
+            <div class="who">// SECURITY LAYER &middot; AGENT</div>
+            <h3>Aegis</h3>
+            <div class="scale">自主安全 Agent，12 模組掃描</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">自主安全 Agent，從 LLM 注入偵測、密碼掃描到容器稽核，全程 AI 驅動。掃描結果可匯出 SARIF 接入 CI/CD，並以 Prometheus Metrics 整合監控平台。</p>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; font-size: 13px; color: var(--hs-fg-mute); line-height: 1.9;">
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>12 個安全模組：LLM 安全、密碼掃描、容器稽核、CVE 比對、API 模糊測試</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>自我蛻皮：發現漏洞 → 自動產生新探針 → 下次掃描更難 bypass</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>台灣 PII 防護：身分證、手機號碼、護照、信用卡本土合規</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>SARIF export 原生接入 GitHub Actions / Gitea Actions</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Prometheus Metrics endpoint 接監控系統</li>
+                          </ul>
+            <div style="margin-top: 16px;"><a href="mailto:eric.wang@hurricanesoft.com.tw?subject=Aegis%20%E8%A9%A2%E5%95%8F" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">聯絡詢問 &#x2192;</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== G. CTA Final ======== -->
+    <section class="hs-cta-final" style="padding: 120px 0;">
+      <div class="hs-wrap">
+        <div class="hs-cta-card">
+          <span class="hs-eyebrow accent" style="display: inline-flex;">// 開始使用</span>
+          <h2>準備好導入了嗎？</h2>
+          <p>從單一產品開始，或一次導入完整流水線。颶風軟體提供完整的架構諮詢與部署支援。</p>
+          <div class="hs-cta-ctas">
+            <a href="mailto:service@hurricanesoft.com.tw?subject=Pipeline%20%E8%A9%A2%E5%95%8F" class="hs-btn hs-btn-primary">預約架構諮詢 <span class="arrow"></span></a>
+            <a href="../squid/" class="hs-btn hs-btn-ghost">先了解 Squid</a>
+            <a href="../lobsterfarm/" class="hs-btn hs-btn-ghost">先了解 LobsterFarm</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>颶風軟體<small>HURRICANESOFT</small></span>          </a>
+          <p>AI 時代的軟體開發夥伴。<br>2002 年成立於台北，專注 SaaS、AI 自動化與企業系統開發。</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              台北市忠孝東路六段79號2樓            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              統一編號：80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>開發自動化</h4>
+          <ul>
+            <li>
+              <a href="../squid/">
+                <img src="../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI 開發自動化              </a>
+            </li>
+            <li><a href="../pipeline/">開發流水線</a></li>
+            <li><a href="../liequan/">獵犬 Liequan — QA 自主驗證</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>企業自動化</h4>
+          <ul>
+            <li>
+              <a href="../lobsterfarm/">
+                <img src="../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent 平台              </a>
+            </li>
+            <li><a href="../install/">數位員工安裝</a></li>
+            <li>
+              <a href="../anemone/">
+                <img src="../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI 客服              </a>
+            </li>
+            <li><a href="../manta/">Manta — AI 工作流平台</a></li>
+            <li><a href="../gyre/">Gyre — 社群同步</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>安全認證</h4>
+          <ul>
+            <li>
+              <a href="../nautilus/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — 企業級身份認證              </a>
+            </li>
+            <li>
+              <a href="../localids/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — 地端身份認證              </a>
+            </li>
+            <li><a href="../aegis/">Aegis — AI 資安掃描</a></li>
+          </ul>
+          <h4>自有產品</h4>
+          <ul>
+            <li>
+              <a href="../ai-cad/">
+                <img src="../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                墨斗 AICAD — P&ID 轉換              </a>
+            </li>
+            <li>
+              <a href="../conch/">
+                <img src="../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                海螺 Conch              </a>
+            </li>
+            <li>
+              <a href="../abacus/">
+                <img src="../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                算盤 Abacus — 雲帳務              </a>
+            </li>
+            <li>
+              <a href="../tianji/">
+                <img src="../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                天機閣 TianJi              </a>
+            </li>
+            <li><a href="../dagongzai/">打工仔 Dagongzai — 接案媒合</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="../about/">關於我們</a></li>
+            <li><a href="../education/">Triton — 教育培訓</a></li>
+            <li><a href="../ai-subsidy/">AI 補助申請</a></li>
+            <li><a href="../install/faq/">常見問題</a></li>
+            <li><a href="../privacy/">隱私權政策</a></li>
+            <li><a href="../terms/">服務條款</a></li>
+                        <li><a href="../en/pipeline/">English</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../domino/">多米諾封鎖 — iOS 對戰遊戲</a>
+        <a href="../dagongzai/">打工仔 — iOS 接案 App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 颶風軟體 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../privacy/">隱私權政策</a>
+          <a href="../terms/">服務條款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/theme-toggle.js?v=1798183173"></script>
+
+  <!-- ================================================================ -->
+  <!-- MOBILE STICKY CTA BAR（mobile 顯示）                             -->
+  <!-- ================================================================ -->
+  <div class="dz-sticky-mobile-bar" style="display:none;" id="pipeline-sticky-bar">
+    <a href="mailto:service@hurricanesoft.com.tw?subject=Pipeline%20%E6%9E%B6%E6%A7%8B%E8%AB%AE%E8%A9%A2"
+       style="background:var(--hs-accent);color:#0A1628;display:block;text-align:center;padding:10px 0;border-radius:9999px;font-weight:700;font-size:14px;flex:1;">
+      預約架構諮詢    </a>
+  </div>
+  <script>
+  (function(){
+    var bar=document.getElementById('pipeline-sticky-bar');
+    if(!bar)return;
+    function check(){bar.style.display=window.innerWidth<=768?'flex':'none';}
+    check();window.addEventListener('resize',check);
+  })();
+  </script>
+
+</div><!-- .hs-page -->
+
+<script src="../js/hs-nav.js?v=1798183173"></script>
+<script>
+(function(){
+  var els = document.querySelectorAll('.hs-mod, .hs-aud, .hs-sec-item, .hs-faq-item');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    io.observe(el);
+  });
+})();
+</script>

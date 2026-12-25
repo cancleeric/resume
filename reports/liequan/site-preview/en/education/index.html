@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="Triton is a three-in-one education &amp; training platform for sports associations and training bodies — covering public registration, admin backend, and course &amp; certification records in one system.">
+    <meta name="keywords" content="Triton,education,training management,course management,certification,registration system,e-certificate,sports association,lifeguard training,certificate management">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/education">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/education">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/education">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/education">
+
+    <title>Triton — Education &amp; Certification Management Platform | HurricaneSoft</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="Triton — Education &amp; Certification Management Platform | HurricaneSoft">
+    <meta property="og:description" content="Triton is a three-in-one education &amp; training platform for sports associations and training bodies — covering public registration, admin backend, and course &amp; certification records in one system.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/education">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-triton.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Triton — Education &amp; Certification Management Platform | HurricaneSoft">
+    <meta name="twitter:description" content="Triton is a three-in-one education &amp; training platform for sports associations and training bodies — covering public registration, admin backend, and course &amp; certification records in one system.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-triton.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Triton — Education & Certification Management Platform | HurricaneSoft",
+                    "item": "https://www.hurricanesoft.com.tw/en/education"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Triton",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.hurricanesoft.com.tw/en/education",
+    "description": "Triton is a three-in-one education & training platform for sports associations and training bodies — covering public registration, admin backend, and course & certification records in one system.",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    },
+    "featureList": [
+        "Online Registration Portal",
+        "Admin Backend",
+        "Training Record Management",
+        "Electronic Certificate Issuance",
+        "Multi-Organization Architecture",
+        "Multi-Role Access Control",
+        "Attendance Tracking",
+        "Reports & Statistics"
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="triton"></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== A. Hero ======== -->
+    <section class="hs-hero" style="padding: 100px 0 80px;">
+      <div class="hs-wrap">
+        <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+          <!-- 左：文字 -->
+          <div>
+            <span class="hs-eyebrow accent">// TRITON &middot; Education & Certification Platform</span>
+            <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+              One Platform.<br>Manage the Entire<br><span style="color: var(--hs-accent);">Training Lifecycle</span>.            </h1>
+            <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 36px; max-width: 500px;">
+              <b style="color: var(--hs-fg);">Triton</b> — A three-in-one management system designed for sports associations and lifeguard training bodies. Public registration, admin backend, and course training records — all in one platform.            </p>
+            <div class="hs-hero-ctas">
+              <a href="mailto:service@hurricanesoft.com.tw?subject=Triton%20Demo%20Request" class="hs-btn hs-btn-primary">Request a Demo <span class="arrow"></span></a>
+              <a href="#modules" class="hs-btn hs-btn-ghost">Explore Modules</a>
+            </div>
+            <p style="font-size: 13px; color: var(--hs-fg-mute); margin-top: 16px;">Live deployment · STA Swimming Association · Operated by HurricaneSoft</p>
+
+            <!-- 改造實績 callout（真實案例：sta 翻新 + 框架升級） -->
+            <div style="margin-top: 20px; padding: 16px 18px; border: 1px solid var(--hs-hairline); border-radius: 12px; background: rgba(var(--hs-accent-glow),0.06); max-width: 540px;">
+              <div style="font-family: 'JetBrains Mono',monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--hs-accent); margin-bottom: 8px;">// Proven Renovation</div>
+              <div style="font-weight: 700; color: var(--hs-fg); font-size: 15px; margin-bottom: 6px;">A decade-old legacy system, fully rebuilt and live.</div>
+              <p style="font-size: 13px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;">The STA Swimming Association's system had gone over ten years without an update. HurricaneSoft used development-process automation to rebuild it directly into a three-module platform, while simultaneously completing a PHP 5.6 → 7 and CodeIgniter 1 → 3 framework upgrade. The system is now live in production and fully maintained by HurricaneSoft.</p>
+            </div>
+          </div>
+
+          <!-- 右：三模組流程視覺 -->
+          <div style="position: relative;">
+            <div class="hs-hero-vis-card">
+              <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; margin-bottom: 18px;">// TRITON &middot; Three-Module Architecture</div>
+
+              <!-- Module 1 -->
+              <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px;">
+                <div style="min-width: 32px; height: 32px; border-radius: 8px; background: var(--hs-accent); color: #1a1000; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; font-family: 'JetBrains Mono', monospace;">STA</div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">Public Registration Portal</div>
+                  <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">Registration · E-Certificate · Member Portal</div>
+                </div>
+              </div>
+              <div style="width: 1px; height: 14px; background: var(--hs-hairline); margin: 0 0 14px 15px;"></div>
+
+              <!-- Module 2 -->
+              <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px;">
+                <div style="min-width: 32px; height: 32px; border-radius: 8px; background: rgba(255,140,0,0.15); border: 1px solid rgba(255,140,0,0.3); color: var(--hs-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10px; font-family: 'JetBrains Mono', monospace;">WS</div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">Admin Management Backend</div>
+                  <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">Scheduling · Instructors · Financial Reports</div>
+                </div>
+              </div>
+              <div style="width: 1px; height: 14px; background: var(--hs-hairline); margin: 0 0 14px 15px;"></div>
+
+              <!-- Module 3 -->
+              <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px;">
+                <div style="min-width: 32px; height: 32px; border-radius: 8px; background: rgba(255,140,0,0.08); border: 1px solid rgba(255,140,0,0.2); color: var(--hs-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10px; font-family: 'JetBrains Mono', monospace;">EDU</div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">Course & Training Management</div>
+                  <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">Attendance · Grading · Certificate Issuance</div>
+                </div>
+              </div>
+
+              <div style="padding: 10px 14px; border-radius: 8px; background: rgba(255,140,0,0.06); border: 1px solid rgba(255,140,0,0.15); font-size: 11px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace;">
+                ✓ Multi-org · Multi-role · Online Certificate Verification              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== B. Pain ======== -->
+    <section class="hs-section" id="pain">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Still Struggling With These?</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Paper Forms, Scattered Data,<br>No Way to Track.</h2>
+          </div>
+          <p>Most training bodies still rely on spreadsheets and email. Triton digitalises the entire workflow — from registration to certificate issuance.</p>
+        </div>
+        <div class="hs-pain-grid">
+          <div class="hs-pain">
+            <div class="n">// 01 &middot; Registration</div>
+            <h3>Registration done via paper or email.</h3>
+            <p><span class="strike">Manual data entry · Input errors · Missing forms · No audit trail.</span><br>Triton's public portal lets trainees register, pay, and check status online — admins spend zero time chasing people.</p>
+          </div>
+          <div class="hs-pain">
+            <div class="n">// 02 &middot; Data Integration</div>
+            <h3>Trainee data, training logs, and certificates all siloed.</h3>
+            <p><span class="strike">Spreadsheets, Google Docs, paper certificates — three separate systems that never talk.</span><br>Triton links registration, attendance, grades, and certificates into a single trainee record. One search, instant results.</p>
+          </div>
+          <div class="hs-pain">
+            <div class="n">// 03 &middot; Certificate Issuance</div>
+            <h3>Manual certificate issuance — error-prone and easy to forge.</h3>
+            <p><span class="strike">Paper certificates can be photocopied; on-site verification is impossible in real time.</span><br>Triton issues tamper-proof digital certificates online — verifiable by anyone, anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== C. Three Modules ======== -->
+    <section class="hs-section hs-section-alt" id="modules">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// Three Core Modules</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Three Modules. One System.</h2>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px;">
+
+          <!-- Module 1 -->
+          <div class="hs-mod">
+            <div class="ico">STA</div>
+            <span style="display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 6px; background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.3); font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.08em;">new_sta</span>
+            <h3>Public Registration Portal</h3>
+            <p>A public-facing website for trainees and members — supporting online course registration, personal training record lookup, and e-certificate downloads.</p>
+            <ul style="margin-top: 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Online course registration & payment</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Personal trainee portal</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Certificate lookup & download</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Announcements & notifications</li>
+            </ul>
+            <div class="n">// PUBLIC &middot; PORTAL</div>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="hs-mod">
+            <div class="ico">WS</div>
+            <span style="display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 6px; background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.3); font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.08em;">webservice</span>
+            <h3>Admin Management Backend</h3>
+            <p>A backend for organization administrators to manage course scheduling, instructor assignments, registration approvals, and financial reporting.</p>
+            <ul style="margin-top: 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Course scheduling & class management</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Instructor roster & assignment</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Registration review & roster management</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Financial reports & statistics</li>
+            </ul>
+            <div class="n">// ADMIN &middot; BACKEND</div>
+          </div>
+
+          <!-- Module 3 -->
+          <div class="hs-mod">
+            <div class="ico">EDU</div>
+            <span style="display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 6px; background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.3); font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.08em;">EDU</span>
+            <h3>Course & Training Management</h3>
+            <p>Complete training history for every trainee — attendance, grading, completion review, and certificate issuance to ensure compliance with certification requirements.</p>
+            <ul style="margin-top: 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Attendance check-in & records</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Training scores & grade management</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Completion review & certificate issuance</li>
+              <li style="font-size: 13px; color: var(--hs-fg-dim); display: flex; gap: 8px; align-items: flex-start;"><span style="color: var(--hs-accent); flex: none;">&#x2713;</span>Multi-role access control</li>
+            </ul>
+            <div class="n">// TRAINING &middot; EDU</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== D. Key Features ======== -->
+    <section class="hs-section" id="features">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Core Features</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Built for<br><span style="color:var(--hs-accent);">Certification Bodies</span>.</h2>
+          </div>
+          <p>Every feature in Triton maps directly to a real operational pain point faced by sports associations and training bodies.</p>
+        </div>
+        <div class="hs-sec-grid">
+          <div class="hs-sec-item">
+            <div class="k">// E-CERT</div>
+            <h4>E-Certificate Management</h4>
+            <p>Issue certificates online, manage expiry dates, and let trainees verify and download credentials anytime — fully paperless.</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// MULTI-ORG</div>
+            <h4>Multi-Organization Support</h4>
+            <p>Run multiple associations or branches simultaneously, each with their own isolated data management.</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// MULTI-ROLE</div>
+            <h4>Multi-Role Access</h4>
+            <p>Admins, instructors, and trainees each have distinct access permissions, keeping data secure and roles clearly defined.</p>
+          </div>
+          <div class="hs-sec-item">
+            <div class="k">// REPORTS</div>
+            <h4>Reports & Analytics</h4>
+            <p>Class fill rates, completion rates, and revenue stats at a glance — supporting better decisions at the management level.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== E. Use Cases ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Typical Use Cases</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Any Organisation That<br><span style="color:var(--hs-accent);">Issues Certifications</span>.</h2>
+          </div>
+          <p>Triton is already live at the STA Swimming Association. The same platform can serve any training body built around certification.</p>
+        </div>
+        <div class="hs-aud-grid">
+          <div class="hs-aud">
+            <div class="who">// FOR &middot; Swimming / Lifeguard Training</div>
+            <h3>Swimming Associations / Lifeguard Training Bodies</h3>
+            <div class="scale">Course Registration · License Issuance</div>
+            <ul>
+              <li>Online class registration and review</li>
+              <li>Completion review and lifeguard license issuance</li>
+              <li>Fully digitalised — licenses verifiable online in real time</li>
+              <li>Multi-branch organisation management</li>
+            </ul>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// FOR &middot; Sports & Athletics Associations</div>
+            <h3>Sports & Athletics Associations</h3>
+            <div class="scale">Referee Certification · Coach Renewal · Rank Assessment</div>
+            <ul>
+              <li>Manage multiple certificate types simultaneously</li>
+              <li>Automatic renewal reminders before expiry</li>
+              <li>Coach and referee assignment records</li>
+              <li>Rank promotion review workflow</li>
+            </ul>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// FOR &middot; Corporate Training Departments</div>
+            <h3>Corporate Training Departments</h3>
+            <div class="scale">Employee Training · Completion Certificates</div>
+            <ul>
+              <li>Employee training schedules and attendance records</li>
+              <li>Completion certificate management</li>
+              <li>HR system data integration to eliminate duplicate entry</li>
+              <li>Department-level data isolation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== F. Screenshots ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// Live System Screenshots</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Currently in Production.</h2>
+            <p style="margin: 12px auto 0; max-width: 420px; color: var(--hs-fg-dim); font-size: 15px;">Screenshots from the STA Swimming Association system currently in production</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px;">
+          <div>
+            <div style="border-radius: 14px; overflow: hidden; border: 1px solid var(--hs-hairline); background: rgba(255,255,255,0.02);">
+              <picture>
+                <source srcset="../../images/screenshots/triton-portal.webp" type="image/webp">
+                <img src="../../images/screenshots/triton-portal.jpg"
+                     alt="Triton Public Registration Portal"
+                     class="img-fluid w-100"
+                     loading="lazy"
+                     width="1280" height="800"
+                     style="display: block;">
+              </picture>
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; text-align: center; color: var(--hs-fg-mute);">Public Portal (new_sta) — Course announcements, registration list, member login</p>
+          </div>
+          <div>
+            <div style="border-radius: 14px; overflow: hidden; border: 1px solid var(--hs-hairline); background: rgba(255,255,255,0.02);">
+              <picture>
+                <source srcset="../../images/screenshots/triton-admin.webp" type="image/webp">
+                <img src="../../images/screenshots/triton-admin.jpg"
+                     alt="Triton Admin Backend"
+                     class="img-fluid w-100"
+                     loading="lazy"
+                     width="1280" height="800"
+                     style="display: block;">
+              </picture>
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; text-align: center; color: var(--hs-fg-mute);">Admin Backend (webservice) — Google account login, administrator access</p>
+          </div>
+          <div>
+            <div style="border-radius: 14px; overflow: hidden; border: 1px solid var(--hs-hairline); background: rgba(255,255,255,0.02);">
+              <picture>
+                <source srcset="../../images/screenshots/triton-hrm.webp" type="image/webp">
+                <img src="../../images/screenshots/triton-hrm.jpg"
+                     alt="Triton Course Management System"
+                     class="img-fluid w-100"
+                     loading="lazy"
+                     width="1280" height="800"
+                     style="display: block;">
+              </picture>
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; text-align: center; color: var(--hs-fg-mute);">Course Management — Member and course administration system</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== G. CTA Final ======== -->
+    <section class="hs-cta-final" style="padding: 120px 0;">
+      <div class="hs-wrap">
+        <div class="hs-cta-card">
+          <span class="hs-eyebrow accent" style="display: inline-flex;">// Get Started</span>
+          <h2>Take Your Training Organisation<br><span class="em">Fully Digital</span>.</h2>
+          <p>Tell us your organisation's size and current systems — we'll provide an implementation plan and quote tailored to your needs.</p>
+          <div class="hs-cta-ctas">
+            <a href="mailto:service@hurricanesoft.com.tw?subject=Triton%20Demo%20Request" class="hs-btn hs-btn-primary">Request a Demo <span class="arrow"></span></a>
+            <a href="../../en/about/#contact" class="hs-btn hs-btn-ghost">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/squid/">
+                <img src="../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/lobsterfarm/">
+                <img src="../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../en/anemone/">
+                <img src="../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../en/nautilus/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../en/localids/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../en/ai-cad/">
+                <img src="../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../en/conch/">
+                <img src="../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../en/abacus/">
+                <img src="../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../en/tianji/">
+                <img src="../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../en/about/">About Us</a></li>
+            <li><a href="../../en/education/">Triton — Education</a></li>
+            <li><a href="../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../education/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../en/privacy/">Privacy Policy</a>
+          <a href="../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/theme-toggle.js?v=1798183173"></script>
+
+</div><!-- .hs-page -->
+
+<!-- HS Navbar JS (active key = triton) -->
+<script src="../../js/hs-nav.js?v=1798183173"></script>
+
+<!-- Scroll reveal -->
+<script>
+(function(){
+  var els = document.querySelectorAll('.hs-pain, .hs-mod, .hs-aud, .hs-sec-item, .hs-faq-item');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    io.observe(el);
+  });
+})();
+</script>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-TW" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="只需三個步驟，讓工程師透過安全連線協助你完成安裝。下載工具、開啟共享、貼上授權碼，完全不需要技術背景。">
+    <meta name="keywords" content="OpenClaw 遠端安裝,數位員工遠端安裝說明,安裝準備">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/install/remote-setup">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/install/remote-setup">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/install/remote-setup">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/install/remote-setup">
+
+    <title>遠端安裝準備說明｜颶風軟體數位員工安裝服務</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="zh_TW">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="遠端安裝準備說明｜颶風軟體數位員工安裝服務">
+    <meta property="og:description" content="只需三個步驟，讓工程師透過安全連線協助你完成安裝。下載工具、開啟共享、貼上授權碼，完全不需要技術背景。">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/install/remote-setup">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="遠端安裝準備說明｜颶風軟體數位員工安裝服務">
+    <meta name="twitter:description" content="只需三個步驟，讓工程師透過安全連線協助你完成安裝。下載工具、開啟共享、貼上授權碼，完全不需要技術背景。">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "颶風軟體",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "颶風軟體是專注 AI 工程、SaaS 與系統整合的軟體公司，提供 AI 驅動的開發自動化（Squid）、企業身份認證（Nautilus/LocalIDS）、iOS/Android/Web 客製開發",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "忠孝東路六段79號2樓",
+                "addressLocality": "台北市",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "颶風軟體",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首頁",
+                    "item": "https://www.hurricanesoft.com.tw/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "遠端安裝準備說明｜颶風軟體數位員工安裝服務",
+                    "item": "https://www.hurricanesoft.com.tw/install/remote-setup"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="install"></div>
+
+<div class="hs-page">
+<main>
+
+    <!-- Hero -->
+    <section class="hs-hero" style="padding: 80px 0 60px; text-align: center;">
+        <div class="hs-wrap">
+            <span class="hs-eyebrow accent">// 遠端安裝前置說明</span>
+            <h1 style="font-size:clamp(30px,3.5vw,54px); font-weight:800; line-height:1.1; letter-spacing:-0.02em; margin:18px 0 16px; color:var(--hs-fg);">
+                遠端安裝，三步完成            </h1>
+            <p style="font-size:17px; color:var(--hs-fg-dim); line-height:1.8; max-width:600px; margin:0 auto;">
+                工程師透過加密連線遠端協助，你只需要照步驟做，其他交給我們            </p>
+        </div>
+    </section>
+
+    <div class="install-subnav border-bottom bg-white sticky-top shadow-sm" style="top:var(--hs-sticky-stack-height,64px);z-index:50;">
+    <div class="container">
+        <nav class="d-flex overflow-auto" style="gap:0;" aria-label="安裝服務導覽">
+                                    <a href="../../install/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-stars"></i>
+                <span>服務介紹</span>
+            </a>
+                                    <a href="../../install/pricing/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-tag"></i>
+                <span>方案定價</span>
+            </a>
+                                    <a href="../../install/process/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-list-check"></i>
+                <span>安裝流程</span>
+            </a>
+                                    <a href="../../install/faq/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-question-circle"></i>
+                <span>常見問題</span>
+            </a>
+                                    <a href="../../install/remote-setup/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap active"
+               style="color:#b45309;border-bottom:3px solid #d97706;">
+                <i class="bi bi-wifi"></i>
+                <span>遠端安裝說明</span>
+            </a>
+                                    <a href="../../install/checkout/?plan=remote"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-cart-check"></i>
+                <span>立即購買</span>
+            </a>
+                    </nav>
+    </div>
+</div>
+
+    <!-- 說明 -->
+    <section class="hs-section fade-in">
+        <div class="hs-wrap">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <div class="hs-section-head" style="text-align:center; display:block;">
+                        <h2>如何進行遠端安裝？</h2>
+                        <p style="color:var(--hs-fg-dim); margin-top:12px; font-size:15px;">收到預約確認信後，工程師會提供一組專屬授權碼。依照以下步驟完成準備，工程師即可透過加密通道進入你的電腦完成安裝，全程你可以在旁觀看。</p>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">1</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">下載安全連線工具</h4>
+                            <p class="mb-3" style="color:var(--hs-fg-dim);">下載官方安全連線工具（免費），安裝後不需要額外設定。</p>
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <a href="https://tailscale.com/download/mac" target="_blank" rel="noopener"
+                                   class="hs-btn hs-btn-ghost btn-sm" style="font-size:13px; padding:8px 14px;">
+                                    <i class="bi bi-apple me-2"></i>下載 macOS 版                                </a>
+                                <a href="https://tailscale.com/download/windows" target="_blank" rel="noopener"
+                                   class="hs-btn hs-btn-ghost btn-sm" style="font-size:13px; padding:8px 14px;">
+                                    <i class="bi bi-windows me-2"></i>下載 Windows 版                                </a>
+                            </div>
+                            <small style="color:var(--hs-fg-mute);"><i class="bi bi-info-circle me-1"></i>支援 macOS 12+、Windows 10/11</small>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">2</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">開啟電腦的遠端存取功能</h4>
+                            <p class="mb-3" style="color:var(--hs-fg-dim);">讓工程師可以連進你的電腦。</p>
+                            <div class="row g-3">
+                                <!-- macOS -->
+                                <div class="col-md-6">
+                                    <div class="rd-card p-3 h-100">
+                                        <div class="d-flex align-items-center gap-2 mb-3">
+                                            <i class="bi bi-apple fs-4" style="color:var(--hs-fg);"></i>
+                                            <strong style="color:var(--hs-fg);">macOS 步驟</strong>
+                                        </div>
+                                        <ol class="mb-0 small ps-3" style="color:var(--hs-fg-dim);">
+                                            <li class="mb-1">點左上角 蘋果圖示 → 系統設定</li>
+                                            <li class="mb-1">左側選單點「一般」→「共享」</li>
+                                            <li>找到「遠端登入」，開關撥到開啟</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                <!-- Windows -->
+                                <div class="col-md-6">
+                                    <div class="rd-card p-3 h-100">
+                                        <div class="d-flex align-items-center gap-2 mb-3">
+                                            <i class="bi bi-windows fs-4" style="color:var(--hs-fg);"></i>
+                                            <strong style="color:var(--hs-fg);">Windows 步驟</strong>
+                                        </div>
+                                        <ol class="mb-0 small ps-3" style="color:var(--hs-fg-dim);">
+                                            <li class="mb-1">按 Win + I 開啟設定</li>
+                                            <li class="mb-1">點「系統」→「遠端桌面」</li>
+                                            <li>開啟「遠端桌面」</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">3</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">輸入工程師提供的授權碼</h4>
+                            <p class="mb-3" style="color:var(--hs-fg-dim);">工程師會在確認信中附上一組授權碼與一行指令，複製後開啟電腦的「終端機」（macOS）或「命令提示字元」（Windows）貼上執行即可。</p>
+                            <div class="rd-card p-3">
+                                <code class="small" style="color:var(--hs-fg-dim);">tailscale up --login-server [伺服器] --authkey [你的授權碼]</code>
+                            </div>
+                            <small class="mt-2 d-block" style="color:var(--hs-fg-mute);"><i class="bi bi-clock me-1"></i>授權碼有效期限為 2 小時，每次安裝服務都會產生新的碼。</small>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">4</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">告知工程師已完成</h4>
+                            <p class="mb-0" style="color:var(--hs-fg-dim);">回覆工程師的確認信或直接來信告知，工程師確認連線後即開始安裝，全程約 1～2 小時。</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 安全說明 -->
+    <section class="hs-section hs-section-alt fade-in">
+        <div class="hs-wrap">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="hs-section-head" style="text-align:center; display:block;">
+                        <h3>你的電腦安全嗎？</h3>
+                    </div>
+                    <div class="row g-4">
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-shield-lock-fill fs-1 text-success mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">軍規級加密連線</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">所有資料傳輸皆經過端對端加密，與你使用網路銀行的安全等級相同。</p>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-key-fill fs-1 text-warning mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">授權碼用完即廢</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">工程師提供的授權碼為一次性使用，安裝完成後連線立即失效，不留任何後門。</p>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-eye-fill fs-1 text-info mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">全程可見、可中斷</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">安裝過程中你可以在旁觀看螢幕上的所有操作，隨時可以要求暫停或中斷連線。</p>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-file-text-fill fs-1 text-primary mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">合約明定，可簽保密協議</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">服務條款明確規範工程師的操作範圍。企業客戶如有需要，可要求簽署保密協議（NDA），保障雙方權益。</p>
+                            </div>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="hs-cta-final hs-section fade-in">
+        <div class="hs-wrap">
+            <div class="hs-cta-card">
+                <span class="hs-eyebrow accent">準備好了嗎？</span>
+                <h2>準備好了，通知工程師</h2>
+                <p style="color:var(--hs-fg-dim); margin-bottom:8px;">完成以上步驟後，回覆預約確認信告知工程師。</p>
+                <div class="hs-cta-ctas">
+                    <a href="../../install/booking/" class="hs-btn hs-btn-primary">
+                        <i class="bi bi-envelope-fill"></i>立即預約 <span class="arrow"></span>
+                    </a>
+                    <a href="../../install/" class="hs-btn hs-btn-ghost">
+                        返回服務介紹                    </a>
+                    <a href="../../install/faq/" class="hs-btn hs-btn-ghost">
+                        常見問題                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+</div>
+
+      <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>颶風軟體<small>HURRICANESOFT</small></span>          </a>
+          <p>AI 時代的軟體開發夥伴。<br>2002 年成立於台北，專注 SaaS、AI 自動化與企業系統開發。</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              台北市忠孝東路六段79號2樓            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              統一編號：80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>開發自動化</h4>
+          <ul>
+            <li>
+              <a href="../../squid/">
+                <img src="../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI 開發自動化              </a>
+            </li>
+            <li><a href="../../pipeline/">開發流水線</a></li>
+            <li><a href="../../liequan/">獵犬 Liequan — QA 自主驗證</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>企業自動化</h4>
+          <ul>
+            <li>
+              <a href="../../lobsterfarm/">
+                <img src="../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent 平台              </a>
+            </li>
+            <li><a href="../../install/">數位員工安裝</a></li>
+            <li>
+              <a href="../../anemone/">
+                <img src="../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI 客服              </a>
+            </li>
+            <li><a href="../../manta/">Manta — AI 工作流平台</a></li>
+            <li><a href="../../gyre/">Gyre — 社群同步</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>安全認證</h4>
+          <ul>
+            <li>
+              <a href="../../nautilus/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — 企業級身份認證              </a>
+            </li>
+            <li>
+              <a href="../../localids/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — 地端身份認證              </a>
+            </li>
+            <li><a href="../../aegis/">Aegis — AI 資安掃描</a></li>
+          </ul>
+          <h4>自有產品</h4>
+          <ul>
+            <li>
+              <a href="../../ai-cad/">
+                <img src="../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                墨斗 AICAD — P&ID 轉換              </a>
+            </li>
+            <li>
+              <a href="../../conch/">
+                <img src="../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                海螺 Conch              </a>
+            </li>
+            <li>
+              <a href="../../abacus/">
+                <img src="../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                算盤 Abacus — 雲帳務              </a>
+            </li>
+            <li>
+              <a href="../../tianji/">
+                <img src="../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                天機閣 TianJi              </a>
+            </li>
+            <li><a href="../../dagongzai/">打工仔 Dagongzai — 接案媒合</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="../../about/">關於我們</a></li>
+            <li><a href="../../education/">Triton — 教育培訓</a></li>
+            <li><a href="../../ai-subsidy/">AI 補助申請</a></li>
+            <li><a href="../../install/faq/">常見問題</a></li>
+            <li><a href="../../privacy/">隱私權政策</a></li>
+            <li><a href="../../terms/">服務條款</a></li>
+                        <li><a href="../../en/install/remote-setup/">English</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../domino/">多米諾封鎖 — iOS 對戰遊戲</a>
+        <a href="../../dagongzai/">打工仔 — iOS 接案 App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 颶風軟體 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../privacy/">隱私權政策</a>
+          <a href="../../terms/">服務條款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/theme-toggle.js?v=1798183173"></script>
+
+    <!-- Bootstrap JS（舊版 Bootstrap navbar / modal / collapse 頁面依賴；redesign 頁不需要，省 ~80KB） -->
+        <script src="../../js/bootstrap.bundle.min.js" defer></script>
+    
+    <script src="../../js/hs-nav.js?v=1798183173"></script>
+    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
+    <!-- anemone widget omitted in static preview --></body>
+
+</html>

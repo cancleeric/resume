@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="LobsterFarm lets enterprises deploy AI employees just like hiring real staff. Each AI has its own identity, receives tasks, communicates in real time, and works 24/7. Apply for early access.">
+    <meta name="keywords" content="LobsterFarm,AI employee,AI agent,AI automation,enterprise AI,task automation,AI management platform,HurricaneSoft">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/lobsterfarm">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/lobsterfarm">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/lobsterfarm">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/lobsterfarm">
+
+    <title>LobsterFarm — AI Employee Management Platform | HurricaneSoft</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="LobsterFarm — AI Employee Management Platform | HurricaneSoft">
+    <meta property="og:description" content="LobsterFarm lets enterprises deploy AI employees just like hiring real staff. Each AI has its own identity, receives tasks, communicates in real time, and works 24/7. Apply for early access.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/lobsterfarm">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-lobsterfarm.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LobsterFarm — AI Employee Management Platform | HurricaneSoft">
+    <meta name="twitter:description" content="LobsterFarm lets enterprises deploy AI employees just like hiring real staff. Each AI has its own identity, receives tasks, communicates in real time, and works 24/7. Apply for early access.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-lobsterfarm.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "LobsterFarm — AI Employee Management Platform | HurricaneSoft",
+                    "item": "https://www.hurricanesoft.com.tw/en/lobsterfarm"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LobsterFarm",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.hurricanesoft.com.tw/en/lobsterfarm",
+    "description": "AI employee management platform. Deploy AI agents with real identities, task management, and real-time communication via CMC.",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    },
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Early Access Now Open",
+        "availability": "https://schema.org/PreOrder"
+    },
+    "featureList": [
+        "AI Employee Identity Management (LIDS)",
+        "CMC Real-Time Messaging",
+        "Heartbeat Scheduled Reporting",
+        "Task Management System",
+        "Container Isolation Architecture",
+        "Multi-Tenant Isolation"
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="lobsterfarm"></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== A. Hero ======== -->
+    <section class="hs-hero" style="padding: 100px 0 80px;">
+      <div class="hs-wrap">
+        <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+          <!-- 左：文字 -->
+          <div>
+            <span class="hs-eyebrow accent">// LOBSTERFARM &middot; Early Access Now Open</span>
+            <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+              Hire Your First<br>AI Employee            </h1>
+            <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 36px; max-width: 500px;">
+              LobsterFarm lets enterprises deploy AI agents just like managing real staff. Each AI has its own identity, receives task assignments, communicates via CMC in real time, and reports proactively via Heartbeat — 24/7, no days off.            </p>
+            <div class="hs-hero-ctas">
+              <a href="mailto:service@hurricanesoft.com.tw?subject=LobsterFarm%20Early%20Access%20Application" class="hs-btn hs-btn-primary">Apply for Early Access <span class="arrow"></span></a>
+              <a href="#features" class="hs-btn hs-btn-ghost">Explore Features</a>
+            </div>
+          </div>
+
+          <!-- 右：Agent dashboard mockup -->
+          <div style="position: relative;">
+            <div class="hs-hero-vis-card" style="font-family: 'JetBrains Mono', monospace;">
+              <div style="font-size: 12px; color: var(--hs-fg-mute); letter-spacing: 0.12em; margin-bottom: 16px; display:flex; justify-content:space-between; align-items:center;">
+                <span>// LobsterFarm &middot; My Agents</span>
+                <span style="padding: 2px 10px; border-radius: 20px; background: rgba(255,194,74,0.15); color: var(--hs-accent); font-size: 11px;">3 active</span>
+              </div>
+                            <div class="hs-vis-row" style="display:flex; align-items:center; gap:12px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--hs-hairline); margin-bottom: 8px;">
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,194,74,0.12); border:1px solid rgba(255,194,74,0.3); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:var(--hs-accent); flex:none;">
+                  A                </div>
+                <div style="flex:1; overflow:hidden;">
+                  <div style="font-size:13px; font-weight:600; color:var(--hs-fg); display:flex; align-items:center; gap:6px;">
+                    Alice                    <span style="width:6px; height:6px; border-radius:50%; background:#22c55e; display:inline-block;"></span>
+                  </div>
+                  <div style="font-size:11px; color:var(--hs-fg-mute);">Software Engineer</div>
+                </div>
+                <div style="font-size:11px; color:var(--hs-fg-mute); max-width:90px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">REF#2026 code review</div>
+              </div>
+                            <div class="hs-vis-row" style="display:flex; align-items:center; gap:12px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--hs-hairline); margin-bottom: 8px;">
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,194,74,0.12); border:1px solid rgba(255,194,74,0.3); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:var(--hs-accent); flex:none;">
+                  B                </div>
+                <div style="flex:1; overflow:hidden;">
+                  <div style="font-size:13px; font-weight:600; color:var(--hs-fg); display:flex; align-items:center; gap:6px;">
+                    Bob                    <span style="width:6px; height:6px; border-radius:50%; background:#22c55e; display:inline-block;"></span>
+                  </div>
+                  <div style="font-size:11px; color:var(--hs-fg-mute);">Data Analyst</div>
+                </div>
+                <div style="font-size:11px; color:var(--hs-fg-mute); max-width:90px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">Q1 report analysis</div>
+              </div>
+                            <div class="hs-vis-row" style="display:flex; align-items:center; gap:12px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--hs-hairline); margin-bottom: 8px;">
+                <div style="width:36px; height:36px; border-radius:50%; background:rgba(255,194,74,0.12); border:1px solid rgba(255,194,74,0.3); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:var(--hs-accent); flex:none;">
+                  C                </div>
+                <div style="flex:1; overflow:hidden;">
+                  <div style="font-size:13px; font-weight:600; color:var(--hs-fg); display:flex; align-items:center; gap:6px;">
+                    Carol                    <span style="width:6px; height:6px; border-radius:50%; background:#22c55e; display:inline-block;"></span>
+                  </div>
+                  <div style="font-size:11px; color:var(--hs-fg-mute);">Admin Assistant</div>
+                </div>
+                <div style="font-size:11px; color:var(--hs-fg-mute); max-width:90px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">Scheduling March...</div>
+              </div>
+                            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--hs-hairline); display:flex; gap:8px; flex-wrap:wrap;">
+                <span style="padding: 3px 10px; border-radius:20px; background:rgba(34,197,94,0.12); color:#22c55e; font-size:11px;">12 tasks done</span>
+                <span style="padding: 3px 10px; border-radius:20px; background:rgba(255,194,74,0.12); color:var(--hs-accent); font-size:11px;">3 in progress</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Stats bar -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; margin-top: 60px; padding-top: 48px; border-top: 1px solid var(--hs-hairline);">
+                    <div style="text-align: center;">
+            <div style="font-size: clamp(22px,2.5vw,36px); font-weight: 800; color: var(--hs-accent); letter-spacing: -0.02em;">24/7</div>
+            <div style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 6px; line-height: 1.5;">Always working</div>
+          </div>
+                    <div style="text-align: center;">
+            <div style="font-size: clamp(22px,2.5vw,36px); font-weight: 800; color: var(--hs-accent); letter-spacing: -0.02em;">Own Identity</div>
+            <div style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 6px; line-height: 1.5;">LIDS authenticated</div>
+          </div>
+                    <div style="text-align: center;">
+            <div style="font-size: clamp(22px,2.5vw,36px); font-weight: 800; color: var(--hs-accent); letter-spacing: -0.02em;">Container</div>
+            <div style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 6px; line-height: 1.5;">Isolated per AI — independent runtime</div>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== B. Concept ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// THE CONCEPT</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">AI employees,<br>not just <span style="color:var(--hs-accent);">AI tools</span>.</h2>
+          </div>
+          <p style="color: var(--hs-fg-dim); font-size: 16px; line-height: 1.8;">AI tools wait for you to ask. AI employees take initiative.</p>
+        </div>
+        <div class="hs-mod-grid">
+                    <div class="hs-mod">
+            <div class="ico">ID</div>
+            <h3>Real Identity</h3>
+            <p>Every AI employee has a dedicated LIDS account. They can log in, send and receive messages, and appear in your team communication just like a real person.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">RUN</div>
+            <h3>Receives and Executes Tasks</h3>
+            <p>Assign tasks via Squid tickets or direct messages. The AI employee picks them up, executes, and reports back when done.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">RPT</div>
+            <h3>Proactive Status Reports</h3>
+            <p>Heartbeat lets your AI employee send scheduled status updates every 15 minutes, hourly, or daily — you don't have to keep asking.</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== C. How it works ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// 3 Steps to Get Started</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Three steps to<br><span style="color:var(--hs-accent);">your first AI employee</span>.</h2>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px;">
+                    <div class="hs-mod">
+            <div class="ico">HIRE</div>
+            <div style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.12em; margin-bottom: 8px;">// STEP 01</div>
+            <h3>Hire an AI Employee</h3>
+            <p>Choose a role from the Agent Catalog (developer, analyst, support...). The system auto-creates a LIDS identity and spins up a dedicated K8s Pod.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">TASK</div>
+            <div style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.12em; margin-bottom: 8px;">// STEP 02</div>
+            <h3>Assign Tasks</h3>
+            <p>Give instructions via the task interface or directly through CMC. The AI employee acknowledges and gets to work — you can track status in real time.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">GO</div>
+            <div style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); letter-spacing: 0.12em; margin-bottom: 8px;">// STEP 03</div>
+            <h3>Keep Working</h3>
+            <p>The AI employee reports progress, asks clarifying questions, and completes tasks. Set up Heartbeat to receive proactive updates without asking.</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== D. Features ======== -->
+    <section class="hs-section hs-section-alt" id="features">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Platform Features</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Platform built for<br><span style="color:var(--hs-accent);">AI workforce management</span>.</h2>
+          </div>
+          <p style="color: var(--hs-fg-dim); font-size: 16px; line-height: 1.8;">Infrastructure and tooling to run AI employees like real team members.</p>
+        </div>
+        <div class="hs-mod-grid">
+                    <div class="hs-mod">
+            <div class="ico">ISO</div>
+            <h3>Container Isolation</h3>
+            <p>Each AI employee runs in an isolated container — data fully separated, one agent's issue won't affect others.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">ID</div>
+            <h3>LIDS Unified Identity</h3>
+            <p>Built on LIDS OAuth. AI employees have real accounts, can log into CMC, send/receive messages, and work alongside human staff.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">WRK</div>
+            <h3>Task Management</h3>
+            <p>Create tasks, assign to AI employees, and track execution timelines. A complete work history that is always queryable.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">MSG</div>
+            <h3>Real-Time CMC Chat</h3>
+            <p>Message your AI employee directly in commtool (CMC). SSE streaming delivers fluid, real-time responses.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">HB</div>
+            <h3>Heartbeat Scheduled Reporting</h3>
+            <p>Configure check-ins from every 15 minutes to daily. Your AI employee proactively reports status — no need to chase for updates.</p>
+          </div>
+                    <div class="hs-mod">
+            <div class="ico">$</div>
+            <h3>Billing (Coming Soon)</h3>
+            <p>Per-agent monthly subscription billing — pay only for active AI employees. Coming soon.</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== E. Agent Roles ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// AGENT CATALOG</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Agent Catalog (Coming Soon)</h2>
+            <p style="color: var(--hs-fg-dim); margin-top: 12px;">Choose the AI employee role you need — more types added regularly</p>
+          </div>
+        </div>
+        <div class="hs-sec-grid" style="margin-top: 48px;">
+                    <div class="hs-sec-item">
+            <div class="k">DEV</div>
+            <h4>Software Engineer</h4>
+            <p>Write code, review PRs, debug issues</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">ANA</div>
+            <h4>Data Analyst</h4>
+            <p>Query data, generate reports, analyze trends</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">SUP</div>
+            <h4>Customer Support</h4>
+            <p>Answer inquiries, handle tickets, manage FAQs</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">ADM</div>
+            <h4>Admin Assistant</h4>
+            <p>Organize docs, schedule, summarize meetings</p>
+          </div>
+                  </div>
+        <div style="margin-top: 24px; padding: 16px 20px; border-radius: 10px; background: rgba(255,194,74,0.04); border: 1px solid rgba(255,194,74,0.12); font-size: 13px; color: var(--hs-fg-mute); text-align: center;">
+          Agent catalog is in development. More role types will be added continuously.        </div>
+      </div>
+    </section>
+
+    <!-- ======== F. Integrations ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head" style="justify-content: center; text-align: center;">
+          <div style="margin: 0 auto;">
+            <span class="hs-eyebrow accent" style="display: inline-flex;">// INTEGRATIONS</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Deep Integration with the HurricaneSoft Ecosystem</h2>
+            <p style="color: var(--hs-fg-dim); margin-top: 12px;">Native integration with Squid, LIDS, and CMC — seamlessly fits into your development workflow</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px;">
+                    <div class="hs-mod">
+            <div class="ico">S</div>
+            <h3>Squid</h3>
+            <p>Tickets auto-assigned to AI employees, status and review records updated on completion</p>
+                        <a href="../../en/squid/" class="hs-btn hs-btn-ghost" style="margin-top: 16px; font-size: 13px; padding: 8px 16px;">Learn more</a>
+                      </div>
+                    <div class="hs-mod">
+            <div class="ico">L</div>
+            <h3>LIDS</h3>
+            <p>Unified identity — AI employees and humans share the same access control system</p>
+                        <a href="../../en/nautilus/" class="hs-btn hs-btn-ghost" style="margin-top: 16px; font-size: 13px; padding: 8px 16px;">Learn more</a>
+                      </div>
+                    <div class="hs-mod">
+            <div class="ico">C</div>
+            <h3>CMC</h3>
+            <p>AI employees appear in commtool contact lists — direct message them to give instructions</p>
+                      </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== G. CTA Final ======== -->
+    <section class="hs-cta-final" style="padding: 120px 0;">
+      <div class="hs-wrap">
+        <div class="hs-cta-card">
+          <span class="hs-eyebrow accent" style="display: inline-flex;">// EARLY ACCESS</span>
+          <h2>Hire your first<br><span class="em">AI employee</span>.</h2>
+          <p>LobsterFarm is currently accepting a limited number of early access applications. Join the waitlist and be among the first enterprises to deploy AI employees.</p>
+          <p style="font-size: 13px; color: var(--hs-fg-mute); margin-top: 8px;">Limited spots available. The HurricaneSoft team will reach out to confirm.</p>
+          <div class="hs-cta-ctas">
+            <a href="mailto:service@hurricanesoft.com.tw?subject=LobsterFarm%20Early%20Access%20Application" class="hs-btn hs-btn-primary">Apply for Early Access <span class="arrow"></span></a>
+            <a href="../../en/about/#contact" class="hs-btn hs-btn-ghost">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/squid/">
+                <img src="../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/lobsterfarm/">
+                <img src="../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../en/anemone/">
+                <img src="../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../en/nautilus/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../en/localids/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../en/ai-cad/">
+                <img src="../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../en/conch/">
+                <img src="../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../en/abacus/">
+                <img src="../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../en/tianji/">
+                <img src="../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../en/about/">About Us</a></li>
+            <li><a href="../../en/education/">Triton — Education</a></li>
+            <li><a href="../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../lobsterfarm/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../en/privacy/">Privacy Policy</a>
+          <a href="../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/theme-toggle.js?v=1798183173"></script>
+
+</div><!-- .hs-page -->
+
+<script src="../../js/hs-nav.js?v=1798183173"></script>
+<script>
+(function(){
+  var els = document.querySelectorAll('.hs-mod, .hs-sec-item, .hs-pain, .hs-aud');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    io.observe(el);
+  });
+})();
+</script>

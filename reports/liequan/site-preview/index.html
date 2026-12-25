@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-TW" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="颶風軟體以兩大主服務解決企業系統與獲客問題：軟體／系統／AI 開發、自動化廣告行銷與獲客；AI 影音與企業平台規劃中。從專案評估開始，分段交付、逐段驗收，牌價公開於價格頁。">
+    <meta name="keywords" content="軟體開發,AI 導入,客製化系統,獲客自動化,CRM 導入,AI 影音製作,企業數位基礎設施,颶風軟體">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/">
+
+    <title>颶風軟體 — AI 原生軟體開發與企業營運自動化</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="zh_TW">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="颶風軟體 — AI 原生軟體開發與企業營運自動化">
+    <meta property="og:description" content="颶風軟體以兩大主服務解決企業系統與獲客問題：軟體／系統／AI 開發、自動化廣告行銷與獲客；AI 影音與企業平台規劃中。從專案評估開始，分段交付、逐段驗收，牌價公開於價格頁。">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="颶風軟體 — AI 原生軟體開發與企業營運自動化">
+    <meta name="twitter:description" content="颶風軟體以兩大主服務解決企業系統與獲客問題：軟體／系統／AI 開發、自動化廣告行銷與獲客；AI 影音與企業平台規劃中。從專案評估開始，分段交付、逐段驗收，牌價公開於價格頁。">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="./css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="./css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="./css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="./css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="./css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("./css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="./css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="./css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "颶風軟體",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "颶風軟體是專注 AI 工程、SaaS 與系統整合的軟體公司，提供 AI 驅動的開發自動化（Squid）、企業身份認證（Nautilus/LocalIDS）、iOS/Android/Web 客製開發",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "忠孝東路六段79號2樓",
+                "addressLocality": "台北市",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "颶風軟體",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://www.hurricanesoft.com.tw",
+    "name": "颶風軟體 — AI 原生軟體開發與企業營運自動化",
+    "description": "颶風軟體以兩大主服務解決企業系統與獲客問題：軟體／系統／AI 開發、自動化廣告行銷與獲客；AI 影音與企業平台規劃中。從專案評估開始，分段交付、逐段驗收，牌價公開於價格頁。",
+    "inLanguage": "zh-TW",
+    "isPartOf": {
+        "@id": "https://www.hurricanesoft.com.tw/#website"
+    },
+    "about": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    }
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="./css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="./css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="">
+<a class="hs-skip-link" href="#main-content">跳至主要內容</a>
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+            <!-- ===== redesign-v2 announcement bar ===== -->
+        <!-- ===== redesign-v2 NAVBAR ===== -->
+    <header id="rd-nav" class="z-40">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between">
+        <a aria-current="page" href="./" class="flex items-center gap-2 font-bold text-lg whitespace-nowrap shrink-0 no-underline" style="text-decoration:none;color:inherit;">
+          <span class="w-8 h-8 inline-flex items-center justify-center shrink-0" style="color:#8ec5c0;">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="颶風軟體 logo" style="width:100%;height:100%;display:block;overflow:visible;">
+              <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+              </g>
+            </svg>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span>颶風軟體</span>
+            <small class="block text-[10px] text-[#8ec5c0] tracking-widest font-normal mt-0.5">HURRICANESOFT</small>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+                    <a href="#products" class="hs-home-nav-products">自有產品</a>
+                    <!-- Both locales share deliberate discovery destinations. -->
+          <!-- WQ-07 導覽收斂：主列只留客戶任務四類（服務／案例／價格／專案評估 CTA）；
+               產品頁面連結全數收進 footer 與各服務頁內文 -->
+          <div class="rd-nav-dropdown">
+            <button class="px-3 py-2 rounded-lg hover:text-amber-500 inline-flex items-center gap-1 bg-transparent border-0" style="cursor:pointer;color:inherit;background:transparent;">服務 <i class="bi bi-chevron-down text-[10px]"></i></button>
+            <div class="rd-menu">
+              <a href="./services/"><i class="bi bi-grid text-slate-500"></i> 服務</a>
+              <a href="./services/software-ai-development/"><i class="bi bi-code-slash text-amber-500"></i> 軟體開發與 AI 導入</a>
+              <a href="./services/automated-growth-marketing/"><i class="bi bi-funnel text-cyan-500"></i> 自動化行銷與獲客</a>
+              <a href="./services/ai-video-production/"><i class="bi bi-camera-video text-purple-500"></i> AI 影片製作（規劃中）</a>
+              <a href="./platform/"><i class="bi bi-grid-1x2 text-emerald-500"></i> 企業數位基礎設施（規劃中）</a>
+            </div>
+          </div>
+
+          <a href="./cases/" class="px-3 py-2 rounded-lg hover:text-amber-500" style="text-decoration:none;color:inherit;">案例</a>
+          <a href="./pricing/" class="px-3 py-2 rounded-lg hover:text-amber-500" style="text-decoration:none;color:inherit;">價格</a>
+          <a href="./about/" class="px-3 py-2 rounded-lg hover:text-amber-500" style="text-decoration:none;color:inherit;">關於我們</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="rd-theme-toggle" aria-label="切換主題">
+            <i class="bi bi-moon-stars-fill icon-sun text-amber-300 text-sm"></i>
+            <i class="bi bi-sun-fill icon-moon text-amber-500 text-sm"></i>
+          </button>
+          <a href="./project-assessment/" class="hidden sm:inline-flex rd-btn rd-btn-amber !py-2 !px-3.5 text-sm">免費專案評估</a>
+                    <a href="./en/" class="hidden xl:inline-flex rd-btn rd-btn-outline !py-2 !px-3.5 text-sm">English</a>
+                    <button id="rd-menu-btn" aria-expanded="false" aria-controls="rd-mobile-menu" aria-label="選單" class="lg:hidden w-9 h-9 rounded-lg border border-soft flex items-center justify-center bg-transparent">
+            <i class="bi bi-list text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="rd-mobile-menu" class="rd-mobile-menu hidden-m lg:hidden border-t border-soft" style="border-top:1px solid rgba(15,23,42,0.08);">
+        <div class="max-w-7xl mx-auto px-4 py-4 grid gap-1 text-sm">
+          <a aria-current="page" href="./" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">首頁</a>
+                    <a href="#products" class="hs-home-nav-products">自有產品</a>
+                    <!-- Same explicit destinations as desktop, in both locales. -->
+          <details><summary class="py-2 px-3 rounded-md cursor-pointer hover:bg-black/5 dark:hover:bg-white/5">服務</summary>
+            <div class="pl-4 grid gap-1 py-1">
+              <a href="./services/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">服務</a>
+              <a href="./services/software-ai-development/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">軟體開發與 AI 導入</a>
+              <a href="./services/automated-growth-marketing/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">自動化行銷與獲客</a>
+              <a href="./services/ai-video-production/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">AI 影片製作（規劃中）</a>
+              <a href="./platform/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">企業數位基礎設施（規劃中）</a>
+            </div></details>
+          <a href="./cases/" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">案例</a>
+          <a href="./pricing/" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">價格</a>
+          <a href="./about/" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">關於我們</a>
+          <div class="grid grid-cols-2 gap-2 pt-3">
+            <a href="./project-assessment/" class="rd-btn rd-btn-amber">免費專案評估</a>
+                        <a href="./en/" class="rd-btn rd-btn-outline">English</a>
+                      </div>
+        </div>
+      </div>
+    </header>
+    <link rel="stylesheet" href="./css/web-v1.css?v=1798183173">
+<link rel="stylesheet" href="./css/home-editorial.css?v=1798183173">
+
+<main id="main-content" tabindex="-1" data-hs-skip-target class="wv1-page hs-home-editorial" data-page-type="home">
+
+  <!-- ======== HERO ======== -->
+  <section class="wv1-hero">
+    <div class="hs-home-intro">
+    <span class="hs-eyebrow accent">// HurricaneSoft / SaaS &amp; AI</span>
+    <h1><span class="hs-home-title-group">自有SaaS產品</span><span class="hs-home-title-group">與AI解決方案，</span><span class="hs-home-title-group">讓日常工作</span><span class="hs-home-title-group">更有效率</span></h1>
+    <div class="wv1-hero-cta">
+      <a href="./project-assessment/" class="wv1-btn-primary"
+         data-event="cta_click" data-page-type="home" data-dest="/project-assessment">免費專案評估</a>
+      <a href="#products" class="wv1-btn-ghost"
+         data-event="cta_click" data-page-type="home" data-dest="#products">了解自有產品</a>
+    </div>
+    <p class="hs-home-healthcheck">30 分鐘企業系統健檢：先以 Email 聯絡，確認時間後安排初談。</p>
+    </div>
+    <div class="hs-home-visual" aria-label="系統整合交付示意">
+      <div class="hs-home-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hs-home-visual-head"><span>HURRICANESOFT</span><span>中性示意 · 非客戶案例</span></div>
+      <div class="hs-home-node hs-home-node-input"><span class="hs-home-node-num">01 / CONNECT</span><strong>串起分散的系統</strong><span>資料 · 流程 · 團隊</span></div>
+      <div class="hs-home-core"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" transform="translate(40 40) rotate(-18)"><ellipse cy="-7" rx="30" ry="12"/><ellipse cy="7" rx="30" ry="12"/><ellipse rx="23" ry="28"/></g></svg></div>
+      <div class="hs-home-node hs-home-node-output"><span class="hs-home-node-num">02 / DELIVER</span><strong>變成可運作的能力</strong><span>開發 · 驗收 · 維運</span></div>
+      <div class="hs-home-visual-foot"><span class="hs-home-dot"></span>從需求到交付，讓每一步都有下一步。</div>
+    </div>
+  </section>
+
+  <section class="wv1-section hs-home-products" id="products" aria-labelledby="home-products-title">
+  <div class="wv1-section-head">
+    <span class="hs-eyebrow">01 / PRODUCTS</span>
+    <h2 id="home-products-title">自有產品</h2>
+    <a class="hs-home-text-link" href="#services">看兩大主服務 →</a>
+  </div>
+  <div class="hs-home-product-list">
+          <article class="hs-home-product" data-home-product="tianji">
+                          <svg class="hs-home-product-visual" data-product-concept="tianji" aria-hidden="true" focusable="false" viewBox="0 0 128 96" fill="none">
+            <circle cx="64" cy="48" r="34" stroke="currentColor" opacity=".28" />
+            <circle cx="64" cy="48" r="22" stroke="currentColor" opacity=".28" />
+            <path d="M64 10v12m0 52v12M26 48h12m52 0h12M40 24l9 9m30 30 9 9M40 72l9-9m30-30 9-9" stroke="currentColor" />
+            <path d="m48 43 16-13 18 23-26 13-8-23Z" stroke="currentColor" />
+            <g fill="currentColor"><circle cx="48" cy="43" r="3"/><circle cx="64" cy="30" r="3"/><circle cx="82" cy="53" r="3"/><circle cx="56" cy="66" r="3"/></g>
+          </svg>
+                <span class="hs-home-product-index" aria-hidden="true">01</span>
+        <h3>天機閣 TianJi</h3>
+        <p>AI輔助八字與紫微斗數命理解析<br><span data-home-product-note="audience">面向對八字、紫微斗數與 AI 輔助解析有興趣的使用者。</span><br><span data-home-product-note="readiness">問卦、付款與 PDF 報告流程未經驗證；費用、註冊與報告範圍請先確認。</span></p>
+        <div class="hs-home-product-actions">
+          <a class="hs-home-text-link" href="./tianji/" aria-label="了解產品：天機閣 TianJi"
+             data-event="cta_click" data-page-type="home" data-dest="/tianji">了解產品 →</a>
+          <a class="hs-home-text-link" href="./project-assessment/" aria-label="洽詢方案：天機閣 TianJi"
+             data-event="cta_click" data-page-type="home" data-dest="/project-assessment">洽詢方案</a>
+        </div>
+      </article>
+          <article class="hs-home-product" data-home-product="conch">
+                          <svg class="hs-home-product-visual" data-product-concept="conch" aria-hidden="true" focusable="false" viewBox="0 0 128 96" fill="none">
+            <rect x="20" y="14" width="88" height="68" rx="6" stroke="currentColor" opacity=".5" />
+            <path d="M20 32h88M36 9v12m56-12v12M64 40v34" stroke="currentColor" />
+            <g stroke="currentColor"><rect x="32" y="43" width="21" height="21" rx="4"/><rect x="76" y="43" width="21" height="21" rx="4"/></g>
+            <path d="M38 49h9m-9 9h9m35-9h9m-9 9h9" stroke="currentColor" opacity=".45" />
+            <circle cx="42" cy="73" r="2" fill="currentColor"/><circle cx="86" cy="73" r="2" fill="currentColor"/>
+          </svg>
+                <span class="hs-home-product-index" aria-hidden="true">02</span>
+        <h3>海螺 Conch</h3>
+        <p>訂位、收銀與會員管理，依方案整合店務流程<br><span data-home-product-note="audience">面向管理訂位與顧客的餐廳、預約制工作室及休閒場館。</span><br><span data-home-product-note="readiness">適用模組依方案確認；金流、發票與完整流程的可用性須先確認。</span></p>
+        <div class="hs-home-product-actions">
+          <a class="hs-home-text-link" href="./conch/" aria-label="了解產品：海螺 Conch"
+             data-event="cta_click" data-page-type="home" data-dest="/conch">了解產品 →</a>
+          <a class="hs-home-text-link" href="./project-assessment/" aria-label="洽詢方案：海螺 Conch"
+             data-event="cta_click" data-page-type="home" data-dest="/project-assessment">洽詢方案</a>
+        </div>
+      </article>
+          <article class="hs-home-product" data-home-product="gyre">
+                          <svg class="hs-home-product-visual" data-product-concept="gyre" aria-hidden="true" focusable="false" viewBox="0 0 128 96" fill="none">
+            <path d="M41 48h25m0-25v50m0-50h20m-20 25h20m-20 25h20" stroke="currentColor" opacity=".65" />
+            <rect x="15" y="35" width="26" height="26" rx="6" stroke="currentColor" />
+            <path d="m24 43 8 5-8 5V43Z" fill="currentColor" />
+            <g stroke="currentColor"><rect x="86" y="14" width="25" height="18" rx="4"/><rect x="86" y="39" width="25" height="18" rx="4"/><rect x="86" y="64" width="25" height="18" rx="4"/></g>
+            <path d="M94 23h9m-9 25h9m-9 25h9" stroke="currentColor" />
+          </svg>
+                <span class="hs-home-product-index" aria-hidden="true">03</span>
+        <h3>Gyre</h3>
+        <p>多平台社群排程與管理<br><span data-home-product-note="audience">面向規劃多個社群頻道內容的經營者與行銷人員。</span><br><span data-home-product-note="readiness">發文類型、頻道授權與平台限制須先確認；發文與分析流程未經驗證。</span></p>
+        <figure class="hs-home-gyre-planning" data-gyre-planning="concept" aria-labelledby="home-gyre-planning-title" aria-describedby="home-gyre-planning-qualification">
+          <figcaption id="home-gyre-planning-title">Gyre 編輯規劃示意</figcaption>
+          <dl>
+            <dt>輸入素材</dt>
+            <dd>產品介紹與常見顧客問題。</dd>
+            <dt>規劃任務</dt>
+            <dd>整理成一週內容草案，交由編輯確認。</dd>
+            <dt>示意規劃輸出</dt>
+            <dd>週一：介紹草稿；週三：問答草稿。待編輯審閱。</dd>
+          </dl>
+          <p id="home-gyre-planning-qualification">僅為概念示意，非產品截圖，也非已驗證的發文流程。</p>
+        </figure>
+        <div class="hs-home-product-actions">
+          <a class="hs-home-text-link" href="./gyre/" aria-label="了解產品：Gyre"
+             data-event="cta_click" data-page-type="home" data-dest="/gyre">了解產品 →</a>
+          <a class="hs-home-text-link" href="./project-assessment/" aria-label="洽詢方案：Gyre"
+             data-event="cta_click" data-page-type="home" data-dest="/project-assessment">洽詢方案</a>
+        </div>
+      </article>
+      </div>
+  <a class="hs-home-text-link hs-home-more-products" href="./products/">更多產品 →</a>
+</section>
+
+  <!-- ======== 痛點帶 ======== -->
+  <section class="wv1-section">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// 常見卡點</span>
+      <h2>這些問題，通常是系統與流程沒有接起來</h2>
+    </div>
+    <div class="wv1-grid-4">
+              <div class="wv1-mini">
+          <h3>系統各自為政</h3>
+          <p>資料分散在多套工具，沒有人掌握全貌。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>名單沒有 owner 與下一步</h3>
+          <p>廣告與內容帶來的名單，跟進總是斷掉。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>想導入 AI，但缺資料、權限與治理</h3>
+          <p>不知道從哪個流程開始，也怕踩安全與合規紅線。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>內容產量跟不上營運</h3>
+          <p>需要穩定的內容與素材產線，而不是一次性產出。</p>
+        </div>
+          </div>
+  </section>
+
+  <!-- ======== 可交付成果（痛點之後回答「那您會拿到什麼」） ======== -->
+  <section class="wv1-section">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// 交付成果</span>
+      <h2>合作前先確認交付範圍</h2>
+      <p>交付項目依評估結果與書面約定範圍確認。</p>
+    </div>
+    <div class="wv1-grid-4">
+              <div class="wv1-mini">
+          <h3>系統交付評估</h3>
+          <p>評估需求、流程與架構；測試、文件、部署與交接項目依書面約定範圍確認。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>名單與流程評估</h3>
+          <p>評估來源、資格、owner 與 CRM 串接需求，確認適合的跟進與歸因方式。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>AI 導入評估</h3>
+          <p>先評估資料邊界、權限、人工覆核與稽核需求，再確認可行性與交付範圍。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>維運需求評估</h3>
+          <p>監控、事件處理、版本、容量與交接安排須另行評估並書面約定；本頁不承諾 SLA。</p>
+        </div>
+          </div>
+  </section>
+
+  <!-- ======== 已核實案例（證據） ======== -->
+  <section class="wv1-section">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// PROOF</span>
+      <h2>實際交付案例</h2>
+      <p>我們只刊登核實過的事實：每個案例說明問題、交付與結果；無法核實的數字不會出現在這裡。</p>
+    </div>
+    <div class="wv1-grid-2">
+              <article class="wv1-card">
+  <span class="wv1-badge wv1-badge-ok">案例狀態：已核可</span>
+  <h3>STA 游泳救生協會</h3>
+  <p>十餘年未改版舊系統翻新：開發流程自動化＋PHP 5.6→7、CodeIgniter 1→3 升級。</p>
+  <dl class="wv1-meta">
+    <div><dt>範圍</dt><dd>既有系統翻新、開發流程自動化、框架升級。</dd></div>
+    <div><dt>交付</dt><dd>翻新後的系統、自動化的開發流程、升級至 PHP 7 與 CodeIgniter 3。</dd></div>
+  </dl>
+  <a href="./cases/sta-swim/" class="wv1-btn-ghost"
+     data-event="cta_click" data-page-type="case" data-dest="/cases/sta-swim">查看案例 →</a>
+</article>
+              <article class="wv1-card">
+  <span class="wv1-badge wv1-badge-ok">案例狀態：已核可</span>
+  <h3>個人美甲工作室（去識別）</h3>
+  <p>為個人工作室自建工作單系統並上線使用。</p>
+  <dl class="wv1-meta">
+    <div><dt>範圍</dt><dd>工作單系統規劃與開發。</dd></div>
+    <div><dt>交付</dt><dd>上線運作的工作單系統。</dd></div>
+  </dl>
+  <a href="./cases/nail-studio/" class="wv1-btn-ghost"
+     data-event="cta_click" data-page-type="case" data-dest="/cases/nail-studio">查看案例 →</a>
+</article>
+          </div>
+  </section>
+
+  <!-- ======== 兩大主服務（影音與平台為次要規劃入口） ======== -->
+  <section class="wv1-section" id="services">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// SERVICES</span>
+      <h2>兩大主服務，從評估開始</h2>
+      <p>以下兩項為第一版深度服務，公開牌價；服務是否承接與啟動時間須先評估確認。AI 影音與企業平台規劃中，接受評估。</p>
+    </div>
+    <div class="wv1-banner" role="note">
+  <i class="bi bi-info-circle" aria-hidden="true"></i>
+  <span>以下為公開未稅牌價（2026-09-23 更新）；正式報價依專案範圍、成本與風險調整，第三方費用另計。</span>
+</div>
+    <div class="wv1-grid-2 hs-home-service-list">
+            <article class="wv1-card">
+    <h3>軟體／系統／AI 開發</h3>
+  <p>從需求釐清到正式上線：工作坊、MVP、正式系統與 AI／RAG／Agent 整合，分段交付、可驗收。</p>
+  <dl class="wv1-meta">
+    <div><dt>公開牌價（未稅）</dt><dd>工作坊 NT$150,000 起</dd></div>
+    <div><dt>時程</dt><dd>工作坊 1～3 週起</dd></div>
+  </dl>
+  <a href="./services/software-ai-development/" class="wv1-btn-ghost"
+     data-event="cta_click" data-page-type="home" data-service-interest="software_ai_development"
+     data-dest="/services/software-ai-development">了解服務 →</a>
+</article>
+      <article class="wv1-card">
+    <h3>自動化廣告行銷與獲客</h3>
+  <p>讓每筆名單有來源、資格、owner、下一步與成交歸因：漏斗診斷、Campaign MVP、Growth＋CRM 導入。</p>
+  <dl class="wv1-meta">
+    <div><dt>公開牌價（未稅）</dt><dd>診斷 NT$80,000 起</dd></div>
+    <div><dt>時程</dt><dd>診斷 1～2 週起</dd></div>
+  </dl>
+  <a href="./services/automated-growth-marketing/" class="wv1-btn-ghost"
+     data-event="cta_click" data-page-type="home" data-service-interest="automated_growth_marketing"
+     data-dest="/services/automated-growth-marketing">了解服務 →</a>
+</article>
+    </div>
+    <div class="wv1-grid-2 hs-home-secondary-services">
+      <article class="wv1-card wv1-card-planning">
+  <span class="wv1-badge">方案規劃中・接受評估</span>  <h3>AI 影音製作</h3>
+  <p>企業內容產線的 AI 影音能力：素材權利、版本與審片流程先行。方案規劃中，接受評估。</p>
+  <dl class="wv1-meta">
+    <div><dt>方案狀態</dt><dd>公開牌價已上線・服務方案規劃中</dd></div>
+    <div><dt>時程</dt><dd>依專案評估</dd></div>
+  </dl>
+  <a href="./services/ai-video-production/" class="wv1-btn-ghost"
+     data-event="cta_click" data-page-type="home" data-service-interest="ai_video_production"
+     data-dest="/services/ai-video-production">了解服務 →</a>
+</article>
+      <article class="wv1-card wv1-card-planning">
+  <span class="wv1-badge">方案規劃中・接受評估</span>  <h3>企業數位基礎設施平台</h3>
+  <p>身份、AI 治理、金流、權益、財務、安全與流程的模組化底座。方案規劃中，接受評估。</p>
+  <dl class="wv1-meta">
+    <div><dt>方案狀態</dt><dd>公開牌價已上線・服務方案規劃中</dd></div>
+    <div><dt>時程</dt><dd>依專案評估</dd></div>
+  </dl>
+  <a href="./platform/" class="wv1-btn-ghost"
+     data-event="cta_click" data-page-type="home" data-service-interest="platform"
+     data-dest="/platform">了解服務 →</a>
+</article>
+    </div>
+  </section>
+
+  <!-- ======== 為何 HurricaneSoft ======== -->
+  <section class="wv1-section">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// WHY US</span>
+      <h2>為什麼是 HurricaneSoft</h2>
+    </div>
+    <div class="wv1-grid-4">
+              <div class="wv1-mini">
+          <h3>基礎模組評估</h3>
+          <p>依需求評估身份、AI 治理、金流與流程模組的適配性，不代表已具備所有模組或整合能力。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>跨系統整合評估</h3>
+          <p>先釐清系統、角色、資料源與權限，整合可行性依評估結果確認。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>人工治理規劃</h3>
+          <p>依風險評估 Agent 使用方式、人工決策與核准需求，納入雙方約定範圍。</p>
+        </div>
+              <div class="wv1-mini">
+          <h3>驗收與維運規劃</h3>
+          <p>成功標準、版本紀錄、runbook 與維運項目依書面約定範圍確認。</p>
+        </div>
+          </div>
+  </section>
+
+  <!-- ======== 價格摘要 ======== -->
+  <section class="wv1-section">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// PRICING</span>
+      <h2>價格怎麼估</h2>
+      <p>以下為公開未稅牌價（2026-09-23 更新）；正式報價依專案範圍、成本與風險調整，第三方費用另計。</p>
+    </div>
+    <div class="wv1-grid-2">
+      <div class="wv1-card">
+        <h3>報價包含</h3>
+        <ul class="wv1-list">
+                      <li>需求訪談、流程與架構釐清</li>
+                      <li>分段交付與逐段驗收</li>
+                      <li>版本紀錄與交接文件</li>
+                      <li>AI 導入的資料邊界與人工覆核設計</li>
+                  </ul>
+      </div>
+      <div class="wv1-card">
+        <h3>報價不包含</h3>
+        <ul class="wv1-list">
+                      <li>第三方、雲端、模型與授權費（另列由客戶負擔）</li>
+                      <li>未經核准的資料蒐集或用途</li>
+                      <li>無上限修改（依變更單處理）</li>
+                      <li>未定義 SLA 的臨時需求</li>
+                  </ul>
+      </div>
+    </div>
+    <div class="wv1-banner" role="note">
+      <i class="bi bi-info-circle" aria-hidden="true"></i>
+      <span>影響報價的因素：使用角色數、流程複雜度、系統整合數、資料品質與量、非功能需求、修改輪次、時程壓力。</span>
+    </div>
+  </section>
+
+  <!-- ======== 專案評估：流程與 CTA ======== -->
+  <section class="wv1-section" id="assessment">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// PROCESS</span>
+      <h2>從專案評估到上線，每一段都可驗收</h2>
+    </div>
+    <ol class="wv1-process">
+              <li>
+          <span class="wv1-process-num">01</span>
+          <h3>評估</h3>
+          <p>Email 洽詢初談＋人工確認需求</p>
+        </li>
+              <li>
+          <span class="wv1-process-num">02</span>
+          <h3>工作坊</h3>
+          <p>需求、流程、架構與風險對齊</p>
+        </li>
+              <li>
+          <span class="wv1-process-num">03</span>
+          <h3>規格與報價</h3>
+          <p>範圍、里程碑、付款與變更規則</p>
+        </li>
+              <li>
+          <span class="wv1-process-num">04</span>
+          <h3>分段交付</h3>
+          <p>每段可驗收，版本紀錄留存</p>
+        </li>
+              <li>
+          <span class="wv1-process-num">05</span>
+          <h3>驗收</h3>
+          <p>對成功標準逐項驗收</p>
+        </li>
+              <li>
+          <span class="wv1-process-num">06</span>
+          <h3>維運</h3>
+          <p>維運範圍與服務水準須另行評估及書面約定；本頁不承諾 SLA。</p>
+        </li>
+          </ol>
+  </section>
+
+  <!-- ======== FAQ ======== -->
+  <section class="wv1-section">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// FAQ</span>
+      <h2>常見問題</h2>
+    </div>
+    <div class="wv1-faq">
+    <details class="wv1-faq-item" open>
+    <summary>你們適合多大規模的企業？</summary>
+    <p>第一版服務以台灣 20～200 人企業為主要對象；若您的情況特殊，仍歡迎透過 Email 洽詢初談並說明需求，我們會誠實告知是否適合。</p>
+  </details>
+    <details class="wv1-faq-item">
+    <summary>只接大型專案嗎？</summary>
+    <p>不是。需求與架構工作坊、漏斗與廣告診斷是較小的切入點；若評估後發現我們不是最適合的廠商，會直接告訴您。</p>
+  </details>
+    <details class="wv1-faq-item">
+    <summary>資料安全怎麼處理？</summary>
+    <p>初談請先以 Email 提供需求摘要，避免寄送密碼、個資明細或機密文件；正式合作時依專案簽署資料與資安條款，AI 導入會定義資料邊界與人工覆核。</p>
+  </details>
+    <details class="wv1-faq-item">
+    <summary>AI 在交付中扮演什麼角色？</summary>
+    <p>AI Agent 團隊負責執行與建議；商業方向、風險、架構、品質與正式發布由人工決策與審查，每項交付有版本紀錄與驗收門檻。</p>
+  </details>
+    <details class="wv1-faq-item">
+    <summary>估價方式是什麼？</summary>
+    <p>先以專案評估與（必要時）付費工作坊釐清範圍，再提出分段報價；範圍變更以書面變更單為準。</p>
+  </details>
+  </div>
+  </section>
+
+  <!-- Published discovery: qualified semantic preservation -->
+  <section class="wv1-section" id="automation-options" aria-labelledby="automation-options-title">
+    <div class="wv1-section-head">
+      <span class="hs-eyebrow accent">// SOFTWARE &amp; AUTOMATION</span>
+      <h2 id="automation-options-title">探索軟體與自動化方案</h2>
+      <p>先了解產品與服務是否符合工作流程，再與團隊確認適合的導入範圍。</p>
+    </div>
+    <p><a href="./services/" class="wv1-btn-ghost">服務總覽</a> <a href="./products/" class="wv1-btn-ghost">查看所有產品</a></p>
+    <div class="wv1-grid-2">
+      <article class="wv1-card"><h3>軟體與 AI 開發</h3><p>討論需求、系統整合與 AI 輔助流程；範圍、時程與報價於評估後確認。</p></article>
+      <article class="wv1-card"><h3>開發流程自動化</h3><p>了解 Squid 與 Pipeline 的開發任務及交付流程，先確認環境的整合與存取需求。</p><a href="./squid/" class="wv1-btn-ghost">了解 Squid</a> <a href="./pipeline/" class="wv1-btn-ghost">了解 Pipeline</a></article>
+      <article class="wv1-card"><h3>AI 數位員工安裝</h3><p>選擇安裝服務前，先確認安裝選項、準備事項、服務範圍與支援內容。</p><a href="./install/" class="wv1-btn-ghost">查看安裝服務</a> <a href="./install/pricing/" class="wv1-btn-ghost">查看服務方案</a></article>
+      <article class="wv1-card"><h3>政府 AI 方案資訊</h3><p>查看公告額度、受理期間與官方來源；資格與核准由主管機關審查決定，問卷不代表資格認定或補助保證。</p><a href="./ai-subsidy/" class="wv1-btn-ghost">查看補助方案</a> <a href="./ai-subsidy/assessment/" class="wv1-btn-ghost">了解評估流程</a></article>
+    </div>
+  </section>
+  <!-- /Published discovery -->
+
+  <section class="wv1-cta" data-page-type="home">
+  <h2>先確認適不適合，再談完整報價。</h2>
+  <p>先以 Email 提供需求與目前卡點，我們回覆確認時間後，安排 30 分鐘企業系統健檢初談；本頁不會自動建立預約。</p>  <a href="./project-assessment/"
+     class="wv1-btn-primary"
+     data-event="cta_click"
+     data-page-type="home"
+     data-service-interest=""
+     data-dest="/project-assessment">洽詢 30 分鐘企業系統健檢</a>
+</section>
+
+</main>
+
+      <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="./">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>颶風軟體<small>HURRICANESOFT</small></span>          </a>
+          <p>AI 時代的軟體開發夥伴。<br>2002 年成立於台北，專注 SaaS、AI 自動化與企業系統開發。</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              台北市忠孝東路六段79號2樓            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              統一編號：80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>開發自動化</h4>
+          <ul>
+            <li>
+              <a href="./squid/">
+                <img src="./images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI 開發自動化              </a>
+            </li>
+            <li><a href="./pipeline/">開發流水線</a></li>
+            <li><a href="./liequan/">獵犬 Liequan — QA 自主驗證</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>企業自動化</h4>
+          <ul>
+            <li>
+              <a href="./lobsterfarm/">
+                <img src="./images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent 平台              </a>
+            </li>
+            <li><a href="./install/">數位員工安裝</a></li>
+            <li>
+              <a href="./anemone/">
+                <img src="./images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI 客服              </a>
+            </li>
+            <li><a href="./manta/">Manta — AI 工作流平台</a></li>
+            <li><a href="./gyre/">Gyre — 社群同步</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>安全認證</h4>
+          <ul>
+            <li>
+              <a href="./nautilus/">
+                <img src="./images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — 企業級身份認證              </a>
+            </li>
+            <li>
+              <a href="./localids/">
+                <img src="./images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — 地端身份認證              </a>
+            </li>
+            <li><a href="./aegis/">Aegis — AI 資安掃描</a></li>
+          </ul>
+          <h4>自有產品</h4>
+          <ul>
+            <li>
+              <a href="./ai-cad/">
+                <img src="./images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                墨斗 AICAD — P&ID 轉換              </a>
+            </li>
+            <li>
+              <a href="./conch/">
+                <img src="./images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                海螺 Conch              </a>
+            </li>
+            <li>
+              <a href="./abacus/">
+                <img src="./images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                算盤 Abacus — 雲帳務              </a>
+            </li>
+            <li>
+              <a href="./tianji/">
+                <img src="./images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                天機閣 TianJi              </a>
+            </li>
+            <li><a href="./dagongzai/">打工仔 Dagongzai — 接案媒合</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="./about/">關於我們</a></li>
+            <li><a href="./education/">Triton — 教育培訓</a></li>
+            <li><a href="./ai-subsidy/">AI 補助申請</a></li>
+            <li><a href="./install/faq/">常見問題</a></li>
+            <li><a href="./privacy/">隱私權政策</a></li>
+            <li><a href="./terms/">服務條款</a></li>
+                        <li><a href="./en/">English</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="./domino/">多米諾封鎖 — iOS 對戰遊戲</a>
+        <a href="./dagongzai/">打工仔 — iOS 接案 App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 颶風軟體 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="./privacy/">隱私權政策</a>
+          <a href="./terms/">服務條款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="./js/theme-toggle.js?v=1798183173"></script>
+
+    <!-- Bootstrap JS（舊版 Bootstrap navbar / modal / collapse 頁面依賴；redesign 頁不需要，省 ~80KB） -->
+        <script src="./js/bootstrap.bundle.min.js" defer></script>
+    
+    <script src="./js/web-v1.js?v=1798183173" defer></script>
+    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
+    <!-- anemone widget omitted in static preview --></body>
+
+</html>

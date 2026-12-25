@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="Answer 10 questions to explore official government AI programs. This is not an eligibility determination.">
+    <meta name="keywords" content="AI subsidy assessment,grant eligibility,SBIR assessment,SIIR assessment,digital transformation grant,AI grant quiz">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/ai-subsidy/assessment">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/ai-subsidy/assessment">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/ai-subsidy/assessment">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/ai-subsidy/assessment">
+
+    <title>AI Subsidy Self-Assessment | HurricaneSoft</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="AI Subsidy Self-Assessment | HurricaneSoft">
+    <meta property="og:description" content="Answer 10 questions to explore official government AI programs. This is not an eligibility determination.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/ai-subsidy/assessment">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Subsidy Self-Assessment | HurricaneSoft">
+    <meta name="twitter:description" content="Answer 10 questions to explore official government AI programs. This is not an eligibility determination.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "AI Subsidy Self-Assessment | HurricaneSoft",
+                    "item": "https://www.hurricanesoft.com.tw/en/ai-subsidy/assessment"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="ai-subsidy"></div>
+
+<div class="hs-page">
+  <main>
+
+    <!-- ======== Hero: Assessment Intro ======== -->
+    <section class="hs-hero" style="padding: 80px 0 60px; min-height: unset;">
+      <div class="hs-wrap" style="max-width: 720px;">
+
+        <!-- assess-intro: id preserved, outer container class replaced -->
+        <div id="assess-intro" style="text-align: center;">
+          <span class="hs-eyebrow accent">// AI SUBSIDY ASSESSMENT</span>
+          <h1 style="font-size: clamp(28px,4vw,52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin: 20px 0 16px; color: var(--hs-fg);">AI Subsidy Eligibility Assessment</h1>
+          <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 32px; max-width: 560px; margin-left: auto; margin-right: auto;">Answer 10 questions to explore relevant official program information</p>
+
+          <!-- Purpose chips -->
+          <div style="display: flex; justify-content: center; gap: 24px; margin-bottom: 32px; flex-wrap: wrap;">
+            <div style="text-align: center; max-width: 160px;">
+              <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255,194,74,0.15); border: 1px solid rgba(255,194,74,0.3); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                <i class="bi bi-shield-check" style="font-size: 1.4rem; color: var(--hs-accent);"></i>
+              </div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--hs-fg-dim);">Summarize your business profile; eligibility requires official review</div>
+            </div>
+            <div style="text-align: center; max-width: 160px;">
+              <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(255,194,74,0.15); border: 1px solid rgba(255,194,74,0.3); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                <i class="bi bi-search" style="font-size: 1.4rem; color: var(--hs-accent);"></i>
+              </div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--hs-fg-dim);">Explore available programs and published grant limits</div>
+            </div>
+          </div>
+
+          <!-- participation counter -->
+                    <p style="font-size: 0.85rem; color: var(--hs-fg-mute); margin-bottom: 28px;">
+            <i class="bi bi-people-fill me-1"></i>Many businesses have already completed the assessment          </p>
+          
+          <!-- btn-start: id preserved -->
+          <div class="hs-hero-ctas" style="justify-content: center;">
+            <button id="btn-start" class="hs-btn hs-btn-primary" style="font-size: 1rem; padding: 14px 40px;">
+              <i class="bi bi-play-fill me-2"></i>Start Assessment <span class="arrow"></span>
+            </button>
+          </div>
+
+          <!-- privacy declaration -->
+          <div style="margin-top: 28px; padding: 16px 20px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--hs-hairline); max-width: 600px; margin-left: auto; margin-right: auto; margin-top: 28px;">
+            <div style="font-size: 0.82rem; color: var(--hs-fg-dim); display: flex; align-items: flex-start; gap: 10px; text-align: left;">
+              <i class="bi bi-shield-lock-fill" style="color: var(--hs-accent); font-size: 1.1rem; flex-shrink: 0; margin-top: 2px;"></i>
+              <div>
+                <strong style="color: var(--hs-fg);">Data Privacy Notice</strong>: Information you provide is used solely for subsidy assessment and sending results. We will never share it with third parties. We comply with our <a href="../../../en/privacy-policy/" target="_blank" class="text-warning">Privacy Policy</a>. You may request data deletion at any time by emailing <a href="mailto:service@hurricanesoft.com.tw" class="text-warning">service@hurricanesoft.com.tw</a>.              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======== Section: Assessment Quiz Body ======== -->
+    <section class="hs-section" style="padding: 48px 0 80px; min-height: 400px;">
+      <div class="hs-wrap" style="max-width: 720px;">
+
+        <!-- assess-progress: id preserved -->
+        <div id="assess-progress" class="d-none mb-4">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <small style="color: var(--hs-fg-mute);">Progress</small>
+            <small style="color: var(--hs-fg-dim);"><span id="assess-step-num">1</span> / 10</small>
+          </div>
+          <div class="progress" style="height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
+            <div id="assess-bar" class="progress-bar bg-warning" role="progressbar" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <small id="assess-time-hint" style="color: var(--hs-fg-mute); display: block; margin-top: 6px;">About 2 minutes to complete</small>
+          <div id="match-feedback" class="text-center mt-2 d-none">
+            <span class="badge bg-warning text-dark px-3 py-2" style="font-size:0.9rem;">
+              🎯 Programs to review: <strong id="match-count">0</strong> not eligibility approvals            </span>
+          </div>
+        </div>
+
+        <!-- assess-question: id preserved, inner q-step / data-step / input ids intact -->
+        <div id="assess-question" class="d-none">
+
+            <!-- Q6: Pain Points (Checkbox) — Step 1 -->
+            <div class="q-step d-none" data-step="1" data-qname="q6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-2"><span class="badge bg-warning text-dark me-2">1</span>What are your biggest pain points? (Select all that apply) <span class="badge bg-info ms-1" style="font-size:0.7rem;">Multiple choices allowed</span></h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Select more pain points to help us match more grant programs for you</p>
+                        <p class="text-muted small mb-3">Multiple choices allowed</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q6_1">
+                            <input type="checkbox" name="q6" id="q6_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Low customer service efficiency</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q6_2">
+                            <input type="checkbox" name="q6" id="q6_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>High labor costs</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q6_3">
+                            <input type="checkbox" name="q6" id="q6_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Quality control difficulties</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q6_4">
+                            <input type="checkbox" name="q6" id="q6_4" value="4" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Tedious administrative tasks</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q6_5">
+                            <input type="checkbox" name="q6" id="q6_5" value="5" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Insufficient marketing reach</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q6_6">
+                            <input type="checkbox" name="q6" id="q6_6" value="6" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Other</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q7: AI Knowledge (Range) — Step 2 -->
+            <div class="q-step d-none" data-step="2" data-qname="q7">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">2</span>How familiar are you with AI technology?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Cash R&D grants, training and advisory resources are distinct programs; availability follows each official call</p>
+                        <input type="range" class="form-range" name="q7" min="1" max="5" value="3" step="1">
+                        <div class="d-flex justify-content-between mt-2">
+                                                        <small class="range-label text-center" data-val="1" style="width:20%;">Not at all</small>
+                                                        <small class="range-label text-center" data-val="2" style="width:20%;">Heard of it</small>
+                                                        <small class="range-label text-center fw-bold text-warning" data-val="3" style="width:20%;">Basic understanding</small>
+                                                        <small class="range-label text-center" data-val="4" style="width:20%;">Can use it</small>
+                                                        <small class="range-label text-center" data-val="5" style="width:20%;">Very familiar</small>
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8: Budget — Step 3 -->
+            <div class="q-step d-none" data-step="3" data-qname="q8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">3</span>What is your budget willingness for AI adoption?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>SBIR and the verified R&D programs generally fund at most 50%; matching funds and approved eligible costs are required</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q8_1">
+                            <input type="radio" name="q8" id="q8_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Under NT$100K</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q8_2">
+                            <input type="radio" name="q8" id="q8_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>NT$100K - NT$500K</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q8_3">
+                            <input type="radio" name="q8" id="q8_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>NT$500K - NT$1M</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q8_4">
+                            <input type="radio" name="q8" id="q8_4" value="4" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Over NT$1M</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q8_5">
+                            <input type="radio" name="q8" id="q8_5" value="5" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Depends on the subsidy</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q1: Industry — Step 4 -->
+            <div class="q-step d-none" data-step="4" data-qname="q1">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">4</span>What is your company's industry?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Different industries qualify for different grant programs</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q1_1">
+                            <input type="radio" name="q1" id="q1_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Manufacturing</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q1_2">
+                            <input type="radio" name="q1" id="q1_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Services (F&B, Retail, Beauty, etc.)</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q1_3">
+                            <input type="radio" name="q1" id="q1_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>E-commerce / Retail</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q1_4">
+                            <input type="radio" name="q1" id="q1_4" value="4" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Technology / Software</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q1_5">
+                            <input type="radio" name="q1" id="q1_5" value="5" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Healthcare / Biotech</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q1_6">
+                            <input type="radio" name="q1" id="q1_6" value="6" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Construction / Real Estate</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q1_7">
+                            <input type="radio" name="q1" id="q1_7" value="7" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Other</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q2: Size — Step 5 -->
+            <div class="q-step d-none" data-step="5" data-qname="q2">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">5</span>How many employees does your company have?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>SME criteria include capital of at most NT$100M OR fewer than 200 regular employees; each program has additional conditions</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q2_1">
+                            <input type="radio" name="q2" id="q2_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>1 - 5</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q2_2">
+                            <input type="radio" name="q2" id="q2_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>6 - 20</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q2_3">
+                            <input type="radio" name="q2" id="q2_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>21 - 50</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q2_4">
+                            <input type="radio" name="q2" id="q2_4" value="4" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>51 - 200</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q2_5">
+                            <input type="radio" name="q2" id="q2_5" value="5" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>200+</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q4: Revenue — Step 6 -->
+            <div class="q-step d-none" data-step="6" data-qname="q4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">6</span>What is your approximate annual revenue?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Grant caps follow each program, eligible budget and matching-fund rules, not a universal percentage of revenue</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q4_1">
+                            <input type="radio" name="q4" id="q4_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Under NT$5M</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q4_2">
+                            <input type="radio" name="q4" id="q4_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>NT$5M - NT$30M</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q4_3">
+                            <input type="radio" name="q4" id="q4_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>NT$30M - NT$100M</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q4_4">
+                            <input type="radio" name="q4" id="q4_4" value="4" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>NT$100M - NT$500M</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q4_5">
+                            <input type="radio" name="q4" id="q4_5" value="5" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Over NT$500M</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q3: Years — Step 7 -->
+            <div class="q-step d-none" data-step="7" data-qname="q3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">7</span>How long has your company been established?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Establishment-age requirements vary by program; the current Taipei AI call requires at least one year</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q3_1">
+                            <input type="radio" name="q3" id="q3_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Less than 1 year</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q3_2">
+                            <input type="radio" name="q3" id="q3_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>1 - 3 years</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q3_3">
+                            <input type="radio" name="q3" id="q3_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>3 - 10 years</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q3_4">
+                            <input type="radio" name="q3" id="q3_4" value="4" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Over 10 years</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q5: Digital Level (Range) — Step 8 -->
+            <div class="q-step d-none" data-step="8" data-qname="q5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">8</span>What is your company's current level of digitalization?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Describe your current systems; a lower level of digitalization does not guarantee higher funding</p>
+                        <input type="range" class="form-range" name="q5" min="1" max="5" value="3" step="1">
+                        <div class="d-flex justify-content-between mt-2">
+                                                        <small class="range-label text-center" data-val="1" style="width:20%;">Almost none</small>
+                                                        <small class="range-label text-center" data-val="2" style="width:20%;">Basic office tools</small>
+                                                        <small class="range-label text-center fw-bold text-warning" data-val="3" style="width:20%;">Partially systematized</small>
+                                                        <small class="range-label text-center" data-val="4" style="width:20%;">Mostly digital</small>
+                                                        <small class="range-label text-center" data-val="5" style="width:20%;">Highly digital</small>
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9: Timeline — Step 9 -->
+            <div class="q-step d-none" data-step="9" data-qname="q9">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">9</span>How soon do you want to implement AI?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Check each official deadline; funds can be exhausted before closing. This assessment does not reserve a place or guarantee approval</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q9_1">
+                            <input type="radio" name="q9" id="q9_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Within 1 month</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q9_2">
+                            <input type="radio" name="q9" id="q9_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Within 3 months</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q9_3">
+                            <input type="radio" name="q9" id="q9_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Within 6 months</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q9_4">
+                            <input type="radio" name="q9" id="q9_4" value="4" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Just exploring for now</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q10: Previous Grant — Step 10 -->
+            <div class="q-step d-none" data-step="10" data-qname="q10">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4"><span class="badge bg-warning text-dark me-2">10</span>Have you ever applied for a government subsidy?</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>Prior grant history and duplicate-funding restrictions are checked under each official program</p>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q10_1">
+                            <input type="radio" name="q10" id="q10_1" value="1" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Yes, and it was approved</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q10_2">
+                            <input type="radio" name="q10" id="q10_2" value="2" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Yes, but it was rejected</span>
+                        </label>
+                                                <label class="assess-opt d-flex align-items-center gap-3 rounded-3 px-4 py-3 mb-2" for="q10_3">
+                            <input type="radio" name="q10" id="q10_3" value="3" class="visually-hidden">
+                            <span class="assess-opt-dot flex-shrink-0"></span>
+                            <span>Never applied</span>
+                        </label>
+                                            </div>
+                </div>
+            </div>
+
+            <!-- Q11: Contact Capture (optional) -->
+            <div class="q-step d-none" data-step="11">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-person-check-fill fs-1 text-warning"></i>
+                            <h4 class="fw-bold mt-2">One Last Step!</h4>
+                        <p class="small opacity-50 mb-3"><i class="bi bi-info-circle me-1"></i>We will send you a detailed assessment report by email (completely free)</p>
+                            <p class="opacity-75 small mb-0">Leave your contact info and we'll reach out with a personalized subsidy strategy (completely free).</p>
+                        </div>
+                        <div class="mb-3">
+                            <label for="lead-name" class="form-label fw-semibold">Name</label>
+                            <input type="text" id="lead-name" class="form-control" placeholder="John Smith">
+                        </div>
+                        <div class="mb-3">
+                            <label for="lead-company" class="form-label fw-semibold">Company Name</label>
+                            <input type="text" id="lead-company" class="form-control" placeholder="Acme Corp">
+                        </div>
+                        <div class="mb-3">
+                            <label for="lead-contact" class="form-label fw-semibold">Phone or Email</label>
+                            <input type="text" id="lead-contact" class="form-control" placeholder="+886-912-345-678 or name@company.com">
+                        </div>
+
+                        <!-- personal data consent notice -->
+                        <div class="mt-3 p-3 rounded" style="background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.3);">
+                            <div class="small d-flex align-items-start gap-2">
+                                <i class="bi bi-shield-lock-fill text-warning flex-shrink-0" style="font-size:1.1rem;"></i>
+                                <div>
+                                    <strong>Data Use Statement</strong>
+                                    <ul class="mb-0 mt-1 ps-3 opacity-75" style="font-size:0.85rem;">
+                                        <li>Your data is used only to send assessment reports and provide subsidy advisory</li>
+                                        <li>We will never sell, trade, or share your data with third parties</li>
+                                        <li>You may request data deletion at any time</li>
+                                    </ul>
+                                    <div class="mt-2" style="font-size:0.8rem;">
+                                        By submitting you confirm you have read and agreed to our                                        <a href="../../../en/privacy-policy/" target="_blank" rel="noopener noreferrer" class="text-warning fw-semibold">Privacy Policy</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal data notice (PDPA Art.8 minimum, shown before submit) -->
+            <div id="privacy-notice-bar" class="mt-3 mb-1 text-center" style="font-size:0.8rem;color:var(--hs-fg-dim);">
+                By submitting you agree that HurricaneSoft may collect the company information and contact details you provide, solely for subsidy assessment and follow-up service. See our                <a href="../../../en/privacy-policy/" target="_blank" rel="noopener noreferrer" style="color:var(--hs-accent);">Personal Data Protection Notice</a>.                <!-- TODO Phase 1: add full personal data disclosure and cross-border transfer clauses (after external legal review) -->
+            </div>
+
+            <!-- Nav Buttons: ids preserved -->
+            <div class="assessment-controls d-flex justify-content-between mt-4">
+                <button id="btn-prev" class="hs-btn hs-btn-ghost d-none">
+                    <i class="bi bi-arrow-left me-1"></i>Previous                </button>
+                <div class="ms-auto d-flex gap-2">
+                    <button id="btn-skip" class="btn btn-outline-secondary px-4 d-none">
+                        Skip, show my results                    </button>
+                    <button id="btn-next" class="hs-btn hs-btn-primary px-4">
+                        Next<i class="bi bi-arrow-right ms-1"></i>
+                    </button>
+                    <button id="btn-result" class="hs-btn hs-btn-primary d-none" style="padding: 14px 36px; font-size: 1rem;" data-next-label="Next">
+                        <i class="bi bi-check-circle me-2"></i>View Results                    </button>
+                </div>
+            </div>
+
+        </div>
+        <!-- /assess-question -->
+
+      </div>
+    </section>
+
+  </main>
+</div>
+<!-- /.hs-page -->
+
+<style>
+/* assessment option cards — adapted for hs dark theme */
+.assess-opt {
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.12);
+    transition: border-color 0.2s ease, background 0.2s ease;
+    color: var(--hs-fg-dim);
+    text-decoration: none;
+    background: rgba(255,255,255,0.02);
+}
+.assess-opt:hover {
+    border-color: var(--hs-accent);
+    background: rgba(255,194,74,0.06);
+    color: var(--hs-fg);
+}
+.assess-opt.is-selected {
+    border-color: var(--hs-accent);
+    background: rgba(255,194,74,0.12);
+    font-weight: 600;
+    color: var(--hs-fg);
+}
+.assess-opt-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.assess-opt.is-selected .assess-opt-dot {
+    background: var(--hs-accent);
+    border-color: var(--hs-accent);
+    box-shadow: 0 0 0 3px rgba(255,194,74,0.3);
+}
+/* question card bg integrated with hs-page dark theme */
+#assess-question .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--hs-hairline) !important;
+    border-radius: 16px !important;
+}
+#assess-question .card-body {
+    color: var(--hs-fg-dim);
+}
+#assess-question .card h4 {
+    color: var(--hs-fg);
+}
+#assess-question .text-muted {
+    color: var(--hs-fg-mute) !important;
+}
+/* range slider */
+#assess-question .form-range::-webkit-slider-thumb {
+    background: var(--hs-accent);
+}
+#assess-question .form-control {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--hs-hairline);
+    color: var(--hs-fg);
+    border-radius: 8px;
+}
+#assess-question .form-control::placeholder {
+    color: var(--hs-fg-mute);
+}
+/* step fade-in animation */
+.q-step { animation: fadeSlideIn 0.2s ease; }
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* btn-skip link style */
+#btn-skip {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    border: none;
+    background: none;
+    text-decoration: underline;
+    padding: 0.25rem 0.5rem;
+    color: var(--hs-fg-dim);
+}
+#btn-skip:hover { opacity: 1; }
+/* progress bar */
+.progress { background: rgba(255,255,255,0.08); }
+/* mobile responsive */
+@media (max-width: 768px) {
+    .assessment-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    .assessment-controls > .ms-auto {
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+    .assessment-controls .hs-btn {
+        white-space: normal;
+    }
+    .assess-opt {
+        min-height: 48px;
+        font-size: 16px;
+    }
+    #assess-question .card-body {
+        padding: 16px !important;
+    }
+    .q-step h4 {
+        font-size: 1.1rem;
+    }
+}
+/* ── light mode overrides：原樣式皆 dark-only hardcode，light 下白線邊框/白點/
+   透明背景全隱形，整個問卷互動壞掉。此頁 inline style 只在本頁載入故 body.light
+   .progress 不外洩。amber 用 light accent 靜態值 #d97706=rgb(217,119,6)。 ── */
+body.light .assess-opt {
+    border-color: rgba(15,23,42,0.18);
+    background: rgba(15,23,42,0.02);
+    color: var(--hs-fg-dim);
+}
+body.light .assess-opt:hover {
+    border-color: var(--hs-accent);
+    background: rgba(217,119,6,0.06);
+    color: var(--hs-fg);
+}
+body.light .assess-opt.is-selected {
+    border-color: var(--hs-accent);
+    background: rgba(217,119,6,0.10);
+    color: var(--hs-fg);
+}
+body.light .assess-opt-dot {
+    border-color: rgba(15,23,42,0.30);
+}
+body.light .assess-opt.is-selected .assess-opt-dot {
+    background: var(--hs-accent);
+    border-color: var(--hs-accent);
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.20);
+}
+body.light #assess-question .card {
+    background: #ffffff;
+    border-color: rgba(15,23,42,0.12) !important;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+}
+body.light #assess-question .form-control {
+    background: #f8fafc;
+    border-color: rgba(15,23,42,0.18);
+    color: var(--hs-fg);
+}
+body.light .progress {
+    background: rgba(15,23,42,0.10);
+}
+/* 隱私聲明列連結：inline 用 --hs-accent(dark 金 #ffc24a)，light 提到 --hs-accent-text(#b45309
+   ~4.6:1 AA)。--hs-accent-text 只定義在 body.light 故不能 inline（dark 會 invalid）；!important 蓋 inline。 */
+body.light #privacy-notice-bar a { color: var(--hs-accent-text) !important; }
+</style>
+
+      <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../../en/squid/">
+                <img src="../../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../../en/lobsterfarm/">
+                <img src="../../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../../en/anemone/">
+                <img src="../../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../../en/nautilus/">
+                <img src="../../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../../en/localids/">
+                <img src="../../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../../en/ai-cad/">
+                <img src="../../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../../en/conch/">
+                <img src="../../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../../en/abacus/">
+                <img src="../../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../../en/tianji/">
+                <img src="../../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../../en/about/">About Us</a></li>
+            <li><a href="../../../en/education/">Triton — Education</a></li>
+            <li><a href="../../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../../ai-subsidy/assessment/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../js/theme-toggle.js?v=1798183173"></script>
+
+    <!-- Bootstrap JS（舊版 Bootstrap navbar / modal / collapse 頁面依賴；redesign 頁不需要，省 ~80KB） -->
+        <script src="../../../js/bootstrap.bundle.min.js" defer></script>
+    
+    <script src="../../../js/hs-nav.js?v=1798183173"></script><script src="../../../js/ai-subsidy-assessment.js?v=1798183173"></script>
+    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
+    <!-- anemone widget omitted in static preview --></body>
+
+</html>

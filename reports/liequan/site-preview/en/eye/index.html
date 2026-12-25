@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="eye is a developer CLI for blast radius analysis, breaking change detection, dead code scanning, and cross-repo symbol indexing. Supports 10 languages.">
+    <meta name="keywords" content="eye CLI, blast radius, breaking changes, dead code, code analysis, developer tool, HurricaneSoft">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/eye">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/eye">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/eye">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/eye">
+
+    <title>eye CLI — Code Impact Analysis Tool | HurricaneSoft</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="eye CLI — Code Impact Analysis Tool | HurricaneSoft">
+    <meta property="og:description" content="eye is a developer CLI for blast radius analysis, breaking change detection, dead code scanning, and cross-repo symbol indexing. Supports 10 languages.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/eye">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="eye CLI — Code Impact Analysis Tool | HurricaneSoft">
+    <meta name="twitter:description" content="eye is a developer CLI for blast radius analysis, breaking change detection, dead code scanning, and cross-repo symbol indexing. Supports 10 languages.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "eye CLI — Code Impact Analysis Tool | HurricaneSoft",
+                    "item": "https://www.hurricanesoft.com.tw/en/eye"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "eye CLI",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Linux, Windows",
+    "url": "https://www.hurricanesoft.com.tw/en/eye",
+    "description": "eye is a developer CLI for blast radius analysis, breaking change detection, dead code scanning, and cross-repo symbol indexing. Supports 10 languages.",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    },
+    "featureList": [
+        "Blast Radius Analysis",
+        "Breaking Changes Detection",
+        "Dead Code Scanner",
+        "Cross-Repo Index",
+        "MCP Server",
+        "CSS/SCSS Support"
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+            <!-- ===== redesign-v2 announcement bar ===== -->
+        <div id="rd-ann" class="ann-shimmer text-[#1a0a00] sticky top-0 z-50 border-b border-black/10">
+      <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-3 text-sm relative">
+        <div class="text-center font-medium">
+                      <span class="hidden sm:inline">⚙️ Software factory · Dev &amp; business-process automation · Squid / Pipeline / OpenClaw, ready to use</span>
+            <span class="sm:hidden">⚙️ Software factory · Process automation</span>
+            <a href="../../en/about/#contact" class="ml-2 underline underline-offset-2 font-semibold hover:text-black">[Free Consultation →]</a>
+                  </div>
+        <button id="rd-ann-close" aria-label="dismiss" class="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md hover:bg-black/10 flex items-center justify-center text-base">
+          <i class="bi bi-x-lg text-xs"></i>
+        </button>
+      </div>
+    </div>
+        <!-- ===== redesign-v2 NAVBAR ===== -->
+    <header id="rd-nav" class="z-40">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between">
+        <a href="../../en/" class="flex items-center gap-2 font-bold text-lg whitespace-nowrap shrink-0 no-underline" style="text-decoration:none;color:inherit;">
+          <span class="w-8 h-8 inline-flex items-center justify-center shrink-0" style="color:#8ec5c0;">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HurricaneSoft logo" style="width:100%;height:100%;display:block;overflow:visible;">
+              <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+              </g>
+            </svg>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span>HurricaneSoft</span>
+            <small class="block text-[10px] text-[#8ec5c0] tracking-widest font-normal mt-0.5">HURRICANESOFT</small>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium">
+                    <!-- Both locales share deliberate discovery destinations. -->
+          <!-- WQ-07 導覽收斂：主列只留客戶任務四類（服務／案例／價格／專案評估 CTA）；
+               產品頁面連結全數收進 footer 與各服務頁內文 -->
+          <div class="rd-nav-dropdown">
+            <button class="px-3 py-2 rounded-lg hover:text-amber-500 inline-flex items-center gap-1 bg-transparent border-0" style="cursor:pointer;color:inherit;background:transparent;">Services <i class="bi bi-chevron-down text-[10px]"></i></button>
+            <div class="rd-menu">
+              <a href="../../en/services/"><i class="bi bi-grid text-slate-500"></i> Services</a>
+              <a href="../../en/services/software-ai-development/"><i class="bi bi-code-slash text-amber-500"></i> Software & AI Development</a>
+              <a href="../../en/services/automated-growth-marketing/"><i class="bi bi-funnel text-cyan-500"></i> Automated Growth Marketing</a>
+              <a href="../../en/services/ai-video-production/"><i class="bi bi-camera-video text-purple-500"></i> AI Video Production (Planning)</a>
+              <a href="../../en/platform/"><i class="bi bi-grid-1x2 text-emerald-500"></i> Enterprise Digital Infrastructure (Planning)</a>
+            </div>
+          </div>
+
+          <a href="../../en/cases/" class="px-3 py-2 rounded-lg hover:text-amber-500" style="text-decoration:none;color:inherit;">Case Studies</a>
+          <a href="../../en/pricing/" class="px-3 py-2 rounded-lg hover:text-amber-500" style="text-decoration:none;color:inherit;">Pricing</a>
+          <a href="../../en/about/" class="px-3 py-2 rounded-lg hover:text-amber-500" style="text-decoration:none;color:inherit;">About</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="rd-theme-toggle" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars-fill icon-sun text-amber-300 text-sm"></i>
+            <i class="bi bi-sun-fill icon-moon text-amber-500 text-sm"></i>
+          </button>
+          <a href="../../en/project-assessment/" class="hidden sm:inline-flex rd-btn rd-btn-amber !py-2 !px-3.5 text-sm">Free Project Assessment</a>
+                    <a href="../../eye/" class="hidden xl:inline-flex rd-btn rd-btn-outline !py-2 !px-3.5 text-sm">繁體中文</a>
+                    <button id="rd-menu-btn" aria-expanded="false" aria-controls="rd-mobile-menu" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-lg border border-soft flex items-center justify-center bg-transparent">
+            <i class="bi bi-list text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="rd-mobile-menu" class="rd-mobile-menu hidden-m lg:hidden border-t border-soft" style="border-top:1px solid rgba(15,23,42,0.08);">
+        <div class="max-w-7xl mx-auto px-4 py-4 grid gap-1 text-sm">
+          <a href="../../en/" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">Home</a>
+                    <!-- Same explicit destinations as desktop, in both locales. -->
+          <details><summary class="py-2 px-3 rounded-md cursor-pointer hover:bg-black/5 dark:hover:bg-white/5">Services</summary>
+            <div class="pl-4 grid gap-1 py-1">
+              <a href="../../en/services/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">Services</a>
+              <a href="../../en/services/software-ai-development/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">Software & AI Development</a>
+              <a href="../../en/services/automated-growth-marketing/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">Automated Growth Marketing</a>
+              <a href="../../en/services/ai-video-production/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">AI Video Production (Planning)</a>
+              <a href="../../en/platform/" class="py-1.5 px-3 rounded hover:text-amber-500" style="text-decoration:none;color:inherit;">Enterprise Digital Infrastructure (Planning)</a>
+            </div></details>
+          <a href="../../en/cases/" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">Case Studies</a>
+          <a href="../../en/pricing/" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">Pricing</a>
+          <a href="../../en/about/" class="py-2 px-3 rounded-md hover:bg-black/5 dark:hover:bg-white/5" style="text-decoration:none;color:inherit;">About</a>
+          <div class="grid grid-cols-2 gap-2 pt-3">
+            <a href="../../en/project-assessment/" class="rd-btn rd-btn-amber">Free Project Assessment</a>
+                        <a href="../../eye/" class="rd-btn rd-btn-outline">繁體中文</a>
+                      </div>
+        </div>
+      </div>
+    </header>
+    
+<style>
+/* ── Page-level custom props ──────────────────────────────── */
+.eye-page {
+  --eye-amber:      #f59e0b;
+  --eye-amber-dim:  rgba(245,158,11,0.15);
+  --eye-amber-ring: rgba(245,158,11,0.30);
+  --eye-purple:     #a78bfa;
+  --eye-green:      #4ade80;
+  --eye-term-bg:    #0d1117;
+  --eye-term-bg-l:  #1a1f2e;
+  --eye-card-bg:    rgba(255,255,255,0.03);
+  --eye-card-bd:    rgba(255,255,255,0.08);
+}
+body.light .eye-page {
+  --eye-card-bg:  rgba(15,23,42,0.02);
+  --eye-card-bd:  rgba(15,23,42,0.09);
+  --eye-term-bg:  #1a1f2e;
+  --eye-term-bg-l:#1a1f2e;
+}
+
+/* ── Layout helpers ───────────────────────────────────────── */
+.eye-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.eye-section { padding: 80px 0; }
+.eye-section-alt { padding: 80px 0; background: rgba(255,255,255,0.015); }
+body.light .eye-section-alt { background: rgba(15,23,42,0.025); }
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.eye-hero {
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.eye-hero-glow-a {
+  position: absolute; top: -100px; left: -180px;
+  width: 640px; height: 640px;
+  background: radial-gradient(circle, rgba(245,158,11,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.eye-hero-glow-b {
+  position: absolute; bottom: -60px; right: -120px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.eye-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--eye-amber);
+  margin-bottom: 24px;
+}
+.eye-logo-box {
+  width: 72px; height: 72px; flex-shrink: 0;
+  background: var(--eye-amber-dim);
+  border: 1px solid var(--eye-amber-ring);
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.eye-h1 {
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 900; letter-spacing: -0.025em; line-height: 1.05;
+  color: var(--hs-fg); margin: 0;
+}
+.eye-version-badge {
+  display: inline-block;
+  font-size: 12px; font-weight: 800;
+  background: var(--eye-amber); color: #000;
+  padding: 3px 10px; border-radius: 6px; letter-spacing: .05em;
+  vertical-align: middle;
+}
+.eye-tagline {
+  font-size: 19px; color: var(--hs-fg-dim); line-height: 1.7;
+  max-width: 620px; margin: 20px 0 36px;
+}
+.eye-cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.eye-btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--eye-amber); color: #000;
+  font-size: 15px; font-weight: 700; padding: 13px 28px;
+  border-radius: 10px; text-decoration: none;
+  transition: opacity .2s, transform .2s;
+}
+.eye-btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+.eye-btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  border: 1px solid var(--eye-amber-ring);
+  color: var(--hs-fg);
+  font-size: 15px; font-weight: 600; padding: 12px 26px;
+  border-radius: 10px; text-decoration: none;
+  transition: border-color .2s, background .2s;
+}
+.eye-btn-secondary:hover {
+  border-color: var(--eye-amber);
+  background: var(--eye-amber-dim);
+}
+
+/* ── Stats row ────────────────────────────────────────────── */
+.eye-stats-row {
+  display: flex; flex-wrap: wrap; gap: 40px;
+  margin-top: 60px; padding-top: 40px;
+  border-top: 1px solid var(--eye-card-bd);
+}
+.eye-stat-num { font-size: 42px; font-weight: 900; line-height: 1; color: var(--eye-amber); }
+.eye-stat-num.purple { color: var(--eye-purple); }
+.eye-stat-lbl { font-size: 13px; color: var(--hs-fg-dim); margin-top: 5px; }
+
+/* ── Feature grid ─────────────────────────────────────────── */
+.eye-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.eye-feat-card {
+  background: var(--eye-card-bg);
+  border: 1px solid var(--eye-card-bd);
+  border-radius: 16px; padding: 28px 26px;
+  transition: border-color .2s, transform .2s;
+}
+.eye-feat-card:hover {
+  border-color: var(--eye-amber-ring);
+  transform: translateY(-2px);
+}
+.eye-feat-icon {
+  width: 46px; height: 46px;
+  background: var(--eye-amber-dim);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.eye-feat-title {
+  font-size: 16px; font-weight: 700; color: var(--hs-fg);
+  margin: 0 0 10px;
+}
+.eye-feat-desc {
+  font-size: 13px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;
+}
+.eye-feat-cmd {
+  display: inline-block; margin-top: 12px;
+  font-size: 11px; font-family: monospace;
+  color: var(--eye-amber);
+  background: var(--eye-amber-dim);
+  padding: 3px 9px; border-radius: 5px;
+}
+
+/* ── Language badges ──────────────────────────────────────── */
+.eye-lang-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.eye-lang-badge {
+  font-size: 13px; font-weight: 600;
+  padding: 6px 14px; border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: var(--hs-fg);
+}
+body.light .eye-lang-badge {
+  background: rgba(15,23,42,0.04);
+  border-color: rgba(15,23,42,0.12);
+}
+.eye-lang-badge.hl { border-color: var(--eye-amber-ring); color: var(--eye-amber); }
+
+/* ── Terminal block ───────────────────────────────────────── */
+.eye-terminal {
+  background: var(--eye-term-bg);
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+body.light .eye-terminal { border-color: rgba(15,23,42,0.14); }
+.eye-term-titlebar {
+  background: rgba(255,255,255,0.04);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+body.light .eye-term-titlebar { background: rgba(15,23,42,0.06); border-bottom-color: rgba(15,23,42,0.08); }
+.eye-term-dot { width: 12px; height: 12px; border-radius: 50%; }
+.eye-term-body { padding: 24px 28px; overflow-x: auto; }
+.eye-term-body pre {
+  margin: 0; font-size: 13.5px; line-height: 2;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  color: #c9d1d9;
+  white-space: pre;
+}
+.eye-term-body .t-prompt { color: #79c0ff; }
+.eye-term-body .t-cmd    { color: #e3b341; font-weight: 600; }
+.eye-term-body .t-arg    { color: #a5d6ff; }
+.eye-term-body .t-comment{ color: #6a737d; font-style: italic; }
+
+/* ── Platform / download ──────────────────────────────────── */
+.eye-plat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px; margin-top: 24px;
+}
+.eye-plat-card {
+  background: var(--eye-card-bg);
+  border: 1px solid var(--eye-card-bd);
+  border-radius: 12px; padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.eye-plat-icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--eye-amber-dim); border-radius: 9px;
+}
+.eye-plat-name { font-size: 14px; font-weight: 700; color: var(--hs-fg); }
+.eye-plat-sub  { font-size: 12px; color: var(--hs-fg-dim); margin-top: 2px; }
+
+/* ── Pricing row ──────────────────────────────────────────── */
+.eye-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px; margin-top: 32px;
+}
+.eye-pricing-card {
+  background: var(--eye-card-bg);
+  border: 1px solid var(--eye-card-bd);
+  border-radius: 16px; padding: 30px 26px;
+}
+.eye-pricing-card.featured {
+  border-color: var(--eye-amber-ring);
+  background: var(--eye-amber-dim);
+}
+.eye-pricing-tier { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--eye-amber); margin-bottom: 10px; }
+.eye-pricing-price { font-size: 32px; font-weight: 900; color: var(--hs-fg); line-height: 1; }
+.eye-pricing-unit  { font-size: 13px; color: var(--hs-fg-dim); margin-top: 4px; }
+.eye-pricing-list  { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 9px; }
+.eye-pricing-list li { font-size: 13px; color: var(--hs-fg-dim); display: flex; align-items: flex-start; gap: 8px; }
+.eye-pricing-list li i { color: var(--eye-green); flex-shrink: 0; margin-top: 2px; }
+
+/* ── Footer CTA ───────────────────────────────────────────── */
+.eye-footer-cta {
+  text-align: center; padding: 90px 0;
+}
+.eye-footer-cta-card {
+  background: var(--eye-card-bg);
+  border: 1px solid var(--eye-card-bd);
+  border-radius: 20px; padding: 56px 40px;
+  max-width: 680px; margin: 0 auto;
+}
+.eye-footer-cta h2 {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 800; color: var(--hs-fg); margin: 0 0 14px;
+}
+.eye-footer-cta p { color: var(--hs-fg-dim); font-size: 16px; margin: 0 0 32px; }
+
+/* ── Section headings ─────────────────────────────────────── */
+.eye-section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--eye-amber); margin-bottom: 10px;
+}
+.eye-section-h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800; color: var(--hs-fg);
+  margin: 0 0 12px; letter-spacing: -0.015em;
+}
+.eye-section-sub {
+  font-size: 15px; color: var(--hs-fg-dim); line-height: 1.7;
+  max-width: 640px; margin: 0;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .eye-feat-grid    { grid-template-columns: 1fr; }
+  .eye-pricing-grid { grid-template-columns: 1fr; }
+  .eye-plat-grid    { grid-template-columns: 1fr 1fr; }
+  .eye-stats-row    { gap: 28px; }
+  .eye-footer-cta-card { padding: 40px 24px; }
+  .eye-cta-row      { flex-direction: column; align-items: flex-start; }
+  .eye-term-body    { padding: 16px 18px; }
+  .eye-term-body pre{ font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .eye-plat-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div id="site-navbar" data-active="products"></div>
+
+<div class="hs-page eye-page">
+<main>
+
+  <!-- ======================================================== -->
+  <!-- Hero                                                      -->
+  <!-- ======================================================== -->
+  <section class="eye-hero">
+    <div class="eye-hero-glow-a"></div>
+    <div class="eye-hero-glow-b"></div>
+    <div class="eye-wrap" style="position:relative;">
+
+      <div class="eye-eyebrow">
+        <i class="bi bi-terminal-fill" style="font-size:13px;"></i>
+        Developer Tool      </div>
+
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap;">
+        <div class="eye-logo-box">
+          <i class="bi bi-eye-fill" style="font-size:32px;color:var(--eye-amber);"></i>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <h1 class="eye-h1">eye CLI</h1>
+            <span class="eye-version-badge">v0.17.0</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="eye-tagline">
+        Know exactly what breaks before you push. Blast radius analysis, breaking change detection, dead code scanning, and cross-repo symbol indexing — all in one CLI.      </p>
+
+      <div class="eye-cta-row">
+        <a href="../../en/products/#eye-download" class="eye-btn-primary">
+          <i class="bi bi-download"></i>
+          Download — Free 14-Day Trial        </a>
+        <a href="mailto:service@hurricanesoft.com.tw?subject=eye%20CLI%20inquiry"
+           class="eye-btn-secondary">
+          <i class="bi bi-envelope"></i>
+          Contact Us        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="eye-stats-row">
+        <div>
+          <div class="eye-stat-num">10</div>
+          <div class="eye-stat-lbl">Languages Supported</div>
+        </div>
+        <div>
+          <div class="eye-stat-num purple">4</div>
+          <div class="eye-stat-lbl">Platforms</div>
+        </div>
+        <div>
+          <div class="eye-stat-num" style="color:var(--eye-green);">14</div>
+          <div class="eye-stat-lbl">Day Free Trial</div>
+        </div>
+        <div>
+          <div class="eye-stat-num" style="color:var(--eye-purple);">6</div>
+          <div class="eye-stat-lbl">Core Features</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 6 Core Features                                           -->
+  <!-- ======================================================== -->
+  <section class="eye-section-alt">
+    <div class="eye-wrap">
+      <div class="eye-section-label">Features</div>
+      <h2 class="eye-section-h2">Everything you need to refactor safely</h2>
+      <p class="eye-section-sub">
+        Six focused capabilities, built for the moments right before you change something important.      </p>
+
+      <div class="eye-feat-grid" style="margin-top:40px;">
+
+                <div class="eye-feat-card">
+          <div class="eye-feat-icon">
+            <i class="bi bi-broadcast" style="font-size:22px;color:var(--eye-amber);"></i>
+          </div>
+          <h3 class="eye-feat-title">Blast Radius Analysis</h3>
+          <p class="eye-feat-desc">Run <code>eye &lt;file&gt;:&lt;symbol&gt;</code> to trace every caller and importer of any symbol across the codebase. Output in JSON or human-readable format.</p>
+          <span class="eye-feat-cmd">eye src/api.ts:handleRequest</span>
+        </div>
+                <div class="eye-feat-card">
+          <div class="eye-feat-icon">
+            <i class="bi bi-lightning-charge" style="font-size:22px;color:var(--eye-amber);"></i>
+          </div>
+          <h3 class="eye-feat-title">Breaking Changes Detection</h3>
+          <p class="eye-feat-desc">Run <code>eye breaking-changes</code> to detect function-signature breakages between two git refs before they reach production.</p>
+          <span class="eye-feat-cmd">eye breaking-changes main HEAD</span>
+        </div>
+                <div class="eye-feat-card">
+          <div class="eye-feat-icon">
+            <i class="bi bi-trash3" style="font-size:22px;color:var(--eye-amber);"></i>
+          </div>
+          <h3 class="eye-feat-title">Dead Code Scanner</h3>
+          <p class="eye-feat-desc">Run <code>eye dead-code</code> to find exported symbols with zero consumers. CSS mode scans directly without a database.</p>
+          <span class="eye-feat-cmd">eye dead-code --format json</span>
+        </div>
+                <div class="eye-feat-card">
+          <div class="eye-feat-icon">
+            <i class="bi bi-diagram-3" style="font-size:22px;color:var(--eye-amber);"></i>
+          </div>
+          <h3 class="eye-feat-title">Cross-Repo Index</h3>
+          <p class="eye-feat-desc">Use <code>eye registry build</code> to scan an entire Gitea org and build a SQLite index. Query symbol dependencies across repos with <code>eye registry query</code>.</p>
+          <span class="eye-feat-cmd">eye registry build --org hurricanesoft</span>
+        </div>
+                <div class="eye-feat-card">
+          <div class="eye-feat-icon">
+            <i class="bi bi-robot" style="font-size:22px;color:var(--eye-amber);"></i>
+          </div>
+          <h3 class="eye-feat-title">MCP Server</h3>
+          <p class="eye-feat-desc">Launch <code>eye-mcp</code> to expose <code>blast_radius</code> and <code>explain_callers</code> tools via the MCP protocol. AI agents like Claude Code automatically know the impact scope before refactoring.</p>
+          <span class="eye-feat-cmd">eye-mcp</span>
+        </div>
+                <div class="eye-feat-card">
+          <div class="eye-feat-icon">
+            <i class="bi bi-filetype-css" style="font-size:22px;color:var(--eye-amber);"></i>
+          </div>
+          <h3 class="eye-feat-title">Full CSS/SCSS Support</h3>
+          <p class="eye-feat-desc">CSS classes, CSS variables, <code>cn()</code>/<code>clsx()</code>, <code>@keyframes</code>, <code>@mixin</code>, and <code>%placeholder</code> are all blast-radius-aware. Accumulated across v0.15–v0.17.</p>
+          <span class="eye-feat-cmd">eye styles/theme.css:--hs-accent</span>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- Language Support                                          -->
+  <!-- ======================================================== -->
+  <section class="eye-section">
+    <div class="eye-wrap">
+      <div class="eye-section-label">Language Support</div>
+      <h2 class="eye-section-h2">
+        10 languages, one tool      </h2>
+      <p class="eye-section-sub">
+        eye understands the import and call semantics of each language natively — no plugin configuration required.      </p>
+
+      <div class="eye-lang-row">
+                <span class="eye-lang-badge hl">Python</span>
+                <span class="eye-lang-badge hl">TypeScript</span>
+                <span class="eye-lang-badge ">JavaScript</span>
+                <span class="eye-lang-badge hl">Go</span>
+                <span class="eye-lang-badge ">C#</span>
+                <span class="eye-lang-badge ">Swift</span>
+                <span class="eye-lang-badge ">PHP</span>
+                <span class="eye-lang-badge ">Java</span>
+                <span class="eye-lang-badge ">Rust</span>
+                <span class="eye-lang-badge hl">CSS / SCSS</span>
+              </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- CLI Commands — Terminal showcase                          -->
+  <!-- ======================================================== -->
+  <section class="eye-section-alt">
+    <div class="eye-wrap">
+      <div class="eye-section-label">CLI Reference</div>
+      <h2 class="eye-section-h2">
+        Simple commands, powerful insights      </h2>
+      <p class="eye-section-sub" style="margin-bottom:32px;">
+        All eye capabilities are exposed as clean CLI subcommands.      </p>
+
+      <div class="eye-terminal">
+        <div class="eye-term-titlebar">
+          <span class="eye-term-dot" style="background:#ff5f57;"></span>
+          <span class="eye-term-dot" style="background:#ffbd2e;"></span>
+          <span class="eye-term-dot" style="background:#28ca41;"></span>
+          <span style="font-size:12px;color:rgba(255,255,255,0.4);margin-left:8px;">Terminal</span>
+        </div>
+        <div class="eye-term-body">
+<pre><span class="t-comment"># Blast radius — trace all callers of a symbol</span>
+<span class="t-prompt">$</span> <span class="t-cmd">eye</span> <span class="t-arg">src/auth/token.ts:verifyToken</span>
+
+<span class="t-comment"># Analyse staged changes before commit</span>
+<span class="t-prompt">$</span> <span class="t-cmd">eye</span> <span class="t-arg">detect-changes --staged</span>
+
+<span class="t-comment"># Detect API breaking changes between two refs</span>
+<span class="t-prompt">$</span> <span class="t-cmd">eye</span> <span class="t-arg">breaking-changes main HEAD</span>
+
+<span class="t-comment"># Find dead code — exported symbols with zero consumers</span>
+<span class="t-prompt">$</span> <span class="t-cmd">eye</span> <span class="t-arg">dead-code</span>
+
+<span class="t-comment"># Build cross-repo symbol index for a Gitea org</span>
+<span class="t-prompt">$</span> <span class="t-cmd">eye</span> <span class="t-arg">registry build</span>
+
+<span class="t-comment"># Expand multi-hop call chain for a symbol</span>
+<span class="t-prompt">$</span> <span class="t-cmd">eye</span> <span class="t-arg">explain UserService</span>
+
+<span class="t-comment"># Start MCP server for AI agent integration</span>
+<span class="t-prompt">$</span> <span class="t-cmd">eye-mcp</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- Platforms & Download                                      -->
+  <!-- ======================================================== -->
+  <section class="eye-section">
+    <div class="eye-wrap">
+      <div class="eye-section-label">Download</div>
+      <h2 class="eye-section-h2">
+        Platform support      </h2>
+      <p class="eye-section-sub">
+        Prebuilt binaries for macOS and Linux. No Windows build — eye depends on ripgrep which is not yet ported to Windows.      </p>
+
+      <div class="eye-plat-grid">
+                <div class="eye-plat-card">
+          <div class="eye-plat-icon">
+            <i class="bi bi-apple" style="font-size:18px;color:var(--eye-amber);"></i>
+          </div>
+          <div>
+            <div class="eye-plat-name">macOS Apple Silicon</div>
+            <div class="eye-plat-sub">ARM64</div>
+          </div>
+        </div>
+                <div class="eye-plat-card">
+          <div class="eye-plat-icon">
+            <i class="bi bi-apple" style="font-size:18px;color:var(--eye-amber);"></i>
+          </div>
+          <div>
+            <div class="eye-plat-name">macOS Intel</div>
+            <div class="eye-plat-sub">x64</div>
+          </div>
+        </div>
+                <div class="eye-plat-card">
+          <div class="eye-plat-icon">
+            <i class="bi bi-terminal-fill" style="font-size:18px;color:var(--eye-amber);"></i>
+          </div>
+          <div>
+            <div class="eye-plat-name">Linux ARM64</div>
+            <div class="eye-plat-sub">aarch64</div>
+          </div>
+        </div>
+                <div class="eye-plat-card">
+          <div class="eye-plat-icon">
+            <i class="bi bi-terminal-fill" style="font-size:18px;color:var(--eye-amber);"></i>
+          </div>
+          <div>
+            <div class="eye-plat-name">Linux x64</div>
+            <div class="eye-plat-sub">amd64</div>
+          </div>
+        </div>
+              </div>
+
+      <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+        <a href="../../en/products/#eye-download" class="eye-btn-primary">
+          <i class="bi bi-download"></i>
+          Go to Download Page        </a>
+        <span style="font-size:13px;color:var(--hs-fg-dim);">
+          <i class="bi bi-info-circle" style="font-size:13px;"></i>
+          v0.17.0 tarballs available for macOS &amp; Linux        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- Pricing                                                   -->
+  <!-- ======================================================== -->
+  <section class="eye-section-alt">
+    <div class="eye-wrap">
+      <div class="eye-section-label">Pricing</div>
+      <h2 class="eye-section-h2">
+        Start free, stay free for small teams      </h2>
+      <p class="eye-section-sub">
+        14-day full-feature trial, no credit card required. After trial ends, choose the plan that fits you.      </p>
+
+      <div class="eye-pricing-grid">
+
+        <!-- Trial -->
+        <div class="eye-pricing-card featured">
+          <div class="eye-pricing-tier">Free Trial</div>
+          <div class="eye-pricing-price">14 Days</div>
+          <div class="eye-pricing-unit">Full feature access · No credit card</div>
+          <ul class="eye-pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i>All 6 core features unlocked</li>
+            <li><i class="bi bi-check-circle-fill"></i>MCP Server included</li>
+            <li><i class="bi bi-check-circle-fill"></i>Expires automatically after 14 days</li>
+            <li><i class="bi bi-check-circle-fill"></i>No account required</li>
+          </ul>
+        </div>
+
+        <!-- Free tier -->
+        <div class="eye-pricing-card">
+          <div class="eye-pricing-tier">Free</div>
+          <div class="eye-pricing-price">$0</div>
+          <div class="eye-pricing-unit">After trial · Forever</div>
+          <ul class="eye-pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i>10 queries per day</li>
+            <li><i class="bi bi-check-circle-fill"></i>All features accessible</li>
+            <li><i class="bi bi-check-circle-fill"></i>Single repository</li>
+          </ul>
+        </div>
+
+        <!-- Paid -->
+        <div class="eye-pricing-card">
+          <div class="eye-pricing-tier">Paid License</div>
+          <div class="eye-pricing-price">Contact Us</div>
+          <div class="eye-pricing-unit">Unlimited · Team & Enterprise</div>
+          <ul class="eye-pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i>Unlimited queries</li>
+            <li><i class="bi bi-check-circle-fill"></i>Cross-repo registry (multi-repo)</li>
+            <li><i class="bi bi-check-circle-fill"></i>MCP Server + CI/CD integration</li>
+            <li><i class="bi bi-check-circle-fill"></i>Priority support</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- Footer CTA                                                -->
+  <!-- ======================================================== -->
+  <section class="eye-footer-cta">
+    <div class="eye-wrap">
+      <div class="eye-footer-cta-card">
+        <h2>
+          Ready to see your blast radius?        </h2>
+        <p>
+          Download eye and start your 14-day free trial today. No credit card, no account — just unzip and run.        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+          <a href="../../en/products/#eye-download" class="eye-btn-primary">
+            <i class="bi bi-download"></i>
+            Download eye          </a>
+          <a href="mailto:service@hurricanesoft.com.tw?subject=eye%20CLI%20trial%20request"
+             class="eye-btn-secondary">
+            <i class="bi bi-envelope"></i>
+            Apply for Trial          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+      <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/squid/">
+                <img src="../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/lobsterfarm/">
+                <img src="../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../en/anemone/">
+                <img src="../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../en/nautilus/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../en/localids/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../en/ai-cad/">
+                <img src="../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../en/conch/">
+                <img src="../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../en/abacus/">
+                <img src="../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../en/tianji/">
+                <img src="../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../en/about/">About Us</a></li>
+            <li><a href="../../en/education/">Triton — Education</a></li>
+            <li><a href="../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../eye/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../en/privacy/">Privacy Policy</a>
+          <a href="../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/theme-toggle.js?v=1798183173"></script>
+
+    <!-- Bootstrap JS（舊版 Bootstrap navbar / modal / collapse 頁面依賴；redesign 頁不需要，省 ~80KB） -->
+        <script src="../../js/bootstrap.bundle.min.js" defer></script>
+    
+    
+    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
+    <!-- anemone widget omitted in static preview --></body>
+
+</html>

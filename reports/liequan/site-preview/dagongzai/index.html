@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-TW" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="打工仔為規劃中的台灣雙向 AI 配對接案平台。本頁僅提供產品介紹，尚未開放註冊、發案、接案、媒合或付款服務。">
+    <meta name="keywords" content="打工仔,配對接案,自由工作者,freelance,接案平台,台灣接案,配對媒合">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/dagongzai">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/dagongzai">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/dagongzai">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/dagongzai">
+
+    <title>打工仔 — 台灣雙向配對接案平台 | 颶風軟體</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="zh_TW">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="打工仔 — 台灣雙向配對接案平台 | 颶風軟體">
+    <meta property="og:description" content="打工仔為規劃中的台灣雙向 AI 配對接案平台。本頁僅提供產品介紹，尚未開放註冊、發案、接案、媒合或付款服務。">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/dagongzai">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="打工仔 — 台灣雙向配對接案平台 | 颶風軟體">
+    <meta name="twitter:description" content="打工仔為規劃中的台灣雙向 AI 配對接案平台。本頁僅提供產品介紹，尚未開放註冊、發案、接案、媒合或付款服務。">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "颶風軟體",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "颶風軟體是專注 AI 工程、SaaS 與系統整合的軟體公司，提供 AI 驅動的開發自動化（Squid）、企業身份認證（Nautilus/LocalIDS）、iOS/Android/Web 客製開發",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "忠孝東路六段79號2樓",
+                "addressLocality": "台北市",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "颶風軟體",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首頁",
+                    "item": "https://www.hurricanesoft.com.tw/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "打工仔 — 台灣雙向配對接案平台 | 颶風軟體",
+                    "item": "https://www.hurricanesoft.com.tw/dagongzai"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "打工仔",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.hurricanesoft.com.tw/dagongzai",
+    "description": "打工仔為規劃中的台灣雙向 AI 配對接案平台。本頁僅提供產品介紹，尚未開放註冊、發案、接案、媒合或付款服務。",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    }
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<style>
+/* dagongzai scoped — wave 2b2 */
+.hs-hero { background: linear-gradient(135deg,#0A1628 0%,#0D1E38 60%,#112244 100%); }
+.hs-cta-final { background: linear-gradient(135deg,#78350f 0%,#92400e 50%,#b45309 100%); }
+
+/* light mode 覆寫 hero & CTA 背景 */
+body.light .hs-hero { background: linear-gradient(135deg,#eef4ff 0%,#e8eef8 60%,#dde7f5 100%); }
+body.light .hs-cta-final { background: linear-gradient(135deg,#fef3c7 0%,#fde68a 60%,#fbbf24 100%); }
+
+/* role chip 深色 section 內對比調整 */
+.hs-section .dz-chip,
+.hs-cta-final .dz-chip {
+  opacity: 1;
+}
+
+/* dz-btn-indigo → hs-btn-ghost scoped indigo border override */
+.hs-page .hs-btn-ghost {
+  border-color: #7986cb;
+  color: #c7d2fe;
+}
+.hs-page .hs-btn-ghost:hover {
+  background: rgba(121,134,203,0.15);
+  border-color: #7986cb;
+  color: #c7d2fe;
+}
+/* light mode：ghost 按鈕 indigo 深色版 */
+body.light .hs-page .hs-btn-ghost {
+  border-color: #5c6bc0;
+  color: #3949ab;
+}
+body.light .hs-page .hs-btn-ghost:hover {
+  background: rgba(92,107,192,0.10);
+  border-color: #5c6bc0;
+  color: #3949ab;
+}
+
+/* No mobile action bar on this information-only page. */
+@media (max-width: 768px) {
+  .hs-page { padding-bottom: 0; }
+}
+</style>
+
+<div id="site-navbar" data-active="dagongzai"></div>
+
+<div class="hs-page">
+
+<section class="hs-wrap" data-product-status="not-open" aria-labelledby="dagongzai-status" style="padding:24px;">
+  <h2 id="dagongzai-status" style="font-size:1.5rem;">打工仔 — 尚未開放</h2>
+  <p style="line-height:1.8;">本頁僅提供產品規劃介紹，尚未開放註冊、發案、接案、媒合或付款。以下功能為規劃說明，目前不提供服務入口。</p>
+</section>
+
+<!-- ================================================================ -->
+<!-- HERO                                                              -->
+<!-- ================================================================ -->
+<section class="hs-hero relative overflow-hidden min-h-[85vh] flex items-center">
+  <!-- 裝飾光暈 -->
+  <div class="absolute top-[-10%] right-[-5%] w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background:rgba(121,134,203,0.10);"></div>
+  <div class="absolute bottom-[-10%] left-[-5%] w-80 h-80 rounded-full blur-3xl pointer-events-none" style="background:rgba(245,158,11,0.05);"></div>
+
+  <div class="hs-wrap">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 lg:py-28">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- 左欄：Slogan + CTA -->
+      <div>
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase mb-6"
+             style="border:1px solid rgba(142,197,192,0.4);background:rgba(142,197,192,0.10);color:#8ec5c0;">
+          <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:#8ec5c0;"></span>
+          台灣雙向配對接案平台        </div>
+
+        <!-- H1 Slogan（CPO 選定：「接案不再靠運氣，發案找到對的人」） -->
+        <!-- [TODO 老闆/行銷最終確認 slogan 文案] -->
+        <h1 class="font-bold leading-tight text-white mb-4"
+            style="font-size:clamp(2.5rem,5vw,4rem);">
+          接案不再靠運氣<br>
+          <span style="color:var(--dz-cta-primary);">發案找到對的人</span>
+        </h1>
+
+        <!-- 副標 -->
+        <p class="text-base sm:text-lg mb-8 max-w-lg leading-relaxed" style="color:#cbd5e1;">
+          AI 演算法精準媒合發案方與接案者，雙向評價建立社群信任。台灣在地，繁體中文，專為你而生。        </p>
+
+
+
+
+      </div>
+
+      <!-- 右欄：三大核心功能介紹 -->
+      <div class="hidden md:flex flex-col gap-4">
+
+        <!-- 功能卡 1：AI 雙向配對 -->
+        <div class="rounded-2xl p-5 flex items-start gap-4 dz-hero-card"
+             style="border:1px solid rgba(245,166,35,0.15);">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+               style="background:rgba(245,166,35,0.15);">
+            <svg class="w-6 h-6" style="color:var(--dz-cta-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.703-1.388 2.703a18.773 18.773 0 01-6.268-1.114 18.773 18.773 0 01-6.268 1.114c-1.419 0-2.389-1.702-1.388-2.703L5 14.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white mb-1">AI 雙向精準配對</h3>
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">演算法同時分析技能、預算與時程，發案方與接案方雙向媒合，不是單方向投遞。</p>
+          </div>
+        </div>
+
+        <!-- 功能卡 2：信任機制 -->
+        <div class="rounded-2xl p-5 flex items-start gap-4 dz-hero-card"
+             style="border:1px solid rgba(142,197,192,0.15);">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+               style="background:rgba(142,197,192,0.15);">
+            <svg class="w-6 h-6" style="color:#8ec5c0;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white mb-1">雙向評價信任機制</h3>
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">完案後發案方與接案方互評，可驗證的歷史紀錄建立社群信任，好人脈自然累積。</p>
+          </div>
+        </div>
+
+        <!-- 功能卡 3：安全付款 -->
+        <div class="rounded-2xl p-5 flex items-start gap-4 dz-hero-card"
+             style="border:1px solid rgba(102,187,106,0.15);">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+               style="background:rgba(102,187,106,0.15);">
+            <svg class="w-6 h-6" style="color:var(--dz-success);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white mb-1">安全信託付款</h3>
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">款項信託保管至完案確認後才釋出，接案者準時收款、發案者放心發案，兩方都受保護。</p>
+          </div>
+        </div>
+
+      </div><!-- /right col -->
+
+    </div>
+  </div>
+  </div><!-- /hs-wrap -->
+</section>
+
+
+<!-- ================================================================ -->
+<!-- FEATURES (發案方 / 接案方 雙欄)                                   -->
+<!-- ================================================================ -->
+<section id="features" class="hs-section dz-sec-a">
+  <div class="hs-wrap">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section header -->
+    <div class="text-center mb-14">
+      <p class="text-xs font-semibold tracking-widest uppercase mb-2" style="color:var(--dz-accent);">
+        FEATURES      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white">無論你是哪一方</h2>
+      <p class="mt-3 max-w-xl mx-auto" style="color:#94a3b8;">打工仔針對發案方與接案者的不同需求，提供專屬工具流程</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+      <!-- 發案方功能欄 — amber 調 -->
+      <div class="rounded-2xl p-7 transition-colors dz-feature-card" style="border:1px solid rgba(245,158,11,0.10);"
+           onmouseover="this.style.borderColor='rgba(245,158,11,0.25)'"
+           onmouseout="this.style.borderColor='rgba(245,158,11,0.10)'">
+        <!-- Role chip -->
+        <div class="mb-5 flex items-center gap-3">
+          <span class="dz-chip dz-chip-employer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M6 6V5a3 3 0 016 0v1h2a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h1zm2-1a1 1 0 012 0v1H8V5zm1 5a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1z" clip-rule="evenodd"/>
+            </svg>
+            我是發案方          </span>
+          <span class="text-xs" style="color:#64748b;">企業主 / 個人接洽</span>
+        </div>
+
+        <!-- SVG 流程插圖 placeholder -->
+        <div class="rounded-xl p-4 mb-6 text-center" style="background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.10);">
+          <svg viewBox="0 0 260 100" class="w-full mx-auto" style="height:80px;" fill="none">
+            <circle cx="50" cy="50" r="22" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.4)" stroke-width="1.5"/>
+            <text x="50" y="45" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="600">發布</text>
+            <text x="50" y="60" text-anchor="middle" font-size="9" fill="#94a3b8">需求</text>
+            <path d="M74 50 L106 50" stroke="rgba(245,158,11,0.3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="106,47 112,50 106,53" fill="rgba(245,158,11,0.4)"/>
+            <circle cx="130" cy="50" r="22" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.35)" stroke-width="1.5"/>
+            <text x="130" y="45" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="600">AI</text>
+            <text x="130" y="60" text-anchor="middle" font-size="9" fill="#94a3b8">媒合</text>
+            <path d="M154 50 L186 50" stroke="rgba(245,158,11,0.3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="186,47 192,50 186,53" fill="rgba(245,158,11,0.4)"/>
+            <circle cx="210" cy="50" r="22" fill="rgba(245,158,11,0.2)" stroke="rgba(245,158,11,0.5)" stroke-width="1.5"/>
+            <text x="210" y="45" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="600">完案</text>
+            <text x="210" y="60" text-anchor="middle" font-size="9" fill="#94a3b8">付款</text>
+          </svg>
+        </div>
+
+        <!-- 功能清單 -->
+        <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(245,158,11,0.20);color:#f59e0b;">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">AI 智慧配對建議</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">根據需求自動推薦最適合的接案者，節省篩選時間</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(245,158,11,0.20);color:#f59e0b;">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">安全里程碑付款</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">資金第三方託管，驗收後才撥款，發案方更有保障</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(245,158,11,0.20);color:#f59e0b;">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">即時溝通工作室</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">內建聊天、檔案共享、版本管理，無需切換第三方工具</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(245,158,11,0.20);color:#f59e0b;">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">雙向評價系統</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">看接案者過去評價，選到心儀人才不是靠運氣</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(245,158,11,0.20);color:#f59e0b;">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">一鍵重複發案</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">常態性需求儲存為範本，下次一鍵發出</p>
+            </div>
+          </li>
+                  </ul>
+
+
+      </div>
+
+      <!-- 接案方功能欄 — green 調 -->
+      <div class="rounded-2xl p-7 transition-colors dz-feature-card" style="border:1px solid rgba(102,187,106,0.10);"
+           onmouseover="this.style.borderColor='rgba(102,187,106,0.25)'"
+           onmouseout="this.style.borderColor='rgba(102,187,106,0.10)'">
+        <!-- Role chip -->
+        <div class="mb-5 flex items-center gap-3">
+          <span class="dz-chip dz-chip-freelancer">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+            </svg>
+            我是接案者          </span>
+          <span class="text-xs" style="color:#64748b;">工程師 / 設計師 / 顧問</span>
+        </div>
+
+        <!-- SVG 流程插圖 placeholder -->
+        <div class="rounded-xl p-4 mb-6 text-center" style="background:rgba(102,187,106,0.05);border:1px solid rgba(102,187,106,0.10);">
+          <svg viewBox="0 0 260 100" class="w-full mx-auto" style="height:80px;" fill="none">
+            <rect x="20" y="25" width="60" height="50" rx="6" fill="rgba(102,187,106,0.1)" stroke="rgba(102,187,106,0.35)" stroke-width="1.5"/>
+            <circle cx="50" cy="38" r="8" fill="rgba(102,187,106,0.2)" stroke="rgba(102,187,106,0.4)" stroke-width="1"/>
+            <text x="50" y="41" text-anchor="middle" font-size="7" fill="#86efac">你</text>
+            <text x="50" y="58" text-anchor="middle" font-size="8" fill="#86efac" font-weight="600">個人頁面</text>
+            <path d="M82 50 L108 50" stroke="rgba(102,187,106,0.3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="108,47 114,50 108,53" fill="rgba(102,187,106,0.4)"/>
+            <rect x="116" y="28" width="50" height="44" rx="6" fill="rgba(102,187,106,0.08)" stroke="rgba(102,187,106,0.3)" stroke-width="1.5"/>
+            <text x="141" y="48" text-anchor="middle" font-size="8" fill="#86efac" font-weight="600">AI</text>
+            <text x="141" y="60" text-anchor="middle" font-size="7" fill="#64748b">推薦</text>
+            <path d="M168 50 L192 50" stroke="rgba(102,187,106,0.3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="192,47 198,50 192,53" fill="rgba(102,187,106,0.4)"/>
+            <rect x="200" y="28" width="46" height="44" rx="6" fill="rgba(102,187,106,0.15)" stroke="rgba(102,187,106,0.45)" stroke-width="1.5"/>
+            <text x="223" y="48" text-anchor="middle" font-size="8" fill="#86efac" font-weight="600">安全</text>
+            <text x="223" y="60" text-anchor="middle" font-size="7" fill="#86efac">收款</text>
+          </svg>
+        </div>
+
+        <!-- 功能清單 -->
+        <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(102,187,106,0.20);color:var(--dz-success);">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">個人品牌主頁</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">打造作品集、技能標籤、客戶評價，讓發案方主動找你</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(102,187,106,0.20);color:var(--dz-success);">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">AI 媒合推薦案件</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">演算法依你的技能主動推薦最適合的案件，不再大海撈針</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(102,187,106,0.20);color:var(--dz-success);">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">付款保障，準時入帳</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">里程碑付款機制，驗收即撥款，杜絕倒帳</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(102,187,106,0.20);color:var(--dz-success);">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">接案行事曆管理</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">同時接多案不亂，時程視覺化，deadline 不再手忙腳亂</p>
+            </div>
+          </li>
+                    <li class="flex items-start gap-3">
+            <span class="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center"
+                  style="background:rgba(102,187,106,0.20);color:var(--dz-success);">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+            <div>
+              <span class="text-sm font-medium text-white">收入儀表板</span>
+              <p class="text-xs mt-0.5" style="color:#94a3b8;">每月收入一覽，稅務試算，接案更有規劃</p>
+            </div>
+          </li>
+                  </ul>
+
+
+      </div>
+
+    </div>
+  </div>
+  </div><!-- /hs-wrap -->
+</section>
+
+
+<!-- ================================================================ -->
+<!-- WHY (為什麼選打工仔 — 信任區)                                    -->
+<!-- ================================================================ -->
+<section id="why" class="hs-section-alt dz-sec-b">
+  <div class="hs-wrap">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <p class="text-xs font-semibold tracking-widest uppercase mb-2" style="color:var(--dz-accent);">WHY DAGONGZAI</p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white">為什麼選打工仔</h2>
+      <p class="mt-3 max-w-xl mx-auto" style="color:#94a3b8;">不是隨便一個接案平台，是真正懂台灣接案生態的工具</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- 卡 1：AI 配對 -->
+      <div class="rounded-2xl p-6 text-center transition-colors dz-trust-card"
+           style="border:1px solid rgba(255,255,255,0.08);"
+           onmouseover="this.style.borderColor='rgba(121,134,203,0.30)'"
+           onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center"
+             style="background:rgba(121,134,203,0.15);">
+          <svg class="w-7 h-7" style="color:var(--dz-accent);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.703-1.388 2.703a18.773 18.773 0 01-6.268-1.114 18.773 18.773 0 01-6.268 1.114c-1.419 0-2.389-1.702-1.388-2.703L5 14.5"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-white mb-2">AI 精準配對</h3>
+        <p class="text-sm" style="color:#94a3b8;">規劃透過 AI 分析技能、預算與時程，協助雙向配對。</p>
+      </div>
+
+      <!-- 卡 2：雙向評價 -->
+      <div class="rounded-2xl p-6 text-center transition-colors dz-trust-card"
+           style="border:1px solid rgba(255,255,255,0.08);"
+           onmouseover="this.style.borderColor='rgba(245,158,11,0.30)'"
+           onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center"
+             style="background:rgba(245,158,11,0.15);">
+          <svg class="w-7 h-7 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-white mb-2">雙向評價透明</h3>
+        <p class="text-sm" style="color:#94a3b8;">發案方與接案者互評，社群信任自然建立，好口碑帶來下一個案</p>
+      </div>
+
+      <!-- 卡 3：台灣在地 -->
+      <div class="rounded-2xl p-6 text-center transition-colors dz-trust-card"
+           style="border:1px solid rgba(255,255,255,0.08);"
+           onmouseover="this.style.borderColor='rgba(142,197,192,0.30)'"
+           onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center"
+             style="background:rgba(142,197,192,0.15);">
+          <svg class="w-7 h-7" style="color:#8ec5c0;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-white mb-2">台灣在地設計</h3>
+        <p class="text-sm" style="color:#94a3b8;">繁體中文介面、台幣計價、符合台灣勞動慣例，用起來不拗</p>
+      </div>
+
+      <!-- 卡 4：付款保障 -->
+      <div class="rounded-2xl p-6 text-center transition-colors dz-trust-card"
+           style="border:1px solid rgba(255,255,255,0.08);"
+           onmouseover="this.style.borderColor='rgba(102,187,106,0.30)'"
+           onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center"
+             style="background:rgba(102,187,106,0.15);">
+          <svg class="w-7 h-7" style="color:var(--dz-success);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-white mb-2">付款保障機制</h3>
+        <p class="text-sm" style="color:#94a3b8;">資金第三方託管，完成驗收才撥款，發案方與接案者都有保障</p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /hs-wrap -->
+</section>
+
+
+<!-- ================================================================ -->
+<!-- 服務流程 3 步說明                                                  -->
+<!-- ================================================================ -->
+<section id="how-it-works" class="hs-section dz-sec-c">
+  <div class="hs-wrap">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <p class="text-xs font-semibold tracking-widest uppercase mb-2" style="color:var(--dz-accent);">
+        服務流程      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white">
+        三步完成媒合      </h2>
+      <p class="mt-3 max-w-xl mx-auto" style="color:#94a3b8;">
+        發案、AI 精準配對、雙向評價——規劃中的媒合流程。      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+      <!-- 連接線（桌機） -->
+      <div class="hidden md:block absolute top-10 left-1/3 right-1/3 h-px" style="background:linear-gradient(90deg,rgba(121,134,203,0),rgba(121,134,203,0.4),rgba(121,134,203,0));"></div>
+
+      <!-- 步驟 1 -->
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl"
+             style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);">
+          📋
+        </div>
+        <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
+             style="background:var(--dz-accent);color:#fff;">1</div>
+        <h3 class="text-lg font-bold text-white">發案</h3>
+        <p class="text-sm leading-relaxed" style="color:#94a3b8;">
+          描述需求、預算與時程，AI 自動整理成標準需求規格，立即公開媒合。        </p>
+      </div>
+
+      <!-- 步驟 2 -->
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl"
+             style="background:rgba(121,134,203,0.12);border:1px solid rgba(121,134,203,0.25);">
+          🤖
+        </div>
+        <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
+             style="background:var(--dz-accent);color:#fff;">2</div>
+        <h3 class="text-lg font-bold text-white">AI 配對</h3>
+        <p class="text-sm leading-relaxed" style="color:#94a3b8;">
+          系統依技能、檔期與評價評分，推薦最佳人選供發案方確認，無需大海撈針。        </p>
+      </div>
+
+      <!-- 步驟 3 -->
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl"
+             style="background:rgba(142,197,192,0.12);border:1px solid rgba(142,197,192,0.25);">
+          ⭐
+        </div>
+        <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
+             style="background:var(--dz-accent);color:#fff;">3</div>
+        <h3 class="text-lg font-bold text-white">交付與雙向評價</h3>
+        <p class="text-sm leading-relaxed" style="color:#94a3b8;">
+          平台上完成交付與付款，雙方互評累積信譽，下次媒合更快。        </p>
+      </div>
+    </div>
+  </div>
+  </div><!-- /hs-wrap -->
+</section>
+
+
+<!-- ================================================================ -->
+<!-- 底部規劃說明（保留原 amber 漸層，不提供服務入口）                  -->
+<!-- ================================================================ -->
+<section class="hs-cta-final relative overflow-hidden">
+  <!-- 裝飾光暈 -->
+  <div class="absolute -top-1/5 -right-1/10 w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background:rgba(245,158,11,0.10);"></div>
+  <div class="absolute -bottom-1/5 -left-1/20 w-64 h-64 rounded-full blur-3xl pointer-events-none" style="background:rgba(180,83,9,0.10);"></div>
+
+  <div class="hs-wrap">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative" style="z-index:10;">
+    <!-- 台灣在地 badge -->
+    <div class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6 text-xs font-semibold"
+         style="background:rgba(245,166,35,0.10);border:1px solid rgba(245,166,35,0.20);color:#fcd34d;">
+      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+      </svg>
+      <span>台灣在地雙向接案平台</span>
+    </div>
+
+    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+      僅提供產品規劃介紹<br>
+      <span style="color:#fcd34d;">尚未開放</span>
+    </h2>
+
+    <p class="text-base mb-8 max-w-xl mx-auto" style="color:rgba(254,243,199,0.70);">
+      以上功能與流程為規劃說明，並非已開放服務。目前不提供註冊、發案、接案、媒合或付款入口。    </p>
+
+
+  </div>
+  </div><!-- /hs-wrap -->
+</section>
+
+</div><!-- /hs-page -->
+
+
+<!-- ================================================================ -->
+<!-- Information-only: no mobile service entry.                         -->
+<!-- ================================================================ -->
+
+
+<script src="../js/hs-nav.js?v=1798183173"></script>
+      <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>颶風軟體<small>HURRICANESOFT</small></span>          </a>
+          <p>AI 時代的軟體開發夥伴。<br>2002 年成立於台北，專注 SaaS、AI 自動化與企業系統開發。</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              台北市忠孝東路六段79號2樓            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              統一編號：80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>開發自動化</h4>
+          <ul>
+            <li>
+              <a href="../squid/">
+                <img src="../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI 開發自動化              </a>
+            </li>
+            <li><a href="../pipeline/">開發流水線</a></li>
+            <li><a href="../liequan/">獵犬 Liequan — QA 自主驗證</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>企業自動化</h4>
+          <ul>
+            <li>
+              <a href="../lobsterfarm/">
+                <img src="../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent 平台              </a>
+            </li>
+            <li><a href="../install/">數位員工安裝</a></li>
+            <li>
+              <a href="../anemone/">
+                <img src="../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI 客服              </a>
+            </li>
+            <li><a href="../manta/">Manta — AI 工作流平台</a></li>
+            <li><a href="../gyre/">Gyre — 社群同步</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>安全認證</h4>
+          <ul>
+            <li>
+              <a href="../nautilus/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — 企業級身份認證              </a>
+            </li>
+            <li>
+              <a href="../localids/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — 地端身份認證              </a>
+            </li>
+            <li><a href="../aegis/">Aegis — AI 資安掃描</a></li>
+          </ul>
+          <h4>自有產品</h4>
+          <ul>
+            <li>
+              <a href="../ai-cad/">
+                <img src="../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                墨斗 AICAD — P&ID 轉換              </a>
+            </li>
+            <li>
+              <a href="../conch/">
+                <img src="../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                海螺 Conch              </a>
+            </li>
+            <li>
+              <a href="../abacus/">
+                <img src="../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                算盤 Abacus — 雲帳務              </a>
+            </li>
+            <li>
+              <a href="../tianji/">
+                <img src="../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                天機閣 TianJi              </a>
+            </li>
+            <li><a href="../dagongzai/">打工仔 Dagongzai — 接案媒合</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="../about/">關於我們</a></li>
+            <li><a href="../education/">Triton — 教育培訓</a></li>
+            <li><a href="../ai-subsidy/">AI 補助申請</a></li>
+            <li><a href="../install/faq/">常見問題</a></li>
+            <li><a href="../privacy/">隱私權政策</a></li>
+            <li><a href="../terms/">服務條款</a></li>
+                        <li><a href="../en/dagongzai/">English</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../domino/">多米諾封鎖 — iOS 對戰遊戲</a>
+        <a href="../dagongzai/">打工仔 — iOS 接案 App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 颶風軟體 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../privacy/">隱私權政策</a>
+          <a href="../terms/">服務條款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/theme-toggle.js?v=1798183173"></script>
+
+    <!-- Bootstrap JS（舊版 Bootstrap navbar / modal / collapse 頁面依賴；redesign 頁不需要，省 ~80KB） -->
+        <script src="../js/bootstrap.bundle.min.js" defer></script>
+    
+    
+    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
+    <!-- anemone widget omitted in static preview --></body>
+
+</html>

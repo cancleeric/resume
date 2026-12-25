@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="The HurricaneSoft Pipeline integrates LobsterFarm AI employees, Squid ticket management, and LIDS authentication into a fully automated, AI-driven development pipeline from requirement to delivery.">
+    <meta name="keywords" content="development pipeline,AI development,automation,LobsterFarm,Squid,LIDS,CI/CD,DevOps,HurricaneSoft">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/pipeline">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/pipeline">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/pipeline">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/pipeline">
+
+    <title>HurricaneSoft Pipeline — AI-Driven Software Delivery | HurricaneSoft</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="HurricaneSoft Pipeline — AI-Driven Software Delivery | HurricaneSoft">
+    <meta property="og:description" content="The HurricaneSoft Pipeline integrates LobsterFarm AI employees, Squid ticket management, and LIDS authentication into a fully automated, AI-driven development pipeline from requirement to delivery.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/pipeline">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-pipeline.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HurricaneSoft Pipeline — AI-Driven Software Delivery | HurricaneSoft">
+    <meta name="twitter:description" content="The HurricaneSoft Pipeline integrates LobsterFarm AI employees, Squid ticket management, and LIDS authentication into a fully automated, AI-driven development pipeline from requirement to delivery.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-pipeline.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "SoftwareApplication",
+            "name": "Pipeline",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://www.hurricanesoft.com.tw/en/pipeline",
+            "description": "Hurricane Pipeline — AI-driven development workflow platform. Ticket management, version control, AI employee coordination, and identity authentication in one integrated system.",
+            "author": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            },
+            "featureList": [
+                "AI Employee Coordination",
+                "Ticket-Driven Development",
+                "Version Control Integration",
+                "Human-AI Communication",
+                "Unified Identity Authentication",
+                "Automated CI/CD"
+            ]
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Pipeline",
+                    "item": "https://www.hurricanesoft.com.tw/en/pipeline"
+                }
+            ]
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://www.hurricanesoft.com.tw/en/pipeline#webpage",
+            "url": "https://www.hurricanesoft.com.tw/en/pipeline",
+            "name": "HurricaneSoft Pipeline — AI-Driven Software Delivery | HurricaneSoft",
+            "description": "The HurricaneSoft Pipeline integrates LobsterFarm AI employees, Squid ticket management, and LIDS authentication into a fully automated, AI-driven development pipeline from requirement to delivery.",
+            "isPartOf": {
+                "@id": "https://www.hurricanesoft.com.tw/#website"
+            },
+            "inLanguage": "en"
+        }
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<style>
+@media (max-width: 768px) {
+  .hs-page { padding-bottom: 5rem; }
+}
+/* Section E「自用先行」的 1fr 1fr 卡片在手機(~141px/欄)過於擠迫；≤640px 收單欄提升可讀性。
+   桌面保留 inline 雙欄不動。 */
+@media (max-width: 640px) {
+  .hs-page .hs-self-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<div id="site-navbar" data-active="pipeline"></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== A. Hero ======== -->
+    <section class="hs-hero" style="padding: 100px 0 80px;">
+      <div class="hs-wrap">
+        <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+          <!-- 左：文字 -->
+          <div>
+            <span class="hs-eyebrow accent">// PIPELINE &middot; AI Development Workflow</span>
+            <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+              HurricaneSoft Pipeline            </h1>
+            <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 12px; max-width: 500px;">
+              From Requirement to Delivery — AI All the Way            </p>
+            <p style="font-size: 15px; color: var(--hs-fg-mute); line-height: 1.7; margin-bottom: 36px; max-width: 500px;">
+              Integrating LobsterFarm AI employees, Squid ticket management, LIDS identity authentication, Gitea version control, and CMC communication — a fully automated pipeline where humans and AI work side by side.            </p>
+            <div class="hs-hero-ctas">
+              <a href="mailto:service@hurricanesoft.com.tw?subject=Pipeline%20Inquiry" class="hs-btn hs-btn-primary">Adopt the Pipeline <span class="arrow"></span></a>
+              <a href="#architecture" class="hs-btn hs-btn-ghost">Explore Architecture</a>
+            </div>
+            <!-- Stats strip -->
+            <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--hs-hairline);">
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">End-to-End</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">Zero manual handoffs from req to deploy</div>
+              </div>
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">6 steps</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">Fully automated delivery</div>
+              </div>
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">24/7</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">AI employees always on</div>
+              </div>
+                            <div>
+                <div style="font-size: 28px; font-weight: 800; color: var(--hs-accent); line-height: 1;">Full-stack</div>
+                <div style="font-size: 12px; color: var(--hs-fg-mute); margin-top: 4px;">AI to compliance</div>
+              </div>
+                          </div>
+          </div>
+
+          <!-- 右：Pipeline 架構 SVG -->
+          <div style="position: relative;">
+            <div class="hs-hero-vis-card hs-vis-keepdark" style="padding: 18px; overflow: hidden;">
+              <svg viewBox="0 0 420 430" width="100%" xmlns="http://www.w3.org/2000/svg">
+                <!-- LobsterFarm layer -->
+                <rect x="10" y="10" width="400" height="70" rx="12" fill="rgba(245,166,35,0.06)" stroke="rgba(245,166,35,0.3)" stroke-width="1.5"/>
+                <text x="210" y="35" text-anchor="middle" fill="#F5A623" font-size="13" font-weight="bold" font-family="JetBrains Mono, monospace">// LobsterFarm — AI Agents</text>
+                <text x="210" y="55" text-anchor="middle" class="pip-sub-label" font-size="10" font-family="JetBrains Mono, monospace">Core execution layer</text>
+                <!-- Agent pods -->
+                <rect x="30" y="62" width="50" height="14" rx="4" fill="rgba(245,166,35,0.12)" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+                <text x="55" y="72" text-anchor="middle" fill="#F5A623" font-size="8" font-family="JetBrains Mono, monospace">Alice</text>
+                <rect x="90" y="62" width="50" height="14" rx="4" fill="rgba(245,166,35,0.12)" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+                <text x="115" y="72" text-anchor="middle" fill="#F5A623" font-size="8" font-family="JetBrains Mono, monospace">Bob</text>
+                <rect x="150" y="62" width="50" height="14" rx="4" fill="rgba(245,166,35,0.12)" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+                <text x="175" y="72" text-anchor="middle" fill="#F5A623" font-size="8" font-family="JetBrains Mono, monospace">Carol</text>
+                <!-- Connectors down -->
+                <line x1="110" y1="82" x2="70" y2="108" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="210" y1="82" x2="210" y2="108" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="310" y1="82" x2="350" y2="108" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <!-- Middle layer -->
+                <rect x="10" y="108" width="125" height="60" rx="10" class="pip-mid-box" stroke-width="1.5"/>
+                <text x="72" y="130" text-anchor="middle" fill="var(--hs-fg, #e8eaf0)" font-size="11" font-weight="bold">Squid</text>
+                <text x="72" y="147" text-anchor="middle" class="pip-sub-label" font-size="9" font-family="JetBrains Mono, monospace">Tickets / Projects</text>
+                <rect x="147" y="108" width="125" height="60" rx="10" class="pip-mid-box" stroke-width="1.5"/>
+                <text x="209" y="130" text-anchor="middle" fill="var(--hs-fg, #e8eaf0)" font-size="11" font-weight="bold">Gitea</text>
+                <text x="209" y="147" text-anchor="middle" class="pip-sub-label" font-size="9" font-family="JetBrains Mono, monospace">VCS / CI/CD</text>
+                <rect x="284" y="108" width="126" height="60" rx="10" class="pip-mid-box" stroke-width="1.5"/>
+                <text x="347" y="130" text-anchor="middle" fill="var(--hs-fg, #e8eaf0)" font-size="11" font-weight="bold">CMC</text>
+                <text x="347" y="147" text-anchor="middle" class="pip-sub-label" font-size="9" font-family="JetBrains Mono, monospace">Human-Machine Comm</text>
+                <!-- Connectors to LIDS -->
+                <line x1="72"  y1="170" x2="72"  y2="200" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="210" y1="170" x2="210" y2="200" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="347" y1="170" x2="347" y2="200" class="pip-conn-white" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <!-- LIDS layer -->
+                <rect x="10" y="200" width="400" height="60" rx="12" fill="rgba(245,166,35,0.04)" stroke="rgba(245,166,35,0.2)" stroke-width="1.5"/>
+                <text x="210" y="227" text-anchor="middle" fill="#F5A623" font-size="13" font-weight="bold" font-family="JetBrains Mono, monospace">// LIDS — Identity SSO</text>
+                <text x="210" y="247" text-anchor="middle" class="pip-sub-label" font-size="10" font-family="JetBrains Mono, monospace">OAuth2 / OIDC &middot; Multi-Tenant &middot; SSO</text>
+                <!-- Connectors to Security layer -->
+                <line x1="72"  y1="262" x2="72"  y2="292" stroke="rgba(181,123,238,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="210" y1="262" x2="210" y2="292" stroke="rgba(181,123,238,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="347" y1="262" x2="347" y2="292" stroke="rgba(181,123,238,0.25)" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <!-- Security & Governance layer -->
+                <rect x="10" y="292" width="400" height="68" rx="12" fill="rgba(181,123,238,0.06)" stroke="rgba(181,123,238,0.35)" stroke-width="1.5"/>
+                <text x="210" y="315" text-anchor="middle" fill="#B57BEE" font-size="13" font-weight="bold" font-family="JetBrains Mono, monospace">// SECURITY &amp; GOVERNANCE</text>
+                <text x="210" y="333" text-anchor="middle" class="pip-sub-label" font-size="10" font-family="JetBrains Mono, monospace">Security & Governance &middot; Audit &middot; Compliance</text>
+                <!-- eye sub-box -->
+                <rect x="30" y="341" width="80" height="14" rx="4" fill="rgba(181,123,238,0.12)" stroke="rgba(181,123,238,0.3)" stroke-width="1"/>
+                <text x="70" y="351" text-anchor="middle" fill="#B57BEE" font-size="8" font-family="JetBrains Mono, monospace">eye — Code Intel</text>
+                <!-- Aegis sub-box -->
+                <rect x="120" y="341" width="80" height="14" rx="4" fill="rgba(181,123,238,0.12)" stroke="rgba(181,123,238,0.3)" stroke-width="1"/>
+                <text x="160" y="351" text-anchor="middle" fill="#B57BEE" font-size="8" font-family="JetBrains Mono, monospace">Aegis — SecScan</text>
+                <!-- Legend -->
+                <circle cx="22" cy="376" r="3" fill="rgba(245,166,35,0.6)"/>
+                <text x="30" y="380" fill="rgba(245,166,35,0.6)" font-size="9" font-family="JetBrains Mono, monospace">AI Execution</text>
+                <circle cx="22" cy="390" r="3" class="pip-legend-tools"/>
+                <text x="30" y="394" class="pip-legend-tools" font-size="9" font-family="JetBrains Mono, monospace">Tool Integration</text>
+                <circle cx="22" cy="404" r="3" fill="rgba(245,166,35,0.4)"/>
+                <text x="30" y="408" fill="rgba(245,166,35,0.4)" font-size="9" font-family="JetBrains Mono, monospace">Identity Foundation</text>
+                <circle cx="22" cy="420" r="3" fill="rgba(181,123,238,0.6)"/>
+                <text x="30" y="424" fill="rgba(181,123,238,0.6)" font-size="9" font-family="JetBrains Mono, monospace">Security Governance</text>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== B. Architecture ======== -->
+    <section class="hs-section hs-section-alt" id="architecture">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// System Architecture</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Full-stack integration,<br><span style="color:var(--hs-accent);">one pipeline</span>.</h2>
+          </div>
+          <p>Integrated systems, one pipeline</p>
+        </div>
+        <div class="hs-mod-grid">
+          <!-- LobsterFarm -->
+          <div class="hs-mod">
+            <div class="ico">AI</div>
+            <h3>LobsterFarm — AI Execution Layer</h3>
+            <p>Each AI employee runs in a dedicated K8s Pod — receiving tasks, writing code, reviewing, reporting</p>
+            <div class="n">// AI EXECUTION</div>
+            <div style="margin-top: 12px;">
+              <a href="../../en/lobsterfarm/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Learn more &#x2192;</a>
+            </div>
+          </div>
+          <!-- Squid -->
+          <div class="hs-mod">
+            <div class="ico">TKT</div>
+            <h3>Squid — Tickets & Project Management</h3>
+            <p>Requirement tickets, auto PR creation, 140-point review scoring system</p>
+            <div class="n">// TICKET ENGINE</div>
+            <div style="margin-top: 12px;">
+              <a href="../../en/squid/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Learn more &#x2192;</a>
+            </div>
+          </div>
+          <!-- Gitea -->
+          <div class="hs-mod">
+            <div class="ico">GIT</div>
+            <h3>Gitea — Version Control</h3>
+            <p>Ticket-driven branches, Webhook automation, CI/CD hooks</p>
+            <div class="n">// VERSION CONTROL</div>
+          </div>
+          <!-- CMC -->
+          <div class="hs-mod">
+            <div class="ico">CMC</div>
+            <h3>CMC — Human-AI Communication</h3>
+            <p>AI employees and humans collaborate in real time via commtool</p>
+            <div class="n">// HUMAN-AI COMMS</div>
+          </div>
+          <!-- LIDS -->
+          <div class="hs-mod">
+            <div class="ico">IDP</div>
+            <h3>LIDS — Unified Identity</h3>
+            <p>Single sign-on for all systems, OAuth2/OIDC, multi-tenant isolation</p>
+            <div class="n">// IDENTITY LAYER</div>
+            <div style="margin-top: 12px;">
+              <a href="../../en/nautilus/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Learn more &#x2192;</a>
+            </div>
+          </div>
+          <!-- Self-use -->
+          <div class="hs-mod">
+            <div class="ico">EAT</div>
+            <h3>We Run It Ourselves</h3>
+            <p>This pipeline is not just a product — it's HurricaneSoft's own development infrastructure. Every internal project, including this platform itself, is built and maintained on it. We eat our own cooking.</p>
+            <div class="n">// EAT OUR OWN COOKING</div>
+          </div>
+          <!-- eye 颶風之眼 -->
+          <div class="hs-mod">
+            <div class="ico">EYE</div>
+            <h3>eye — Code Impact Intelligence</h3>
+            <p>Static symbol blast-radius CLI. See every caller and type reference before you commit — integrates with Claude Code via MCP.</p>
+            <div class="n">// CODE INTELLIGENCE</div>
+            <div style="margin-top: 12px;">
+              <a href="mailto:eric.wang@hurricanesoft.com.tw?subject=eye%20Inquiry" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Contact us &#x2192;</a>
+            </div>
+          </div>
+          <!-- Aegis 聖盾 -->
+          <div class="hs-mod">
+            <div class="ico">SEC</div>
+            <h3>Aegis — Autonomous Security Agent</h3>
+            <p>12 security modules continuously scan enterprise assets. Each vulnerability found automatically strengthens detection — Taiwan PII-compliant.</p>
+            <div class="n">// SECURITY LAYER</div>
+            <div style="margin-top: 12px;">
+              <a href="mailto:eric.wang@hurricanesoft.com.tw?subject=Aegis%20Inquiry" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Contact us &#x2192;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== C. Development Flow ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// One Requirement. Six Steps. Fully Automated.</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">From idea<br>to <span style="color:var(--hs-accent);">production</span>.</h2>
+          </div>
+          <p>Human decisions + AI execution — collaborative delivery every time</p>
+        </div>
+        <div class="hs-aud-grid">
+                    <div class="hs-aud">
+            <div class="who">// STEP 1 &middot; Human / AI</div>
+            <h3>Create a Ticket</h3>
+            <div class="scale">Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Humans or AI create a requirement ticket in Squid with feature description and acceptance criteria</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 2 &middot; Automated</div>
+            <h3>Assign to AI Employee</h3>
+            <div class="scale">Squid + LobsterFarm</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Squid assigns the ticket to the right AI employee via LobsterFarm; status updates automatically</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 3 &middot; AI</div>
+            <h3>AI Develops</h3>
+            <div class="scale">LobsterFarm + Gitea + CMC</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">The AI employee creates a feature branch in Gitea, writes code, and reports progress via CMC</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 4 &middot; Automated</div>
+            <h3>Auto Pull Request</h3>
+            <div class="scale">Gitea + Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">On completion, a PR is automatically created. Webhook notifies reviewers and CI runs tests</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 5 &middot; Human</div>
+            <h3>Review & Score</h3>
+            <div class="scale">Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Reviewer submits a 140-point VR report via Squid. Failed reviews automatically roll back</p>
+          </div>
+                    <div class="hs-aud">
+            <div class="who">// STEP 6 &middot; Automated</div>
+            <h3>Merge & Deploy</h3>
+            <div class="scale">Gitea + Squid</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">On approval, auto-merge triggers CI/CD deployment and ticket status updates to completed</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== D. Benefits ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Traditional Dev vs HurricaneSoft Pipeline</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Traditional vs<br><span style="color:var(--hs-accent);">Pipeline workflow</span>.</h2>
+          </div>
+        </div>
+        <div class="hs-sec-grid">
+                    <div class="hs-sec-item">
+            <div class="k">// Requirement to start</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">1–3 days</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">Minutes</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// Daily working hours</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">8 hours</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">24 hours (AI)</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// Ticket status tracking</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">Manual updates</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">Fully automated</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// Code Review</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">Wait for human, 1–3 days</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">AI-assisted, same day</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// On-time delivery rate</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">Often delayed by manual handoffs</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">Pipeline-tracked delivery</p>
+          </div>
+                    <div class="hs-sec-item">
+            <div class="k">// Scaling up</div>
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--hs-fg-dim); text-decoration: line-through; margin-bottom: 6px;">Hiring takes 1–3 months</h4>
+            <p style="font-size: 14px; color: var(--hs-accent); font-weight: 600;">Hire AI employee, instant</p>
+          </div>
+                  </div>
+      </div>
+    </section>
+
+    <!-- ======== E. Self-use details ======== -->
+    <section class="hs-section">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// SELF-USE FIRST</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">6 Systems. All Running on Our Own Pipeline.</h2>
+          </div>
+          <p>HurricaneSoft runs 12+ active projects, processes hundreds of tickets weekly, and has AI employees committing around the clock — all on this same pipeline. This very page was built the same way.</p>
+        </div>
+        <div class="hs-self-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div style="padding: 28px; border: 1px solid var(--hs-hairline); border-radius: 14px; background: rgba(255,255,255,0.02);">
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              <li style="padding: 10px 0; border-bottom: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-size: 14px;">
+                <span style="color: var(--hs-accent); margin-right: 8px;">&#x2713;</span>This website is maintained on the pipeline              </li>
+              <li style="padding: 10px 0; border-bottom: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-size: 14px;">
+                <span style="color: var(--hs-accent); margin-right: 8px;">&#x2713;</span>All tickets tracked in Squid              </li>
+              <li style="padding: 10px 0; color: var(--hs-fg-dim); font-size: 14px;">
+                <span style="color: var(--hs-accent); margin-right: 8px;">&#x2713;</span>AI employees participate in daily development              </li>
+            </ul>
+          </div>
+          <div style="padding: 28px; border: 1px solid var(--hs-hairline); border-radius: 14px; background: rgba(255,255,255,0.02);">
+            <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; margin-bottom: 16px;">// THIS PAGE WAS BUILT WITH:</div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">1</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">Create ticket in Squid</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">2</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">Assign to AI employee</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">3</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">AI writes code & tests</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">4</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">Human review & approval</div>
+            </div>
+                        <div style="width: 2px; height: 10px; background: rgba(245,166,35,0.25); margin-left: 10px; margin-bottom: 2px;"></div>
+                                    <div style="display: flex; align-items: center; gap: 10px; ">
+              <div style="min-width: 22px; height: 22px; border-radius: 50%; background: var(--hs-accent); color: #0A1628; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;">5</div>
+              <div style="font-size: 13px; color: var(--hs-fg-dim);">Merge & deploy</div>
+            </div>
+                                  </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== F. Related Products ======== -->
+    <section class="hs-section hs-section-alt">
+      <div class="hs-wrap">
+        <div class="hs-section-head">
+          <div>
+            <span class="hs-eyebrow accent">// Three SaaS Products, One Pipeline</span>
+            <h2 style="margin-top: 14px; color: var(--hs-fg);">Explore<br><span style="color:var(--hs-accent);">the platform</span>.</h2>
+          </div>
+          <p>Each product works standalone — together they deliver the full pipeline</p>
+        </div>
+        <div class="hs-aud-grid">
+          <div class="hs-aud">
+            <div class="who">// PLATFORM &middot; AI WORKERS</div>
+            <h3>LobsterFarm</h3>
+            <div class="scale">AI Employee Management</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Deploy AI employees, assign tasks, manage your AI workforce through the platform.</p>
+            <div style="margin-top: 16px;"><a href="../../en/lobsterfarm/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Learn more &#x2192;</a></div>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// PLATFORM &middot; TICKET ENGINE</div>
+            <h3>Squid</h3>
+            <div class="scale">Ticket-Driven Development</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Ticket-driven development automation. From requirement to reviewed delivery, fully tracked.</p>
+            <div style="margin-top: 16px;"><a href="../../en/squid/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Learn more &#x2192;</a></div>
+          </div>
+          <div class="hs-aud">
+            <div class="who">// PLATFORM &middot; IDENTITY</div>
+            <h3>LIDS / Nautilus</h3>
+            <div class="scale">Enterprise Identity Authentication</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Enterprise identity layer. One account, every system, multi-tenant isolation.</p>
+            <div style="margin-top: 16px;"><a href="../../en/nautilus/" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Learn more &#x2192;</a></div>
+          </div>
+          <!-- eye 颶風之眼 -->
+          <div class="hs-aud">
+            <div class="who">// CODE INTELLIGENCE &middot; CLI</div>
+            <h3>eye</h3>
+            <div class="scale">Code Impact Intelligence CLI</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">One command to know the full impact of any code change. TypeScript, Python, C#, Go, PHP support. Embed as MCP Server so AI assistants check blast radius before refactoring.</p>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; font-size: 13px; color: var(--hs-fg-mute); line-height: 1.9;">
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Blast radius: callers, type refs, re-exports — with risk level annotation</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Staged-change detection: CI gate for high-risk symbols before merge</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Cross-repo registry: track breaking changes across your entire org</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>MCP Server: Claude Code / Cursor calls it automatically during refactor</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>TypeScript / Python / C# / Go / PHP support</li>
+                          </ul>
+            <div style="margin-top: 16px;"><a href="mailto:eric.wang@hurricanesoft.com.tw?subject=eye%20Inquiry" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Contact us &#x2192;</a></div>
+          </div>
+          <!-- Aegis 聖盾 -->
+          <div class="hs-aud">
+            <div class="who">// SECURITY LAYER &middot; AGENT</div>
+            <h3>Aegis</h3>
+            <div class="scale">Autonomous Security Agent</div>
+            <p style="font-size: 14px; color: var(--hs-fg-mute); margin-top: 12px; line-height: 1.6;">Autonomous security agent: LLM injection detection, secret scanning, container audit, CVE matching, API fuzzing. Exports SARIF for CI/CD gates and exposes Prometheus Metrics.</p>
+            <ul style="list-style: none; padding: 0; margin: 12px 0 0; font-size: 13px; color: var(--hs-fg-mute); line-height: 1.9;">
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>12 modules: LLM safety, secret scanning, container audit, CVE matching, API fuzzing</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Self-evolving: new vulnerability found → auto-generate probe → harder to bypass next scan</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Taiwan PII compliance: national ID, mobile, passport, Luhn credit card</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>SARIF export for GitHub Actions / Gitea Actions native integration</li>
+                            <li><span style="color: var(--hs-accent); margin-right: 6px;">&#x2192;</span>Prometheus Metrics endpoint for monitoring integration</li>
+                          </ul>
+            <div style="margin-top: 16px;"><a href="mailto:eric.wang@hurricanesoft.com.tw?subject=Aegis%20Inquiry" style="font-size: 13px; color: var(--hs-accent); text-decoration: none;">Contact us &#x2192;</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== G. CTA Final ======== -->
+    <section class="hs-cta-final" style="padding: 120px 0;">
+      <div class="hs-wrap">
+        <div class="hs-cta-card">
+          <span class="hs-eyebrow accent" style="display: inline-flex;">// GET STARTED</span>
+          <h2>Ready to Adopt It?</h2>
+          <p>Start with a single product or adopt the full pipeline at once. HurricaneSoft provides architecture consulting and deployment support.</p>
+          <div class="hs-cta-ctas">
+            <a href="mailto:service@hurricanesoft.com.tw?subject=Pipeline%20Inquiry" class="hs-btn hs-btn-primary">Book an Architecture Consultation <span class="arrow"></span></a>
+            <a href="../../en/squid/" class="hs-btn hs-btn-ghost">Explore Squid first</a>
+            <a href="../../en/lobsterfarm/" class="hs-btn hs-btn-ghost">Explore LobsterFarm first</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/squid/">
+                <img src="../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/lobsterfarm/">
+                <img src="../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../en/anemone/">
+                <img src="../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../en/nautilus/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../en/localids/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../en/ai-cad/">
+                <img src="../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../en/conch/">
+                <img src="../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../en/abacus/">
+                <img src="../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../en/tianji/">
+                <img src="../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../en/about/">About Us</a></li>
+            <li><a href="../../en/education/">Triton — Education</a></li>
+            <li><a href="../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../pipeline/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../en/privacy/">Privacy Policy</a>
+          <a href="../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/theme-toggle.js?v=1798183173"></script>
+
+  <!-- ================================================================ -->
+  <!-- MOBILE STICKY CTA BAR（mobile 顯示）                             -->
+  <!-- ================================================================ -->
+  <div class="dz-sticky-mobile-bar" style="display:none;" id="pipeline-sticky-bar">
+    <a href="mailto:service@hurricanesoft.com.tw?subject=Pipeline%20Architecture%20Consultation"
+       style="background:var(--hs-accent);color:#0A1628;display:block;text-align:center;padding:10px 0;border-radius:9999px;font-weight:700;font-size:14px;flex:1;">
+      Schedule Architecture Consultation    </a>
+  </div>
+  <script>
+  (function(){
+    var bar=document.getElementById('pipeline-sticky-bar');
+    if(!bar)return;
+    function check(){bar.style.display=window.innerWidth<=768?'flex':'none';}
+    check();window.addEventListener('resize',check);
+  })();
+  </script>
+
+</div><!-- .hs-page -->
+
+<script src="../../js/hs-nav.js?v=1798183173"></script>
+<script>
+(function(){
+  var els = document.querySelectorAll('.hs-mod, .hs-aud, .hs-sec-item, .hs-faq-item');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  els.forEach(function(el){
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    io.observe(el);
+  });
+})();
+</script>

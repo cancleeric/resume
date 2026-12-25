@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-TW" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="多米諾封鎖：支援 Block 封鎖、Draw 抽牌、All 5&#039;s 加五三種玩法，線上對戰、排行榜、每小時獎勵。iPhone、iPad、Mac 全平台支援。">
+    <meta name="keywords" content="多米諾封鎖,多米諾,骨牌遊戲,domino,iOS遊戲,iPad遊戲,多人對戰,排行榜,策略遊戲,颶風軟體">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/domino">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/domino">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/domino">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/domino">
+
+    <title>多米諾封鎖 — 經典多米諾匹配遊戲 | 颶風軟體</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="zh_TW">
+        <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:title" content="多米諾封鎖 — 經典多米諾匹配遊戲 | 颶風軟體">
+    <meta property="og:description" content="多米諾封鎖：支援 Block 封鎖、Draw 抽牌、All 5&#039;s 加五三種玩法，線上對戰、排行榜、每小時獎勵。iPhone、iPad、Mac 全平台支援。">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/domino">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-domino.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="多米諾封鎖 — 經典多米諾匹配遊戲 | 颶風軟體">
+    <meta name="twitter:description" content="多米諾封鎖：支援 Block 封鎖、Draw 抽牌、All 5&#039;s 加五三種玩法，線上對戰、排行榜、每小時獎勵。iPhone、iPad、Mac 全平台支援。">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-domino.png">
+    <meta name="twitter:image:alt" content="颶風軟體 — AI 時代的軟體夥伴">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "颶風軟體",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "颶風軟體是專注 AI 工程、SaaS 與系統整合的軟體公司，提供 AI 驅動的開發自動化（Squid）、企業身份認證（Nautilus/LocalIDS）、iOS/Android/Web 客製開發",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "忠孝東路六段79號2樓",
+                "addressLocality": "台北市",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "颶風軟體",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "首頁",
+                    "item": "https://www.hurricanesoft.com.tw/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "多米諾封鎖 — 經典多米諾匹配遊戲 | 颶風軟體",
+                    "item": "https://www.hurricanesoft.com.tw/domino"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "多米諾封鎖",
+    "alternateName": "Domino Block",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "iOS, iPadOS, macOS",
+    "url": "https://www.hurricanesoft.com.tw/domino",
+    "description": "多米諾封鎖：支援 Block 封鎖、Draw 抽牌、All 5's 三種玩法，線上排行榜、每小時獎勵。iPhone、iPad、Mac 全平台支援。",
+    "author": {
+        "@id": "https://www.hurricanesoft.com.tw/#organization"
+    },
+    "applicationSubCategory": "Board Game",
+    "contentRating": "4+",
+    "downloadUrl": "https://apps.apple.com/tw/app/%E5%A4%9A%E7%B1%B3%E8%AB%BE%E5%B0%81%E9%8E%96/id6451112439",
+    "softwareVersion": "1.7.2",
+    "offers": {
+        "@type": "Offer",
+        "priceCurrency": "TWD",
+        "availability": "https://schema.org/InStock"
+    },
+    "featureList": [
+        "Block 封鎖模式",
+        "Draw 抽牌模式",
+        "All 5's 加五模式",
+        "線上排行榜",
+        "每小時獎勵",
+        "新手教學"
+    ]
+}    </script>
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="domino"></div>
+
+<div class="hs-page">
+<main>
+
+<!-- ======== A. Hero ======== -->
+<section class="hs-hero" style="padding: 100px 0 80px;">
+  <div class="hs-wrap">
+    <div class="hs-hero-grid" style="align-items: center; gap: 60px;">
+
+      <!-- 左：文字 -->
+      <div>
+        <span class="hs-eyebrow accent">// DOMINO &middot; iOS / iPadOS / macOS 遊戲</span>
+        <h1 style="font-size: clamp(36px,4.5vw,68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 24px; color: var(--hs-fg);">
+          經典骨牌，<br>三種玩法，<br><span style="color: var(--hs-accent);">你的節奏</span>。        </h1>
+        <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 36px; max-width: 500px;">
+          <b style="color: var(--hs-fg);">多米諾封鎖</b> &mdash;
+          Block 封鎖、Draw 抽牌、All 5's 加五，三種模式任選，線上排行榜與每小時獎勵。iPhone、iPad、Mac 原生體驗。        </p>
+
+        <!-- 平台標籤 -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;">
+                    <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-family: 'JetBrains Mono', monospace;">iPhone</span>
+                    <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-family: 'JetBrains Mono', monospace;">iPad</span>
+                    <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-family: 'JetBrains Mono', monospace;">Mac</span>
+                    <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-family: 'JetBrains Mono', monospace;">4+</span>
+          <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--hs-hairline); color: var(--hs-fg-dim); font-family: 'JetBrains Mono', monospace;">v1.7.2</span>
+        </div>
+
+        <div class="hs-hero-ctas">
+          <a href="https://apps.apple.com/tw/app/%E5%A4%9A%E7%B1%B3%E8%AB%BE%E5%B0%81%E9%8E%96/id6451112439" target="_blank" rel="noopener" class="hs-btn hs-btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            在 App Store 下載 <span class="arrow"></span>
+          </a>
+          <a href="https://testflight.apple.com/join/NT57Z3wF" target="_blank" rel="noopener" class="hs-btn hs-btn-ghost">加入公測 TestFlight</a>
+          <a href="#modes" class="hs-btn hs-btn-ghost">了解玩法</a>
+        </div>
+        <p style="font-size: 13px; color: var(--hs-fg-mute); margin-top: 16px;">免費下載 &middot; iOS 16+ &middot; 年齡 4+ &middot; 公測版於 TestFlight 開放</p>
+      </div>
+
+      <!-- 右：骨牌視覺卡 -->
+      <div style="position: relative;">
+        <div class="hs-hero-vis-card hs-vis-keepdark">
+          <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em; margin-bottom: 18px;">// 三種遊戲模式</div>
+
+                    <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;">
+            <div style="min-width: 38px; height: 38px; border-radius: 8px; background: var(--hs-accent); color: #1a1000; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 9px; font-family: 'JetBrains Mono', monospace; text-align: center; line-height: 1.2;">BLOCK</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">Block 封鎖</div>
+              <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">經典 · 封鎖對手出路</div>
+            </div>
+          </div>
+                    <div style="width: 1px; height: 12px; background: var(--hs-hairline); margin: 0 0 12px 18px;"></div>
+                    <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;">
+            <div style="min-width: 38px; height: 38px; border-radius: 8px; background: var(--hs-accent); color: #1a1000; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 9px; font-family: 'JetBrains Mono', monospace; text-align: center; line-height: 1.2;">DRAW</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">Draw 抽牌</div>
+              <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">進階 · 從牌堆抽牌</div>
+            </div>
+          </div>
+                    <div style="width: 1px; height: 12px; background: var(--hs-hairline); margin: 0 0 12px 18px;"></div>
+                    <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 0;">
+            <div style="min-width: 38px; height: 38px; border-radius: 8px; background: var(--hs-accent); color: #1a1000; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 9px; font-family: 'JetBrains Mono', monospace; text-align: center; line-height: 1.2;">ALL5</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--hs-fg); margin-bottom: 4px;">All 5's 加五</div>
+              <div style="font-size: 12px; color: var(--hs-fg-dim); line-height: 1.6;">計分 · 5 的倍數得分</div>
+            </div>
+          </div>
+          
+          <!-- SVG 骨牌裝飾 -->
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hs-hairline); display: flex; justify-content: center; gap: 10px;">
+                        <svg viewBox="0 0 40 80" width="36" height="72" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity: .7;">
+              <rect x="2" y="2" width="36" height="76" rx="5" fill="rgba(255,255,255,0.06)" stroke="var(--hs-hairline)" stroke-width="1.5"/>
+              <line x1="3" y1="40" x2="37" y2="40" stroke="var(--hs-hairline)" stroke-width="1"/>
+                            <circle cx="15" cy="20" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                            <circle cx="25" cy="20" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                            <circle cx="15" cy="32" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                            <circle cx="25" cy="32" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                                          <circle cx="10" cy="48" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                            <circle cx="20" cy="48" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                            <circle cx="30" cy="48" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                            <circle cx="10" cy="60" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                            <circle cx="20" cy="60" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                            <circle cx="30" cy="60" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                          </svg>
+                        <svg viewBox="0 0 40 80" width="36" height="72" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity: .7;">
+              <rect x="2" y="2" width="36" height="76" rx="5" fill="rgba(255,255,255,0.06)" stroke="var(--hs-hairline)" stroke-width="1.5"/>
+              <line x1="3" y1="40" x2="37" y2="40" stroke="var(--hs-hairline)" stroke-width="1"/>
+                            <circle cx="10" cy="20" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                            <circle cx="30" cy="20" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                            <circle cx="20" cy="32" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                            <circle cx="10" cy="44" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                            <circle cx="30" cy="44" r="2.5" fill="var(--hs-accent)" opacity=".8"/>
+                                          <circle cx="10" cy="56" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                            <circle cx="20" cy="64" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                            <circle cx="30" cy="56" r="2.5" fill="var(--hs-fg-dim)" opacity=".6"/>
+                          </svg>
+                      </div>
+        </div>
+      </div><!-- /right -->
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ======== B. Game Modes ======== -->
+<section id="modes" class="hs-section" style="background: var(--hs-bg-2);">
+  <div class="hs-wrap">
+    <div style="text-align: center; margin-bottom: 56px;">
+      <span class="hs-eyebrow">// 遊戲模式</span>
+      <h2 style="font-size: clamp(28px,3.5vw,48px); font-weight: 800; margin: 16px 0 12px; color: var(--hs-fg);">選擇你的玩法</h2>
+      <p style="font-size: 16px; color: var(--hs-fg-dim); max-width: 480px; margin: 0 auto;">從新手入門到計分策略，滿足不同玩家需求</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+            <div class="hs-card" style="padding: 32px; text-align: center;">
+        <div style="width: 56px; height: 56px; border-radius: 14px; background: rgba(255,140,0,0.12); border: 1px solid rgba(255,140,0,0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; color: var(--hs-accent);">BLOCK</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px;">
+          <h3 style="font-size: 20px; font-weight: 700; color: var(--hs-fg); margin: 0;">Block 封鎖</h3>
+          <span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: rgba(255,140,0,0.15); color: var(--hs-accent);">經典</span>
+        </div>
+        <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.75; margin-bottom: 16px;">最純粹的多米諾玩法。策略性地放置骨牌，封鎖對手的出牌路線，率先出完手牌即獲勝。</p>
+        <div style="font-size: 12px; font-weight: 600; color: var(--hs-fg-mute); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--hs-hairline); display: inline-block;">適合新手入門</div>
+      </div>
+            <div class="hs-card" style="padding: 32px; text-align: center;">
+        <div style="width: 56px; height: 56px; border-radius: 14px; background: rgba(255,140,0,0.12); border: 1px solid rgba(255,140,0,0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; color: var(--hs-accent);">DRAW</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px;">
+          <h3 style="font-size: 20px; font-weight: 700; color: var(--hs-fg); margin: 0;">Draw 抽牌</h3>
+          <span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: rgba(255,140,0,0.15); color: var(--hs-accent);">進階</span>
+        </div>
+        <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.75; margin-bottom: 16px;">當手牌無法出牌時可從牌堆抽牌，增加更多變數與反轉機會，對局更加激烈。</p>
+        <div style="font-size: 12px; font-weight: 600; color: var(--hs-fg-mute); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--hs-hairline); display: inline-block;">更多策略選擇</div>
+      </div>
+            <div class="hs-card" style="padding: 32px; text-align: center;">
+        <div style="width: 56px; height: 56px; border-radius: 14px; background: rgba(255,140,0,0.12); border: 1px solid rgba(255,140,0,0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; color: var(--hs-accent);">ALL5</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px;">
+          <h3 style="font-size: 20px; font-weight: 700; color: var(--hs-fg); margin: 0;">All 5&#039;s 加五</h3>
+          <span style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: rgba(255,140,0,0.15); color: var(--hs-accent);">計分</span>
+        </div>
+        <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.75; margin-bottom: 16px;">計算雙端點數之和，5 的倍數即可得分。在封鎖對手的同時累積最高分數，考驗數學與策略。</p>
+        <div style="font-size: 12px; font-weight: 600; color: var(--hs-fg-mute); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--hs-hairline); display: inline-block;">最具深度的玩法</div>
+      </div>
+          </div>
+  </div>
+</section>
+
+
+<!-- ======== C. Features ======== -->
+<section id="features" class="hs-section">
+  <div class="hs-wrap">
+    <div style="text-align: center; margin-bottom: 56px;">
+      <span class="hs-eyebrow">// 遊戲特色</span>
+      <h2 style="font-size: clamp(28px,3.5vw,48px); font-weight: 800; margin: 16px 0 0; color: var(--hs-fg);">為認真玩家而設計</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            <div class="hs-card" style="padding: 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <div style="font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); opacity: .6; min-width: 28px; padding-top: 3px;">01</div>
+        <div>
+          <h4 style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin: 0 0 8px;">線上排行榜</h4>
+          <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;">以金幣數量與全球玩家競爭，衝上排行榜頂端</p>
+        </div>
+      </div>
+            <div class="hs-card" style="padding: 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <div style="font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); opacity: .6; min-width: 28px; padding-top: 3px;">02</div>
+        <div>
+          <h4 style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin: 0 0 8px;">每小時獎勵</h4>
+          <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;">定時回到遊戲領取獎勵金幣，保持你的優勢</p>
+        </div>
+      </div>
+            <div class="hs-card" style="padding: 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <div style="font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); opacity: .6; min-width: 28px; padding-top: 3px;">03</div>
+        <div>
+          <h4 style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin: 0 0 8px;">邀請好友</h4>
+          <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;">透過連結邀請朋友加入，與熟悉的人一起對戰</p>
+        </div>
+      </div>
+            <div class="hs-card" style="padding: 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <div style="font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); opacity: .6; min-width: 28px; padding-top: 3px;">04</div>
+        <div>
+          <h4 style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin: 0 0 8px;">局長控制</h4>
+          <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;">靈活調整對局長度，隨心情和時間安排遊戲節奏</p>
+        </div>
+      </div>
+            <div class="hs-card" style="padding: 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <div style="font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); opacity: .6; min-width: 28px; padding-top: 3px;">05</div>
+        <div>
+          <h4 style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin: 0 0 8px;">詳細統計</h4>
+          <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;">完整的個人戰績追蹤，分析你的進步歷程</p>
+        </div>
+      </div>
+            <div class="hs-card" style="padding: 28px; display: flex; gap: 18px; align-items: flex-start;">
+        <div style="font-size: 11px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--hs-accent); opacity: .6; min-width: 28px; padding-top: 3px;">06</div>
+        <div>
+          <h4 style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin: 0 0 8px;">新手教學</h4>
+          <p style="font-size: 14px; color: var(--hs-fg-dim); line-height: 1.7; margin: 0;">完整圖文教學，讓零基礎玩家也能快速上手</p>
+        </div>
+      </div>
+          </div>
+  </div>
+</section>
+
+
+<!-- ======== D. Platform Support ======== -->
+<section class="hs-section" style="background: var(--hs-bg-2);">
+  <div class="hs-wrap" style="text-align: center;">
+    <span class="hs-eyebrow">// 支援平台</span>
+    <h2 style="font-size: clamp(28px,3.5vw,48px); font-weight: 800; margin: 16px 0 40px; color: var(--hs-fg);">一款遊戲，所有 Apple 裝置</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
+            <div class="hs-card" style="padding: 28px 36px; text-align: center; min-width: 160px;">
+        <div style="font-size: 28px; margin-bottom: 10px;">
+          &#128241;        </div>
+        <div style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin-bottom: 4px;">iPhone</div>
+        <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace;">iOS 16+</div>
+      </div>
+            <div class="hs-card" style="padding: 28px 36px; text-align: center; min-width: 160px;">
+        <div style="font-size: 28px; margin-bottom: 10px;">
+          &#128187;        </div>
+        <div style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin-bottom: 4px;">iPad</div>
+        <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace;">iPadOS 16+</div>
+      </div>
+            <div class="hs-card" style="padding: 28px 36px; text-align: center; min-width: 160px;">
+        <div style="font-size: 28px; margin-bottom: 10px;">
+          &#128187;        </div>
+        <div style="font-size: 16px; font-weight: 700; color: var(--hs-fg); margin-bottom: 4px;">Mac</div>
+        <div style="font-size: 12px; color: var(--hs-fg-mute); font-family: 'JetBrains Mono', monospace;">Apple M1+</div>
+      </div>
+          </div>
+  </div>
+</section>
+
+
+<!-- ======== E. CTA ======== -->
+<section class="hs-section" style="background: var(--hs-bg);">
+  <div class="hs-wrap" style="text-align: center; max-width: 640px;">
+    <span class="hs-eyebrow">// 立即開始</span>
+    <h2 style="font-size: clamp(28px,3.5vw,48px); font-weight: 800; margin: 16px 0 20px; color: var(--hs-fg);">
+      下載，開始對戰    </h2>
+    <p style="font-size: 16px; color: var(--hs-fg-dim); line-height: 1.8; margin-bottom: 36px;">在 App Store 免費下載，支援 iPhone、iPad、Apple M1 Mac。</p>
+    <div class="hs-hero-ctas" style="justify-content: center;">
+      <a href="https://apps.apple.com/tw/app/%E5%A4%9A%E7%B1%B3%E8%AB%BE%E5%B0%81%E9%8E%96/id6451112439" target="_blank" rel="noopener" class="hs-btn hs-btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        在 App Store 下載 <span class="arrow"></span>
+      </a>
+      <a href="https://testflight.apple.com/join/NT57Z3wF" target="_blank" rel="noopener" class="hs-btn hs-btn-ghost">加入公測 TestFlight</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+</div><!-- .hs-page -->
+
+<script src="../js/hs-nav.js?v=1798183173"></script>
+      <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="颶風軟體 logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>颶風軟體<small>HURRICANESOFT</small></span>          </a>
+          <p>AI 時代的軟體開發夥伴。<br>2002 年成立於台北，專注 SaaS、AI 自動化與企業系統開發。</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              台北市忠孝東路六段79號2樓            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              統一編號：80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>開發自動化</h4>
+          <ul>
+            <li>
+              <a href="../squid/">
+                <img src="../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI 開發自動化              </a>
+            </li>
+            <li><a href="../pipeline/">開發流水線</a></li>
+            <li><a href="../liequan/">獵犬 Liequan — QA 自主驗證</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>企業自動化</h4>
+          <ul>
+            <li>
+              <a href="../lobsterfarm/">
+                <img src="../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent 平台              </a>
+            </li>
+            <li><a href="../install/">數位員工安裝</a></li>
+            <li>
+              <a href="../anemone/">
+                <img src="../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI 客服              </a>
+            </li>
+            <li><a href="../manta/">Manta — AI 工作流平台</a></li>
+            <li><a href="../gyre/">Gyre — 社群同步</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>安全認證</h4>
+          <ul>
+            <li>
+              <a href="../nautilus/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — 企業級身份認證              </a>
+            </li>
+            <li>
+              <a href="../localids/">
+                <img src="../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — 地端身份認證              </a>
+            </li>
+            <li><a href="../aegis/">Aegis — AI 資安掃描</a></li>
+          </ul>
+          <h4>自有產品</h4>
+          <ul>
+            <li>
+              <a href="../ai-cad/">
+                <img src="../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                墨斗 AICAD — P&ID 轉換              </a>
+            </li>
+            <li>
+              <a href="../conch/">
+                <img src="../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                海螺 Conch              </a>
+            </li>
+            <li>
+              <a href="../abacus/">
+                <img src="../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                算盤 Abacus — 雲帳務              </a>
+            </li>
+            <li>
+              <a href="../tianji/">
+                <img src="../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                天機閣 TianJi              </a>
+            </li>
+            <li><a href="../dagongzai/">打工仔 Dagongzai — 接案媒合</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>關於</h4>
+          <ul>
+            <li><a href="../about/">關於我們</a></li>
+            <li><a href="../education/">Triton — 教育培訓</a></li>
+            <li><a href="../ai-subsidy/">AI 補助申請</a></li>
+            <li><a href="../install/faq/">常見問題</a></li>
+            <li><a href="../privacy/">隱私權政策</a></li>
+            <li><a href="../terms/">服務條款</a></li>
+                        <li><a href="../en/domino/">English</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../domino/">多米諾封鎖 — iOS 對戰遊戲</a>
+        <a href="../dagongzai/">打工仔 — iOS 接案 App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 颶風軟體 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../privacy/">隱私權政策</a>
+          <a href="../terms/">服務條款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/theme-toggle.js?v=1798183173"></script>
+
+    <!-- Bootstrap JS（舊版 Bootstrap navbar / modal / collapse 頁面依賴；redesign 頁不需要，省 ~80KB） -->
+        <script src="../js/bootstrap.bundle.min.js" defer></script>
+    
+    
+    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
+    <!-- anemone widget omitted in static preview --></body>
+
+</html>

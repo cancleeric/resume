@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="Three simple steps to let our engineer help you install remotely. Download the tool, enable sharing, paste the auth code — no technical knowledge needed.">
+    <meta name="keywords" content="OpenClaw remote install,digital employee remote setup,install guide">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/install/remote-setup">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/install/remote-setup">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/install/remote-setup">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/install/remote-setup">
+
+    <title>Remote Install Setup Guide | HurricaneSoft Digital Employee Install</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="Remote Install Setup Guide | HurricaneSoft Digital Employee Install">
+    <meta property="og:description" content="Three simple steps to let our engineer help you install remotely. Download the tool, enable sharing, paste the auth code — no technical knowledge needed.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/install/remote-setup">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Remote Install Setup Guide | HurricaneSoft Digital Employee Install">
+    <meta name="twitter:description" content="Three simple steps to let our engineer help you install remotely. Download the tool, enable sharing, paste the auth code — no technical knowledge needed.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Remote Install Setup Guide | HurricaneSoft Digital Employee Install",
+                    "item": "https://www.hurricanesoft.com.tw/en/install/remote-setup"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active="install"></div>
+
+<div class="hs-page">
+<main>
+
+    <!-- Hero -->
+    <section class="hs-hero" style="padding: 80px 0 60px; text-align: center;">
+        <div class="hs-wrap">
+            <span class="hs-eyebrow accent">// Remote Setup Guide</span>
+            <h1 style="font-size:clamp(30px,3.5vw,54px); font-weight:800; line-height:1.1; letter-spacing:-0.02em; margin:18px 0 16px; color:var(--hs-fg);">
+                Remote Install in 3 Steps            </h1>
+            <p style="font-size:17px; color:var(--hs-fg-dim); line-height:1.8; max-width:600px; margin:0 auto;">
+                Our engineer connects via encrypted link to assist — just follow the steps and leave the rest to us            </p>
+        </div>
+    </section>
+
+    <div class="install-subnav border-bottom bg-white sticky-top shadow-sm" style="top:var(--hs-sticky-stack-height,64px);z-index:50;">
+    <div class="container">
+        <nav class="d-flex overflow-auto" style="gap:0;" aria-label="Installation services">
+                                    <a href="../../../en/install/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-stars"></i>
+                <span>Overview</span>
+            </a>
+                                    <a href="../../../en/install/pricing/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-tag"></i>
+                <span>Pricing</span>
+            </a>
+                                    <a href="../../../en/install/process/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-list-check"></i>
+                <span>Process</span>
+            </a>
+                                    <a href="../../../en/install/faq/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-question-circle"></i>
+                <span>FAQ</span>
+            </a>
+                                    <a href="../../../en/install/remote-setup/"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap active"
+               style="color:#b45309;border-bottom:3px solid #d97706;">
+                <i class="bi bi-wifi"></i>
+                <span>Remote Setup</span>
+            </a>
+                                    <a href="../../../en/install/checkout/?plan=remote"
+               class="install-subnav-link d-flex align-items-center gap-1 px-3 py-2 text-decoration-none small fw-semibold text-nowrap"
+               style="color:#555;border-bottom:3px solid transparent;">
+                <i class="bi bi-cart-check"></i>
+                <span>Buy Now</span>
+            </a>
+                    </nav>
+    </div>
+</div>
+
+    <!-- 說明 -->
+    <section class="hs-section fade-in">
+        <div class="hs-wrap">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+
+                    <div class="hs-section-head" style="text-align:center; display:block;">
+                        <h2>How Does Remote Install Work?</h2>
+                        <p style="color:var(--hs-fg-dim); margin-top:12px; font-size:15px;">After your booking is confirmed, our engineer will send you a one-time auth code. Follow the steps below to get ready, and the engineer will connect securely to complete the installation while you watch.</p>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">1</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">Download the Secure Connection Tool</h4>
+                            <p class="mb-3" style="color:var(--hs-fg-dim);">Download the official free connection tool — no extra setup needed after install.</p>
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <a href="https://tailscale.com/download/mac" target="_blank" rel="noopener"
+                                   class="hs-btn hs-btn-ghost btn-sm" style="font-size:13px; padding:8px 14px;">
+                                    <i class="bi bi-apple me-2"></i>Download for macOS                                </a>
+                                <a href="https://tailscale.com/download/windows" target="_blank" rel="noopener"
+                                   class="hs-btn hs-btn-ghost btn-sm" style="font-size:13px; padding:8px 14px;">
+                                    <i class="bi bi-windows me-2"></i>Download for Windows                                </a>
+                            </div>
+                            <small style="color:var(--hs-fg-mute);"><i class="bi bi-info-circle me-1"></i>Supports macOS 12+, Windows 10/11</small>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">2</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">Enable Remote Access on Your Computer</h4>
+                            <p class="mb-3" style="color:var(--hs-fg-dim);">This allows our engineer to connect to your machine.</p>
+                            <div class="row g-3">
+                                <!-- macOS -->
+                                <div class="col-md-6">
+                                    <div class="rd-card p-3 h-100">
+                                        <div class="d-flex align-items-center gap-2 mb-3">
+                                            <i class="bi bi-apple fs-4" style="color:var(--hs-fg);"></i>
+                                            <strong style="color:var(--hs-fg);">macOS Steps</strong>
+                                        </div>
+                                        <ol class="mb-0 small ps-3" style="color:var(--hs-fg-dim);">
+                                            <li class="mb-1">Click the Apple menu → System Settings</li>
+                                            <li class="mb-1">Go to General → Sharing</li>
+                                            <li>Turn on "Remote Login"</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                                <!-- Windows -->
+                                <div class="col-md-6">
+                                    <div class="rd-card p-3 h-100">
+                                        <div class="d-flex align-items-center gap-2 mb-3">
+                                            <i class="bi bi-windows fs-4" style="color:var(--hs-fg);"></i>
+                                            <strong style="color:var(--hs-fg);">Windows Steps</strong>
+                                        </div>
+                                        <ol class="mb-0 small ps-3" style="color:var(--hs-fg-dim);">
+                                            <li class="mb-1">Press Win + I to open Settings</li>
+                                            <li class="mb-1">Go to System → Remote Desktop</li>
+                                            <li>Turn on "Remote Desktop"</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">3</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">Enter the Auth Code from Your Engineer</h4>
+                            <p class="mb-3" style="color:var(--hs-fg-dim);">Your engineer will include an auth code and a one-line command in the confirmation email. Open Terminal (macOS) or Command Prompt (Windows), paste and run it.</p>
+                            <div class="rd-card p-3">
+                                <code class="small" style="color:var(--hs-fg-dim);">tailscale up --login-server [server] --authkey [your-code]</code>
+                            </div>
+                            <small class="mt-2 d-block" style="color:var(--hs-fg-mute);"><i class="bi bi-clock me-1"></i>The auth code expires in 2 hours and is unique to each install session.</small>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="d-flex gap-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center fw-bold text-dark" style="width:48px;height:48px;font-size:1.2rem;">4</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="fw-bold mb-1" style="color:var(--hs-fg);">Let Your Engineer Know You're Ready</h4>
+                            <p class="mb-0" style="color:var(--hs-fg-dim);">Reply to the confirmation email or send us a new message. Once the engineer confirms the connection, installation begins — about 1–2 hours total.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 安全說明 -->
+    <section class="hs-section hs-section-alt fade-in">
+        <div class="hs-wrap">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="hs-section-head" style="text-align:center; display:block;">
+                        <h3>Is My Computer Safe?</h3>
+                    </div>
+                    <div class="row g-4">
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-shield-lock-fill fs-1 text-success mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">Military-Grade Encrypted Connection</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">All data is end-to-end encrypted — the same security level as online banking.</p>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-key-fill fs-1 text-warning mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">One-Time Auth Code</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">The auth code is single-use and expires immediately after installation. No backdoors are left behind.</p>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-eye-fill fs-1 text-info mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">You Can Watch & Stop Anytime</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">You can see everything the engineer does on your screen. You can pause or disconnect the session at any time.</p>
+                            </div>
+                        </div>
+                                                <div class="col-md-6 col-lg-3">
+                            <div class="text-center p-3">
+                                <i class="bi bi-file-text-fill fs-1 text-primary mb-3 d-block"></i>
+                                <h6 class="fw-bold mb-2" style="color:var(--hs-fg);">Contract-Backed, NDA Available</h6>
+                                <p class="small mb-0" style="color:var(--hs-fg-dim);">Our service terms clearly define the scope of engineer access. Business clients may request a Non-Disclosure Agreement (NDA) for added assurance.</p>
+                            </div>
+                        </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="hs-cta-final hs-section fade-in">
+        <div class="hs-wrap">
+            <div class="hs-cta-card">
+                <span class="hs-eyebrow accent">Ready?</span>
+                <h2>Ready? Notify Your Engineer</h2>
+                <p style="color:var(--hs-fg-dim); margin-bottom:8px;">Once you've completed the steps above, reply to your booking confirmation.</p>
+                <div class="hs-cta-ctas">
+                    <a href="../../../en/install/booking/" class="hs-btn hs-btn-primary">
+                        <i class="bi bi-envelope-fill"></i>Book Now <span class="arrow"></span>
+                    </a>
+                    <a href="../../../en/install/" class="hs-btn hs-btn-ghost">
+                        Back to Service Overview                    </a>
+                    <a href="../../../en/install/faq/" class="hs-btn hs-btn-ghost">
+                        FAQ                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+</div>
+
+      <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../../en/squid/">
+                <img src="../../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../../en/lobsterfarm/">
+                <img src="../../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../../en/anemone/">
+                <img src="../../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../../en/nautilus/">
+                <img src="../../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../../en/localids/">
+                <img src="../../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../../en/ai-cad/">
+                <img src="../../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../../en/conch/">
+                <img src="../../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../../en/abacus/">
+                <img src="../../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../../en/tianji/">
+                <img src="../../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../../en/about/">About Us</a></li>
+            <li><a href="../../../en/education/">Triton — Education</a></li>
+            <li><a href="../../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../../install/remote-setup/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../../en/privacy/">Privacy Policy</a>
+          <a href="../../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../js/theme-toggle.js?v=1798183173"></script>
+
+    <!-- Bootstrap JS（舊版 Bootstrap navbar / modal / collapse 頁面依賴；redesign 頁不需要，省 ~80KB） -->
+        <script src="../../../js/bootstrap.bundle.min.js" defer></script>
+    
+    <script src="../../../js/hs-nav.js?v=1798183173"></script>
+    <!-- Anemone 線上客服 Widget（三態判定＋注入＋離線輪詢：單一實作見 partials/anemone-widget.php） -->
+    <!-- anemone widget omitted in static preview --></body>
+
+</html>

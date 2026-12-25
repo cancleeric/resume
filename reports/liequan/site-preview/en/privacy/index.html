@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light;background:#f8fafc">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 主題初始化：必須是 <head> 最前面、任何外部 CSS/JS 之前執行，
+         才能在第一次 paint 前就把 html.light/.dark 設好，避免切頁先閃黑再變白 (FOUC) -->
+    <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('hs_theme');
+        var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var mode = saved ? saved : (preferLight ? 'light' : 'dark');
+        var r = document.documentElement;
+        if (mode === 'light') { r.classList.remove('dark'); r.classList.add('light'); r.style.colorScheme='light'; r.style.background='#f8fafc'; }
+        else { r.classList.remove('light'); r.classList.add('dark'); r.style.colorScheme='dark'; r.style.background='#0f172a'; }
+      } catch(e) { document.documentElement.classList.add('light'); }
+    })();
+    </script>
+    <meta name="description" content="HurricaneSoft Privacy Policy — explains how we collect, use, and protect your personal data.">
+    <meta name="keywords" content="privacy policy,personal data protection,HurricaneSoft">
+    <meta name="author" content="HurricaneSoft">
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+        <link rel="canonical" href="https://www.hurricanesoft.com.tw/en/privacy">
+    <link rel="alternate" hreflang="zh-TW" href="https://www.hurricanesoft.com.tw/privacy">
+        <link rel="alternate" hreflang="en" href="https://www.hurricanesoft.com.tw/en/privacy">
+        <link rel="alternate" hreflang="x-default" href="https://www.hurricanesoft.com.tw/privacy">
+
+    <title>Privacy Policy - HurricaneSoft</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HurricaneSoft">
+    <meta property="og:locale" content="en_US">
+        <meta property="og:locale:alternate" content="zh_TW">
+        <meta property="og:title" content="Privacy Policy - HurricaneSoft">
+    <meta property="og:description" content="HurricaneSoft Privacy Policy — explains how we collect, use, and protect your personal data.">
+    <meta property="og:url" content="https://www.hurricanesoft.com.tw/en/privacy">
+    <meta property="og:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy - HurricaneSoft">
+    <meta name="twitter:description" content="HurricaneSoft Privacy Policy — explains how we collect, use, and protect your personal data.">
+    <meta name="twitter:image" content="https://www.hurricanesoft.com.tw/images/og-image.png">
+    <meta name="twitter:image:alt" content="HurricaneSoft - Your Software Partner in the AI Era">
+
+    <!-- Google Fonts: Noto Sans TC + Inter + JetBrains Mono (HS Design System v2, redesign-20260511) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <!-- Preload: 讓瀏覽器提早下載字型，不用等 CSS 解析完才發現 (REF: 202603230014) -->
+    <link rel="preload" href="../../css/fonts/bootstrap-icons-subset.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical CSS: navbar + hero 首屏關鍵樣式 inline，避免 FOUC (REF: P1-6) -->
+    <style>
+    :root{--primary-color:#2563eb;--secondary-color:#7c3aed;--accent-color:#f59e0b;--dark-color:#1e293b;--light-color:#f8fafc;--bs-body-color:#f8fafc;--bs-body-color-rgb:248,250,252}
+    /* 預設淺色（與 redesign-v2.css 的 .dark 切換一致）；深色只在 html.dark 時套用。
+       這樣即使 class 還沒套上的那一瞬間，背景也是淺色而非黑色 → 切頁/重整不再先閃黑。 */
+    html{background:#f8fafc}
+    body{color:#0f172a;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh;background:#f8fafc}
+    html.dark{background:#0f172a}
+    html.dark body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9}
+    .navbar{background-color:#212529!important}
+    .navbar-brand{font-weight:700;color:#fff!important}
+    .navbar-dark .nav-link{color:rgba(255,255,255,.85)!important}
+    .jumbotron{background:linear-gradient(135deg,var(--primary-color) 0%,var(--secondary-color) 100%);color:#fff;padding:120px 0;text-align:center;position:relative;overflow:hidden;margin-bottom:60px}
+    h1.display-4{font-size:4rem;font-weight:800;margin:0;position:relative;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+    .jumbotron p.lead{font-size:1.5rem;max-width:800px;margin:20px auto 30px;opacity:.9}
+    </style>
+
+    <!-- Bootstrap CSS (本地) — preload 讓解析不阻塞渲染 -->
+    <link rel="preload" href="../../css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap.min.css"></noscript>
+    <!-- Bootstrap Icons (本地) -->
+    <!-- bootstrap-icons 子集化：只含全站用到的 147 個圖示（gen-icons-subset.py 產生），87KB→6KB。
+         新增圖示後重跑 scripts/gen-icons-subset.py 並部署 subset 檔。原始檔保留可隨時 rollback。 -->
+    <link rel="preload" href="../../css/bootstrap-icons-subset.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/bootstrap-icons-subset.min.css"></noscript>
+    <!-- 覆寫 font-display: 字型未載完時先用系統字，不空白 (REF: 202603230014) -->
+    <style>@font-face{font-family:"bootstrap-icons";font-display:swap;src:url("../../css/fonts/bootstrap-icons-subset.woff2") format("woff2")}</style>
+    <!-- 自訂樣式 -->
+    <link rel="preload" href="../../css/styles.css?v=1798183173" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../../css/styles.css?v=1798183173"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico">
+
+    
+    <!-- Schema.org 結構化資料 -->
+        <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "@id": "https://www.hurricanesoft.com.tw/#organization",
+            "name": "HurricaneSoft",
+            "alternateName": "HurricaneSoft",
+            "url": "https://www.hurricanesoft.com.tw",
+            "logo": "https://www.hurricanesoft.com.tw/images/og-image.png",
+            "taxID": "80289779",
+            "description": "HurricaneSoft is a software company specializing in AI engineering, SaaS, and systems integration, providing AI-driven development automation (Squid), enterprise identity (Nautilus/LocalIDS), and custom iOS/Android/Web development.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "2F, No.79, Zhongxiao E. Rd., Sec.6",
+                "addressLocality": "Taipei",
+                "addressCountry": "TW"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "service@hurricanesoft.com.tw",
+                "contactType": "customer service",
+                "availableLanguage": [
+                    "zh-TW",
+                    "en"
+                ]
+            },
+            "sameAs": [
+                "https://github.com/cancleeric"
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.hurricanesoft.com.tw/#website",
+            "url": "https://www.hurricanesoft.com.tw",
+            "name": "HurricaneSoft",
+            "publisher": {
+                "@id": "https://www.hurricanesoft.com.tw/#organization"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.hurricanesoft.com.tw/en"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Privacy Policy - HurricaneSoft",
+                    "item": "https://www.hurricanesoft.com.tw/en/privacy"
+                }
+            ]
+        }
+    ]
+}    </script>
+
+    
+    <!-- Tailwind 預編譯靜態 CSS（取代 Play CDN runtime 編譯）；設定見 tailwind.config.js -->
+    <link rel="stylesheet" href="../../css/tailwind-built.css?v=1798182776">
+    <!-- Redesign v2 CSS -->
+    <link rel="stylesheet" href="../../css/redesign-v2.css?v=1798190240">
+
+    <!-- Google Analytics 4 -->
+    
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-VMZ6B36EL1');
+    </script>
+    </head>
+
+<body data-basepath="/en">
+<script>
+/* body.light 同步補上（hs- 元件如浮動卡 .hs-stat-card/.hs-hero-vis-card 的淺色樣式靠 body.light，
+   原本只有 theme-toggle.js 在 DOMContentLoaded 才加 → 卡片會先以深色 default 畫出再變淺＝閃黑。
+   這裡在 <body> 一出現就同步加 class，卡片第一次 paint 就是對的主題。*/
+(function(){try{var m=localStorage.getItem('hs_theme');if(!m)m=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';if(m==='light'){document.body.classList.add('light');}else{document.body.classList.remove('light');}}catch(e){document.body.classList.add('light');}})();
+</script>
+    
+    <!-- 導覽列 (hideNav=true 時跳過；navStyle='redesign' 時走 redesign-v2 navbar；預設走舊 Bootstrap navbar) -->
+        
+<div id="site-navbar" data-active=""></div>
+
+<div class="hs-page">
+
+  <main>
+
+    <!-- ======== Hero ======== -->
+    <section class="hs-hero" style="padding: 80px 0 60px; text-align: center;">
+      <div class="hs-wrap" style="max-width: 760px;">
+        <span class="hs-eyebrow accent">// PRIVACY POLICY</span>
+        <h1 style="font-size: clamp(32px,4vw,56px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin: 20px 0 18px; color: var(--hs-fg);">
+          Privacy Policy        </h1>
+        <p style="font-size: 17px; color: var(--hs-fg-dim); line-height: 1.7; margin-bottom: 28px;">
+          We are committed to protecting your personal data so you can use our services with confidence.        </p>
+        <!-- Quick navigation -->
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px;">
+          <a href="#data-collection" class="hs-btn hs-btn-ghost" style="font-size: 13px; padding: 8px 16px;">Data Collection</a>
+          <a href="#data-usage" class="hs-btn hs-btn-ghost" style="font-size: 13px; padding: 8px 16px;">Data Usage</a>
+          <a href="#user-rights" class="hs-btn hs-btn-ghost" style="font-size: 13px; padding: 8px 16px;">Your Rights</a>
+          <a href="#contact" class="hs-btn hs-btn-ghost" style="font-size: 13px; padding: 8px 16px;">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== Policy Content ======== -->
+    <section class="hs-section" style="padding-top: 40px;">
+      <div class="hs-wrap" style="max-width: 760px;">
+
+        <div style="margin-bottom: 16px; padding: 14px 20px; border: 1px solid var(--hs-hairline); border-radius: 10px; background: rgba(245,166,35,0.04);">
+          <p style="margin: 0; font-size: 14px; color: var(--hs-fg-mute); text-align: center; font-family: 'JetBrains Mono', monospace;">Effective Date: June 1, 2026</p>
+        </div>
+
+        <!-- 引言 -->
+        <div class="policy-section">
+          <h2 class="policy-title">Privacy Policy</h2>
+          <p class="policy-text">Welcome to HurricaneSoft. To help you use our services with confidence, this Privacy Policy explains:</p>
+          <ul class="policy-list">
+            <li>What personal information we collect about you and why we collect it</li>
+            <li>How we use your personal information, and</li>
+            <li>The choices and rights you have regarding your personal information</li>
+          </ul>
+          <p class="policy-text">This Privacy Policy applies to the official website and installation services provided by HurricaneSoft (referred to as "we," "us," or "the Company") at hurricanesoft.com.tw. We process your personal data in accordance with Taiwan's Personal Data Protection Act (PDPA) and applicable regulations. We will publish any updates to this policy on this page. By continuing to use our services after the effective date, you accept the updated policy.</p>
+        </div>
+
+        <!-- 我們收集的資料 -->
+        <div class="policy-section" id="data-collection">
+          <h2 class="policy-title">Data We Collect</h2>
+          <p class="policy-text">The types of personal data we collect depend on the service features you use and applicable laws.</p>
+
+          <h3 class="policy-subsection">Data You Provide Directly</h3>
+          <ul class="policy-list">
+            <li>Contact information: name, email address, and phone number</li>
+            <li>Installation service details: your operating system, preferred communication platform, and any service notes</li>
+            <li>AI subsidy assessment questionnaire: your responses to the assessment form and contact information submitted on the subsidy assessment page</li>
+            <li>AI customer service chat logs: the content of your conversations with our AI chatbot and the associated session identifier</li>
+            <li>Email inquiries: the content of messages you send to our service email address</li>
+            <li>Any other information you voluntarily provide to us</li>
+            <li>Payment data: payments on this site are processed through PayPal. Payment information (including credit card numbers) is collected and stored directly by PayPal — we do not store your credit card number on our servers</li>
+          </ul>
+
+          <h3 class="policy-subsection">Data We Collect Automatically</h3>
+          <ul class="policy-list">
+            <li>Website access logs, including pages visited and actions taken</li>
+            <li>Your IP address</li>
+            <li>Device and browser information such as operating system, browser type and language, and network provider</li>
+            <li>Data collected through cookies and similar technologies (see the Cookie section below)</li>
+            <li>Approximate location data (derived from IP address)</li>
+            <li>Anonymized website usage data aggregated by Google Analytics (GA4), including page views, session duration, and traffic sources</li>
+          </ul>
+
+          <h3 class="policy-subsection">Data From Third-Party Services</h3>
+          <ul class="policy-list">
+            <li>Google Analytics: anonymized website traffic statistics and behavioral analytics</li>
+            <li>Google Fonts: network requests required for font rendering (no personally identifiable data involved)</li>
+            <li>PayPal: payment verification data (processed by PayPal under its own privacy policy)</li>
+            <li>Anthropic: the underlying service powering our AI chatbot — your chat messages are transmitted to Anthropic for processing</li>
+            <li>Google OAuth: when you sign in to certain HurricaneSoft products or admin portals via Google, we receive basic account information provided by Google (email address and name)</li>
+            <li>We do not share your personal data with any third parties beyond those listed above, except as required by law</li>
+          </ul>
+          <p class="policy-text">Where and with whom your data is used: Your personal data is processed and used in Taiwan and in the locations of our third-party service providers (e.g., Anthropic, Google, PayPal), which may be outside Taiwan. Apart from the third parties listed in "Data From Third-Party Services," we do not provide your personal data to any other third party, except as required by law.</p>
+        </div>
+
+        <!-- 我們收集您資料的原因 -->
+        <div class="policy-section" id="data-usage">
+          <h2 class="policy-title">Why We Collect Your Data</h2>
+          <p class="policy-text">We use your data for the following purposes:</p>
+
+          <h3 class="policy-subsection">To Provide and Fulfill Services</h3>
+          <p class="policy-text">To fulfill our contractual obligations, we process necessary data to:</p>
+          <ul class="policy-list">
+            <li>Process installation service orders and arrange service delivery</li>
+            <li>Maintain and operate all features of this website</li>
+            <li>Verify and confirm payments through PayPal</li>
+            <li>Deliver the products and services you request</li>
+            <li>Send service confirmation notices and follow-up communications</li>
+          </ul>
+
+          <h3 class="policy-subsection">To Improve Service Quality and User Experience</h3>
+          <p class="policy-text">To provide a better service, we have a legitimate interest in collecting and processing data to:</p>
+          <ul class="policy-list">
+            <li>Analyze website usage to improve site structure and content</li>
+            <li>Develop and enhance our products and services</li>
+            <li>Maintain and manage our customer relationships</li>
+            <li>Improve the accuracy and response quality of our AI customer service</li>
+            <li>Provide service recommendations suited to your needs</li>
+            <li>Respond to your inquiries and provide customer support</li>
+            <li>Send information necessary for your orders or services via email (marketing and promotional content is sent only with your separate opt-in; see "Marketing Communications & Subscriptions" below)</li>
+            <li>Send important updates, security notices, and service announcements</li>
+            <li>Process AI subsidy assessment data to deliver personalized evaluation results and follow-up consulting</li>
+          </ul>
+
+          <h3 class="policy-subsection">Website Analytics (No Personalized Advertising)</h3>
+          <p class="policy-text">We do not serve personalized advertisements, and we do not sell or provide your personal data to advertisers. We use Google Analytics solely for anonymized website traffic analysis for the following purposes:</p>
+          <ul class="policy-list">
+            <li>Understanding how visitors discover and navigate our website in order to improve the user experience</li>
+            <li>Analyzing anonymized traffic sources and page-view metrics to evaluate service effectiveness</li>
+          </ul>
+          <p class="policy-text">To opt out of Google Analytics tracking, you may install the Google Analytics Opt-out Browser Add-on (https://tools.google.com/dlpage/gaoptout) or disable cookies in your browser settings.</p>
+
+          <h3 class="policy-subsection">Marketing Communications & Subscriptions (Growth marketing list)</h3>
+          <p class="policy-text">We use your contact data for product updates and marketing communications only with your separate opt-in; those who do not opt in will not receive marketing messages, and this does not affect any other website functionality. Our marketing list is built from the following three sources:</p>
+          <ul class="policy-list">
+            <li>Website forms: you actively check "I would like to receive product updates and marketing information" on forms such as the project assessment — an independent option, unchecked by default, recorded separately from the privacy consent required to submit the assessment</li>
+            <li>Website interactions: aggregated insights from events such as service page views and CTA clicks, used to evaluate marketing effectiveness; such data is used in aggregate form and is not used to send marketing messages to individual visitors</li>
+            <li>Campaigns and partnerships: lists from marketing event registrations or partner referrals, collected lawfully with the purpose disclosed to the data subject at the time of collection, where the partner has fulfilled the notice obligation under Article 9 of the PDPA. Before our first use, we will provide the required notice to the data subject (e.g., by email), covering the collector's name, purposes, categories of data, retention period, territory, recipients, and methods of use, as well as the rights under Article 3; data subjects may request that we cease marketing use at any time</li>
+          </ul>
+          <p class="policy-text">You may unsubscribe at any time via the link in any marketing email, or by writing to service@hurricanesoft.com.tw; unsubscribing does not affect necessary communications related to your orders or services.</p>
+
+          <h3 class="policy-subsection">To Maintain Service Security</h3>
+          <p class="policy-text">
+            Ensuring service security and preventing misuse is an important responsibility of the Company.                        See our <a href="../../en/terms/" style="color: var(--hs-accent);">Terms of Service</a> for details.
+                      </p>
+          <p class="policy-text">To maintain website security, prevent fraud, and ensure appropriate use of our services, we have a legitimate basis to process data to:</p>
+          <ul class="policy-list">
+            <li>Monitor and analyze website access logs to detect anomalous behavior</li>
+            <li>Review AI chatbot conversations to ensure service quality and prevent abuse</li>
+            <li>Respond to lawful requests from competent authorities or take legal action where necessary</li>
+          </ul>
+          <p class="policy-text">For the purposes described above, we may perform necessary analysis and processing of collected data.</p>
+        </div>
+
+        <!-- 用戶權利 -->
+        <div class="policy-section" id="user-rights">
+          <h2 class="policy-title">Your Rights & Choices</h2>
+          <p class="policy-text">You may freely choose whether to provide personal data. Without the required assessment fields, we cannot complete the evaluation or follow-up contact; the marketing subscription is a separate option — not opting in does not affect any other website functionality.</p>
+          <p class="policy-text">Under Taiwan's Personal Data Protection Act (PDPA), you have the right to: inquire about or review your personal data, request a copy, request correction or supplementation, request that we cease collection, processing, or use, and request deletion.</p>
+          <p class="policy-text">If you have subscribed to our newsletter or marketing notices, you may unsubscribe at any time via the unsubscribe link in the email, or by contacting us at service@hurricanesoft.com.tw. Please note that even after unsubscribing from marketing communications, you may still receive essential notices directly related to your orders or services.</p>
+
+          <h3 class="policy-subsection">Email Marketing Notices</h3>
+          <p class="policy-text">We send service information by email; promotional and marketing content is sent only with your separate opt-in. You may unsubscribe from marketing emails at any time using the unsubscribe link in any such email or by contacting our customer service.</p>
+
+          <h3 class="policy-subsection">Opting Out of Google Analytics Tracking</h3>
+          <p class="policy-text">If you wish to opt out of anonymized statistical analysis by Google Analytics, you may do so by installing the Google Analytics Opt-out Browser Add-on officially provided by Google (compatible with Chrome, Firefox, Safari, Edge, and other major browsers).</p>
+          <p class="policy-text">You may also manage or clear cookies in your browser settings to limit data collection by this website and third-party services.</p>
+
+          <h3 class="policy-subsection">Accessing Your Personal Data</h3>
+          <p class="policy-text">Upon request, we will provide you with a copy of your personal data in electronic format within a reasonable timeframe, along with an explanation of the purposes for which it was collected and how it is being used.</p>
+
+          <h3 class="policy-subsection">Your Other Data Subject Rights</h3>
+          <p class="policy-text">You have the right to request correction of inaccurate data, request deletion of your personal data, or request that we restrict how we process your data. You may also withdraw any previously given consent at any time. Withdrawal of consent does not affect the lawfulness of processing carried out prior to withdrawal.</p>
+          <p class="policy-text">We will respond to all data subject requests within a reasonable timeframe. If you are located in the European Economic Area (EEA) and believe we have not adequately addressed your privacy concern, you may file a complaint with your local data protection authority.</p>
+          <p class="policy-text">To exercise any of the above rights, please contact us using the details in the "Contact Us" section below. We will respond in accordance with the Personal Data Protection Act and other applicable laws.</p>
+        </div>
+
+        <!-- Cookie -->
+        <div class="policy-section">
+          <h2 class="policy-title">Cookies and Similar Technologies</h2>
+          <p class="policy-text">This website uses cookies and similar technologies to deliver website functionality, analyze usage, and maintain session state. We use two main categories of cookies: (1) Functional cookies, which maintain your session and operational preferences; and (2) Analytics cookies, used by Google Analytics to anonymously aggregate website traffic data. We do not use advertising tracking cookies. Third-party partners (such as Google Analytics and PayPal) may use cookies in accordance with their respective privacy policies.</p>
+          <p class="policy-text">You can manage or disable cookies in your browser settings. Disabling certain cookies may affect the normal functioning of some website features.</p>
+        </div>
+
+        <!-- 資料保護 -->
+        <div class="policy-section">
+          <h2 class="policy-title">How We Protect Your Data</h2>
+          <h3 class="policy-subsection">Security</h3>
+          <p class="policy-text">We continuously implement technical and administrative security measures to protect your personal data from unauthorized access, disclosure, alteration, or destruction. These measures include access controls, encrypted transmission (HTTPS), and regular security reviews.</p>
+
+          <h3 class="policy-subsection">Data Retention</h3>
+          <p class="policy-text">We retain your personal data only for as long as necessary to provide our services, or for the minimum retention period required by applicable law. For example, checkout form data is retained for a reasonable business period after service completion; AI subsidy assessment lead data is periodically reviewed and cleaned up after follow-up contact is completed. If you request deletion of your personal data, we will action the request upon verification, except where retention is required by law (e.g., transaction records, litigation-related data).</p>
+          <h3 class="policy-subsection">Marketing Data Retention</h3>
+          <p class="policy-text">Marketing contact data is removed from the active marketing list once 180 days have passed since your last interaction (e.g., opening an email, clicking a link, replying, or visiting the website) without further interaction; this period runs from the date our systems complete automated retention marking and cleanup. Before completion, marketing contact data is used only as long as necessary, and you may request cessation or deletion at any time. Prospective-customer assessment data is kept for at most 540 days, after which it is deleted or anonymized. The website form records the subscription state, time, and a retention marker at submission; interaction records and expiry cleanup are managed by the marketing/CRM system.</p>
+        </div>
+
+        <!-- 聯繫我們 -->
+        <div class="policy-section" id="contact">
+          <h2 class="policy-title">Contact Us</h2>
+          <div style="padding: 24px; border: 1px solid var(--hs-hairline); border-radius: 12px; background: rgba(245,166,35,0.04); margin-bottom: 16px;">
+            <h3 style="font-size: 15px; font-weight: 700; color: var(--hs-accent); margin-bottom: 14px; font-family: 'JetBrains Mono', monospace;">Data Protection Contact</h3>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              <li style="padding: 6px 0; font-size: 14px; color: var(--hs-fg-dim);">HurricaneSoft</li>
+              <li style="padding: 6px 0; font-size: 14px; color: var(--hs-fg-dim);">Address: 2F, No. 79, Zhongxiao E. Rd., Sec. 6, Taipei, Taiwan</li>
+              <li style="padding: 6px 0; font-size: 14px; color: var(--hs-fg-dim);">Business Registration No.: 80289779</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- ======== Footer ======== -->
+  <footer class="hs-footer">
+    <div class="hs-wrap">
+      <div class="hs-foot-grid">
+
+        <!-- 品牌 + 公司資訊 -->
+        <div class="hs-foot-brand">
+          <a class="hs-brand" href="../../en/">
+            <span class="hs-brand-mark">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-label="HurricaneSoft logo" role="img">
+                <g transform="translate(20 20) rotate(-18)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                  <ellipse cx="0" cy="-3.5" rx="14" ry="5"/>
+                  <ellipse cx="0" cy="3.5" rx="14" ry="5"/>
+                </g>
+              </svg>
+            </span>
+            <span>HurricaneSoft</span>          </a>
+          <p>Your software partner in the AI era.<br>Est. 2002 in Taipei. Specializing in SaaS, AI automation &amp; enterprise systems.</p>
+          <ul class="hs-foot-contact">
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              2F, No.79, Zhongxiao E. Rd., Sec.6, Taipei, Taiwan            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741z"/></svg>
+              <a href="mailto:service@hurricanesoft.com.tw">service@hurricanesoft.com.tw</a>
+            </li>
+            <li>
+              <svg class="hs-foot-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zM9.5 3A1.5 1.5 0 0 1 8 1.5V0H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4H9.5zM9 1.5V3h1.5L9 1.5z"/></svg>
+              Business ID: 80289779            </li>
+          </ul>
+        </div>
+
+        <!-- 開發自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Dev Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/squid/">
+                <img src="../../images/icons/squid.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Squid — AI Dev Automation              </a>
+            </li>
+            <li><a href="../../en/pipeline/">Dev Pipeline</a></li>
+            <li><a href="../../en/liequan/">Liequan — Autonomous QA Verification</a></li>
+          </ul>
+        </div>
+
+        <!-- 企業自動化（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Business Automation</h4>
+          <ul>
+            <li>
+              <a href="../../en/lobsterfarm/">
+                <img src="../../images/icons/lobsterfarm.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LobsterFarm — AI Agent Platform              </a>
+            </li>
+            <li><a href="../../en/install/">Digital Employee Install</a></li>
+            <li>
+              <a href="../../en/anemone/">
+                <img src="../../images/icons/anemone.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Anemone AI Chat              </a>
+            </li>
+            <li><a href="../../en/manta/">Manta — AI Workflow Platform</a></li>
+            <li><a href="../../en/gyre/">Gyre — Social Sync</a></li>
+          </ul>
+        </div>
+
+        <!-- 安全認證 + 自有產品（對齊導覽列）-->
+        <div class="hs-foot-col">
+          <h4>Identity & Security</h4>
+          <ul>
+            <li>
+              <a href="../../en/nautilus/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Nautilus — Enterprise Identity              </a>
+            </li>
+            <li>
+              <a href="../../en/localids/">
+                <img src="../../images/icons/lids.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                LocalIDS — On-Premise Identity              </a>
+            </li>
+            <li><a href="../../en/aegis/">Aegis — AI Security Scanner</a></li>
+          </ul>
+          <h4>Our Products</h4>
+          <ul>
+            <li>
+              <a href="../../en/ai-cad/">
+                <img src="../../images/icons/ai-cad.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                AICAD — P&ID Converter              </a>
+            </li>
+            <li>
+              <a href="../../en/conch/">
+                <img src="../../images/icons/conch.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Conch              </a>
+            </li>
+            <li>
+              <a href="../../en/abacus/">
+                <img src="../../images/icons/abacus.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                Abacus — Cloud Accounting              </a>
+            </li>
+            <li>
+              <a href="../../en/tianji/">
+                <img src="../../images/icons/tianji.svg" class="hs-foot-prod-icon" alt="" aria-hidden="true" width="16" height="16" loading="lazy">
+                TianJi              </a>
+            </li>
+            <li><a href="../../en/dagongzai/">Dagongzai — Freelance Matching</a></li>
+          </ul>
+        </div>
+
+        <!-- 關於 -->
+        <div class="hs-foot-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="../../en/about/">About Us</a></li>
+            <li><a href="../../en/education/">Triton — Education</a></li>
+            <li><a href="../../en/ai-subsidy/">AI Subsidy Advisory</a></li>
+            <li><a href="../../en/install/faq/">FAQ</a></li>
+            <li><a href="../../en/privacy/">Privacy Policy</a></li>
+            <li><a href="../../en/terms/">Terms of Service</a></li>
+                        <li><a href="../../privacy/">繁體中文</a></li>
+          </ul>
+          <div class="hs-foot-social">
+            <a href="https://github.com/cancleeric" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 16 16" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- .hs-foot-grid -->
+
+      <!-- iOS App（iOS 開發能力展示）-->
+      <div class="hs-foot-ios">
+        <span class="hs-foot-ios__label">iOS App</span>
+        <a href="../../en/domino/">Domino Block — iOS Game</a>
+        <a href="../../en/dagongzai/">Dagong — iOS Freelance App</a>
+      </div>
+
+      <div class="hs-foot-bottom">
+        <div>
+          &copy; 2002&ndash;2026 HurricaneSoft Co., Ltd. All rights reserved.          <span class="hs-foot-ver">v2.3.1</span>
+        </div>
+        <div class="links">
+          <a href="../../en/privacy/">Privacy Policy</a>
+          <a href="../../en/terms/">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/theme-toggle.js?v=1798183173"></script>
+
+</div><!-- .hs-page -->
+
+<script src="../../js/hs-nav.js?v=1798183173"></script>
