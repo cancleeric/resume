@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="守望：從風險發現、判斷影響、修補驗證到證據結案的軟體維運流程。">
+<title>守望｜颶風軟體</title>
+<style>
+:root{--ink:#172c2a;--muted:#506360;--teal:#0d6d68;--line:#dae6e3;--pale:#f0f7f5}
+*{box-sizing:border-box}html{color:var(--ink);background:#fff;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}body{margin:0}.wrap{max-width:1328px;margin:auto;padding:0 5%}
+a{color:var(--teal);text-underline-offset:.27em}a:focus-visible{outline:2px solid var(--teal);outline-offset:5px}
+.hero{display:grid;grid-template-columns:.83fr 1.17fr;grid-template-rows:auto 1fr auto;column-gap:4%;align-items:center;min-height:clamp(440px,57vw,710px);padding:32px 0 24px}
+.brand{grid-column:1;display:inline-flex;width:max-content;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:17px;font-weight:750;line-height:1.15}.brand small{display:block;margin-top:4px;font-size:8px;letter-spacing:.055em}.brand svg{flex:none;color:var(--teal)}
+.lead{grid-column:1;align-self:center}.lead h1{font-size:clamp(44px,5vw,72px);line-height:1.1;margin:0 0 14px;letter-spacing:.04em}.subtitle{font-size:clamp(18px,2vw,24px);margin:0 0 8px}.status{font-size:14px;color:var(--muted);margin:0}.tagline{font-size:clamp(16px,1.55vw,21px);line-height:1.8;margin:15px 0 0;color:var(--muted)}.tagline:before{content:"";display:block;width:48px;height:3px;background:var(--teal);margin-bottom:10px}
+.caption{grid-column:1;line-height:1.8;font-size:14px;margin:0}.caption span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.diagram{grid-column:2;grid-row:1/4;width:100%;max-width:600px;margin:0 auto}.diagram svg{display:block;width:100%;height:auto}.ring-title{font-size:32px;font-weight:750}.ring-sub{font-size:15px}.center-kicker{font-size:16px;fill:var(--teal)}.center-title{font-size:43px;font-weight:800;fill:var(--ink)}.center-sub{font-size:18px;fill:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:24px 30px;padding:28px 0 33px;border-bottom:1px solid var(--line);font-size:18px}
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:14px}.eyebrow{color:var(--teal);font-weight:700;letter-spacing:.08em;margin:0 0 12px}
+h2{font-size:clamp(26px,3.35vw,40px);line-height:1.42;margin:0 0 16px;text-wrap:balance}h3{font-size:22px;margin:0 0 10px}.intro{font-size:19px;color:var(--muted);line-height:1.85;max-width:800px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:24px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:23px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc}.card p,.note{line-height:1.75;color:var(--muted);margin:0}.card .step{color:var(--teal);font-size:14px;font-weight:700;margin-bottom:9px}.note{background:var(--pale);padding:16px 20px;border-radius:8px;margin-top:20px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:28px 0 38px;color:var(--muted);font-size:14px}
+@media(max-width:720px){.wrap{padding:0 6%}.hero{grid-template-columns:1fr;grid-template-rows:auto;gap:23px;padding:23px 0 13px}.diagram{grid-column:1;grid-row:auto;width:100%;max-width:470px}.caption{grid-row:auto}nav{padding:21px 0 24px;gap:16px 21px;font-size:16px}section{padding:34px 0}.cards,.three{grid-template-columns:1fr}.card{padding:19px}}
+@media print{.hero{min-height:auto;break-inside:avoid}.card{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<a class="brand" href="https://www.hurricanesoft.com.tw/" aria-label="颶風軟體官網">
+<svg viewBox="0 0 36 26" width="32" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="18" cy="10" rx="14" ry="5" transform="rotate(-17 18 10)"/><ellipse cx="18" cy="16" rx="14" ry="5" transform="rotate(-17 18 16)"/></svg>
+<span>颶風軟體<small>HURRICANESOFT</small></span></a>
+<div class="lead">
+<h1>守望</h1>
+<p class="subtitle">軟體品質與安全維運</p>
+<p class="status">整合流程規劃中｜尚未開放使用</p>
+<p class="tagline">從發現風險到驗證修復，<br>讓每一次結案都有證據。</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 600 600" role="img" aria-labelledby="ring-title ring-desc">
+<title id="ring-title">鷹眼與守望：認證、防護、品管、智能支援</title>
+<desc id="ring-desc">中央是鷹眼與守望；外環是 LIDS 認證、聖盾防護、獵犬品管和智腦智能支援，不代表使用順序。</desc>
+<circle cx="300" cy="300" r="290" fill="#0d6d68"/>
+<path d="M50 50L550 550M550 50L50 550" fill="none" stroke="white" stroke-width="6"/>
+<circle cx="300" cy="300" r="186" fill="white"/>
+<g fill="white" text-anchor="middle">
+<text x="300" y="69" class="ring-title">防護</text><text x="300" y="98" class="ring-sub">Aegis 聖盾</text>
+<text x="536" y="291" class="ring-title">品管</text><text x="536" y="319" class="ring-sub">Liequan 獵犬</text>
+<text x="300" y="533" class="ring-title">智能</text><text x="300" y="561" class="ring-sub">Anemone 智腦</text>
+<text x="64" y="291" class="ring-title">認證</text><text x="64" y="319" class="ring-sub">LIDS</text>
+</g>
+<g text-anchor="middle">
+<text x="300" y="238" class="center-kicker">程式審查 × 維運追蹤</text>
+<text x="300" y="306" class="center-title">鷹眼 × 守望</text>
+<path d="M276 332h48" fill="none" stroke="#0d6d68" stroke-width="3"/>
+<text x="300" y="368" class="center-sub">鷹眼看修改影響，守望追修復結果</text>
+<text x="300" y="399" class="center-sub">一張工單，保留修前與修後證據</text>
+</g>
+</svg>
+</figure>
+<p class="caption"><strong>品質驗證 × 安全維運</strong><span>適合常改版、但沒有專職 QA 的網站與系統團隊。</span></p>
+</header>
+<nav aria-label="守望頁內導覽"><a href="#capabilities">能做什麼</a><a href="#workflow">如何使用</a><a href="#support">平台支援</a><a href="../">企業營運服務 ↗</a></nav>
+<section id="capabilities">
+<p class="eyebrow">守望</p>
+<h2>不只找到問題，還要知道修好了沒有。</h2>
+<p class="intro">鷹眼協助判斷修改影響；守望把風險、影響、獵犬回歸結果與原始證據放回同一張維運工單。團隊不必在不同工具之間拼湊結案依據。</p>
+<div class="cards">
+<article class="card"><h3>知道為什麼要修</h3><p>把風險來源、受影響的環境、修前版本、負責人與處理狀態連在一起。</p></article>
+<article class="card"><h3>知道憑什麼結案</h3><p>核對同一修補版本的風險複查與關鍵流程回歸；任一項缺證、失敗或版本不符，先不結案。</p></article>
+</div>
+</section>
+<section id="workflow">
+<p class="eyebrow">如何使用</p><h2>先跑通一張真實維運工單。</h2>
+<div class="cards">
+<article class="card"><p class="step">01｜發現</p><h3>記下原始風險</h3><p>保留聖盾的檢查結果、修前版本及環境。</p></article>
+<article class="card"><p class="step">02｜判斷</p><h3>選定需要重驗的流程</h3><p>參考鷹眼的修補影響分析，記下受影響的關鍵流程與重驗理由。</p></article>
+<article class="card"><p class="step">03｜驗證</p><h3>在同一修補版本重驗</h3><p>由聖盾複查原風險，並用獵犬重跑受影響的關鍵流程。</p></article>
+<article class="card"><p class="step">04｜結案</p><h3>核對兩份結果</h3><p>確認版本、環境與原證一致，記錄判定人與時間；不符合就留下待處理原因。</p></article>
+</div>
+</section>
+<section id="support">
+<p class="eyebrow">平台支援</p><h2>守望背後的四項平台支援。</h2>
+<div class="cards">
+<article class="card"><h3>LIDS｜認證</h3><p>提供登入與身分驗證，依角色管理維運工單及證據的存取。</p></article>
+<article class="card"><h3>Aegis 聖盾｜防護</h3><p>提供風險檢查及修補後的風險複查結果。</p></article>
+<article class="card"><h3>Liequan 獵犬｜品管</h3><p>重跑受影響的關鍵操作流程，提供可追溯的回歸結果。</p></article>
+<article class="card"><h3>Anemone 智腦｜智能</h3><p>規劃協助摘要風險與修補證據、提示缺件；不代替實測或結案判定。</p></article>
+</div>
+<p class="note">此頁為服務規劃說明；整合流程尚待實際工單驗收，不代表已上線或可訂購。</p>
+</section>
+<footer><span>颶風軟體｜守望</span><a href="https://www.hurricanesoft.com.tw/">查看颶風軟體官網 ↗</a></footer>
+</main>
+</body>
+</html>
