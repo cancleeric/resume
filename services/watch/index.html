@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="守望：從風險發現、判斷影響、修補驗證到證據結案的軟體維運流程。">
 <title>守望｜颶風軟體</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/watch/watch-logo-a.svg">
 <style>
 :root{--ink:#172c2a;--muted:#506360;--teal:#0d6d68;--line:#dae6e3;--pale:#f0f7f5}
 *{box-sizing:border-box}html{color:var(--ink);background:#fff;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}body{margin:0}.wrap{max-width:1328px;margin:auto;padding:0 5%}
@@ -20,6 +21,8 @@ h2{font-size:clamp(26px,3.35vw,40px);line-height:1.42;margin:0 0 16px;text-wrap:
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:24px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:23px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc}.card p,.note{line-height:1.75;color:var(--muted);margin:0}.card .step{color:var(--teal);font-size:14px;font-weight:700;margin-bottom:9px}.note{background:var(--pale);padding:16px 20px;border-radius:8px;margin-top:20px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:28px 0 38px;color:var(--muted);font-size:14px}
 @media(max-width:720px){.wrap{padding:0 6%}.hero{grid-template-columns:1fr;grid-template-rows:auto;gap:23px;padding:23px 0 13px}.diagram{grid-column:1;grid-row:auto;width:100%;max-width:470px}.caption{grid-row:auto}nav{padding:21px 0 24px;gap:16px 21px;font-size:16px}section{padding:34px 0}.cards,.three{grid-template-columns:1fr}.card{padding:19px}}
+.product-identity{display:flex;align-items:center;gap:20px;margin-bottom:22px}.product-identity img{width:76px;height:auto;flex:none}.product-identity h1{margin:0}.emblem{grid-column:2;grid-row:1/4;width:100%;max-width:500px;margin:0 auto;padding:22px;background:radial-gradient(ellipse at center,#f3ede2 0%,#fff 70%)}.emblem img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px #0c423c18)}.platform-diagram{max-width:500px;margin:30px auto}.platform-diagram .ring-sub{font-size:13px}
+@media(max-width:720px){.product-identity{gap:16px;margin-bottom:18px}.product-identity img{width:60px}.emblem{grid-column:1;grid-row:auto;max-width:370px;padding:10px 20px}.platform-diagram{margin:24px auto}}
 @media print{.hero{min-height:auto;break-inside:avoid}.card{break-inside:avoid}nav{display:none}}
 </style>
 </head>
@@ -30,32 +33,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;paddin
 <svg viewBox="0 0 36 26" width="32" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="18" cy="10" rx="14" ry="5" transform="rotate(-17 18 10)"/><ellipse cx="18" cy="16" rx="14" ry="5" transform="rotate(-17 18 16)"/></svg>
 <span>颶風軟體<small>HURRICANESOFT</small></span></a>
 <div class="lead">
-<h1>守望</h1>
+<div class="product-identity"><img src="../../assets/watch/watch-logo-a.svg" width="600" height="730" alt="" aria-hidden="true"><h1>守望</h1></div>
 <p class="subtitle">軟體品質與安全維運</p>
 <p class="status">整合流程規劃中｜尚未開放使用</p>
 <p class="tagline">從發現風險到驗證修復，<br>讓每一次結案都有證據。</p>
 </div>
-<figure class="diagram">
-<svg viewBox="0 0 600 600" role="img" aria-labelledby="ring-title ring-desc">
-<title id="ring-title">鷹眼與守望：認證、防護、品管、智能支援</title>
-<desc id="ring-desc">中央是鷹眼與守望；外環是 LIDS 認證、聖盾防護、獵犬品管和智腦智能支援，不代表使用順序。</desc>
-<circle cx="300" cy="300" r="290" fill="#0d6d68"/>
-<path d="M50 50L550 550M550 50L50 550" fill="none" stroke="white" stroke-width="6"/>
-<circle cx="300" cy="300" r="186" fill="white"/>
-<g fill="white" text-anchor="middle">
-<text x="300" y="69" class="ring-title">防護</text><text x="300" y="98" class="ring-sub">Aegis 聖盾</text>
-<text x="536" y="291" class="ring-title">品管</text><text x="536" y="319" class="ring-sub">Liequan 獵犬</text>
-<text x="300" y="533" class="ring-title">智能</text><text x="300" y="561" class="ring-sub">Anemone 智腦</text>
-<text x="64" y="291" class="ring-title">認證</text><text x="64" y="319" class="ring-sub">LIDS</text>
-</g>
-<g text-anchor="middle">
-<text x="300" y="238" class="center-kicker">程式審查 × 維運追蹤</text>
-<text x="300" y="306" class="center-title">鷹眼 × 守望</text>
-<path d="M276 332h48" fill="none" stroke="#0d6d68" stroke-width="3"/>
-<text x="300" y="368" class="center-sub">鷹眼看修改影響，守望追修復結果</text>
-<text x="300" y="399" class="center-sub">一張工單，保留修前與修後證據</text>
-</g>
-</svg>
+<figure class="emblem">
+<img src="../../assets/watch/watch-emblem-b.png" width="1184" height="1344" alt="守望立體徽章：獵犬與鷹，以深綠聖盾為底、香檳金勾勒" fetchpriority="high" decoding="async">
 </figure>
 <p class="caption"><strong>品質驗證 × 安全維運</strong><span>適合常改版、但沒有專職 QA 的網站與系統團隊。</span></p>
 </header>
@@ -80,6 +64,28 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;paddin
 </section>
 <section id="support">
 <p class="eyebrow">平台支援</p><h2>守望背後的四項平台支援。</h2>
+<figure class="diagram platform-diagram">
+<svg viewBox="0 0 600 600" role="img" aria-labelledby="ring-title ring-desc">
+<title id="ring-title">鷹眼與守望：認證、防護、品管、智能支援</title>
+<desc id="ring-desc">中央是鷹眼與守望；外環是 LIDS 認證、聖盾防護、獵犬品管和智腦智能支援，不代表使用順序。</desc>
+<circle cx="300" cy="300" r="290" fill="#0d6d68"/>
+<path d="M50 50L550 550M550 50L50 550" fill="none" stroke="white" stroke-width="6"/>
+<circle cx="300" cy="300" r="186" fill="white"/>
+<g fill="white" text-anchor="middle">
+<text x="300" y="69" class="ring-title">防護</text><text x="300" y="98" class="ring-sub">Aegis 聖盾</text>
+<text x="536" y="291" class="ring-title">品管</text><text x="536" y="319" class="ring-sub">Liequan 獵犬</text>
+<text x="300" y="533" class="ring-title">智能</text><text x="300" y="561" class="ring-sub">Anemone 智腦</text>
+<text x="64" y="291" class="ring-title">認證</text><text x="64" y="319" class="ring-sub">LIDS</text>
+</g>
+<g text-anchor="middle">
+<text x="300" y="238" class="center-kicker">程式審查 × 維運追蹤</text>
+<text x="300" y="306" class="center-title">鷹眼 × 守望</text>
+<path d="M276 332h48" fill="none" stroke="#0d6d68" stroke-width="3"/>
+<text x="300" y="368" class="center-sub">鷹眼看修改影響，守望追修復結果</text>
+<text x="300" y="399" class="center-sub">一張工單，保留修前與修後證據</text>
+</g>
+</svg>
+</figure>
 <div class="cards">
 <article class="card"><h3>LIDS｜認證</h3><p>提供登入與身分驗證，依角色管理維運工單及證據的存取。</p></article>
 <article class="card"><h3>Aegis 聖盾｜防護</h3><p>提供風險檢查及修補後的風險複查結果。</p></article>
