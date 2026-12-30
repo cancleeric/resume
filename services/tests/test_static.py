@@ -36,7 +36,8 @@ class StaticServiceTests(unittest.TestCase):
             if ref.startswith('#'):
                 self.assertIn(ref[1:], self.page.ids)
             elif not ref.startswith(('https://', 'http://', 'mailto:')):
-                self.assertTrue((ROOT / ref.split('?', 1)[0]).is_file(), ref)
+                # `watch/` 等目錄連結非檔案，改驗存在性（#67 起既有 is_file 誤判）
+                self.assertTrue((ROOT / ref.split('?', 1)[0]).exists(), ref)
         css = (ROOT / 'style.css').read_text()
         for ref in re.findall(r'url\(([^)]+)\)', css):
             self.assertTrue((ROOT / ref.strip('\"\'')).is_file(), ref)
